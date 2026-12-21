@@ -64,7 +64,7 @@ export async function signInFromSettings(page: Page, email: string) {
   await page.locator('#setBtn').click();
   await page.locator('#setSignIn').click();
   await signInWithEmail(page, email);
-  await expect(page.locator('#setBtn .ini')).toBeVisible();
+  await expect(page.locator('#acctBtn .ini')).toBeVisible();
 }
 
 export const stored = (page: Page, key: string) =>

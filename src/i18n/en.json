@@ -80,7 +80,12 @@
     "xp": "Your XP",
     "tour": "Show the walkthrough for this page",
     "settings": "Settings and colour themes",
-    "settingsSignedIn": "Settings and account ({name})"
+    "signIn": "Sign in",
+    "hi": "Hi, {name}",
+    "account": "Your account: {name}",
+    "profile": "My profile",
+    "signOut": "Sign out",
+    "signedOut": "You’re signed out"
   },
   "common": {
     "close": "Close",
@@ -126,7 +131,7 @@
     "badge": "New badge: {name}"
   },
   "home": {
-    "sticker": "ආයුබෝවන්! 🇱🇰 Made in Sri Lanka",
+    "sticker": "Ayubowan! 🇱🇰 Made in Sri Lanka",
     "titleA": "Learn guitar the fun way, ",
     "titleHl": "from zero",
     "titleB": " to hero.",
@@ -493,7 +498,7 @@
       "1": "Great! Now, what music gets you excited?",
       "2": "Last one. How much time do you have?"
     },
-    "hello": "ආයුබෝවන්!",
+    "hello": "Ayubowan!",
     "skip": "Skip setup",
     "continue": "Continue",
     "go": "Let’s go",
@@ -593,28 +598,22 @@
   },
   "levels": {
     "0": {
-      "title": "Get set up",
-      "si": "සූදානම"
+      "title": "Get set up"
     },
     "1": {
-      "title": "First chords",
-      "si": "පළමු කෝඩ්"
+      "title": "First chords"
     },
     "2": {
-      "title": "Rhythm",
-      "si": "රිද්මය"
+      "title": "Rhythm"
     },
     "3": {
-      "title": "Barre chords",
-      "si": "බාර් කෝඩ්"
+      "title": "Barre chords"
     },
     "4": {
-      "title": "Fingerstyle & lead",
-      "si": "ඇඟිලි වාදනය"
+      "title": "Fingerstyle & lead"
     },
     "5": {
-      "title": "Mastery",
-      "si": "ප්‍රවීණත්වය"
+      "title": "Mastery"
     }
   },
   "lessons": {
@@ -1270,7 +1269,7 @@
         },
         "4": {
           "title": "Who we are",
-          "text": "Thanuwa (තනුව, “melody”) is an independent project from Sri Lanka. Write to us any time from the Contact page."
+          "text": "Thanuwa (“melody” in Sinhala) is an independent project from Sri Lanka. Write to us any time from the Contact page."
         }
       }
     },

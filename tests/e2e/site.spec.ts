@@ -19,7 +19,7 @@ test('demo accounts: sign up, edit the profile, log out and log back in', async 
   await sheet.locator('#auCode').fill(code);
   await sheet.locator('#auVerify').click();
   await expect(sheet).toBeHidden();
-  await expect(page.locator('#setBtn .ini')).toHaveText('N');
+  await expect(page.locator('#acctBtn .ini')).toHaveText('N');
 
   await page.goto('/me');
   await page.locator('#prName').fill('Nimali Perera');
@@ -32,7 +32,7 @@ test('demo accounts: sign up, edit the profile, log out and log back in', async 
 
   await page.locator('#prSignOut').click();
   await expect(page.locator('#prSignIn')).toBeVisible();
-  await expect(page.locator('#setBtn .ini')).toHaveCount(0);
+  await expect(page.locator('#acctBtn .ini')).toHaveCount(0);
 
   await page.locator('#prSignIn').click();
   await sheet.locator('#auTo').fill('nimali@example.com');
@@ -93,4 +93,27 @@ test('an unknown address shows a friendly 404 page', async ({ page }) => {
   await expect(page.locator('#v-notfound')).toBeVisible();
   await page.locator('#v-notfound a[href="/songs"]').click();
   await expect(page).toHaveURL(/\/songs$/);
+});
+
+test('sign in, profile and sign out from the top-right corner of any page', async ({ page }) => {
+  await setup(page);
+  await page.goto('/chords');
+  await page.locator('#acctBtn').click();
+  const sheet = page.locator('#authPanel');
+  await sheet.locator('#auTo').fill('ruwan@example.com');
+  await sheet.locator('#auSend').click();
+  const code = ((await sheet.locator('#auDemoCode').textContent()) ?? '').match(/\d{6}/)![0];
+  await sheet.locator('#auCode').fill(code);
+  await sheet.locator('#auVerify').click();
+  await expect(page.locator('#acctBtn .ini')).toHaveText('R');
+  await page.goto('/practice');
+  await page.locator('#acctBtn').click();
+  await expect(page.locator('#acctMenu')).toContainText('ruwan@example.com');
+  await page.locator('#acctProfile').click();
+  await expect(page).toHaveURL(/\/me$/);
+  await page.locator('#acctBtn').click();
+  await page.locator('#acctOut').click();
+  await expect(page.locator('#toast')).toContainText('signed out');
+  await expect(page.locator('#acctBtn .ini')).toHaveCount(0);
+  await expect(page.locator('#acctBtn')).toHaveAccessibleName('Sign in');
 });

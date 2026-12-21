@@ -146,3 +146,107 @@
 textarea {
   font-family: inherit;
 }
+
+/* Account control, top right of every page */
+.acct-slot {
+  width: 46px;
+  height: 46px;
+}
+.acct-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+.acct-in svg {
+  width: 20px;
+  height: 20px;
+}
+.acct {
+  position: relative;
+}
+.acct-me {
+  width: auto;
+  min-width: 46px;
+  padding: 0 6px;
+  display: inline-flex;
+  gap: 8px;
+}
+.acct-me .acct-label {
+  font-weight: 800;
+  padding-right: 6px;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.acct-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 80;
+  min-width: 220px;
+  background: var(--pp);
+  border: var(--bw) solid var(--ol);
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 var(--ol);
+  padding: 8px;
+  display: grid;
+  gap: 4px;
+}
+.acct-who {
+  margin: 4px 8px 8px;
+  display: grid;
+  font-size: 14px;
+}
+.acct-who span {
+  color: var(--mu);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.acct-menu [role='menuitem'] {
+  text-align: left;
+  font:
+    800 16px Nunito,
+    'Noto Sans Sinhala',
+    'Noto Sans Tamil',
+    sans-serif;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  min-height: 44px;
+}
+.acct-menu [role='menuitem']:hover,
+.acct-menu [role='menuitem']:focus-visible {
+  background: var(--lemon);
+}
+/* Phones: the sign-in button and greeting shrink to icons so the header still fits */
+@media (max-width: 520px) {
+  .acct-label {
+    display: none;
+  }
+  .acct-in {
+    width: 46px;
+    padding: 0;
+    justify-content: center;
+  }
+  .acct-me {
+    padding: 0;
+    justify-content: center;
+  }
+}
+@media (max-width: 420px) {
+  /* Room for the account button: the page tour is still in Settings → Replay tour */
+  #tourBtn {
+    display: none;
+  }
+  .acct-in svg,
+  .acct-me .ini {
+    width: 24px;
+    height: 24px;
+  }
+}

@@ -25,7 +25,7 @@ test('sign in with an email code, then edit the profile', async ({ page }) => {
   await page.locator('#prBio').fill('Learning Baila on weekends');
   await page.locator('#prSave').click();
   await expect(page.locator('#toast')).toContainText('Profile saved');
-  await expect(page.locator('#setBtn .ini')).toHaveText('N');
+  await expect(page.locator('#acctBtn .ini')).toHaveText('N');
   await page.reload();
   await expect(page.locator('.band h2')).toHaveText('Nimali Perera');
   await expect(page.locator('#prCity')).toHaveValue('galle');

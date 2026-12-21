@@ -2,10 +2,10 @@ import { href } from '../../base';
 import { useLocation } from 'preact-iso';
 import { t } from '../../i18n';
 import { xp } from '../../state/progress';
-import { account, displayName } from '../../state/auth';
 import { settingsOpen, VIEWS, pathFor, viewOf, type View } from '../../state/ui';
 import { Mascot } from '../../ui/Sym';
 import { replayCurrentTour } from '../tours/tours';
+import { AccountMenu } from './AccountMenu';
 
 const ICON: Record<View, string> = {
   home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
@@ -46,32 +46,20 @@ export function Header() {
           <button class="hb" id="tourBtn" aria-label={t('header.tour')} onClick={replayCurrentTour}>
             ?
           </button>
-          <button
-            class={account.value ? 'hb me' : 'hb'}
-            id="setBtn"
-            aria-label={
-              account.value ? t('header.settingsSignedIn', { name: displayName.value }) : t('header.settings')
-            }
-            onClick={() => (settingsOpen.value = true)}
-          >
-            {account.value ? (
-              <span class="ini" aria-hidden="true">
-                {(displayName.value || '?').slice(0, 1).toUpperCase()}
-              </span>
-            ) : (
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.4"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="3" />
-                <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" />
-              </svg>
-            )}
+          <button class="hb" id="setBtn" aria-label={t('header.settings')} onClick={() => (settingsOpen.value = true)}>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" />
+            </svg>
           </button>
+          <AccountMenu />
         </div>
       </header>
       <nav id="tabbar" aria-label="Main">

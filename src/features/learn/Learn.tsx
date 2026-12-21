@@ -53,10 +53,7 @@ export function Learn() {
                 <span>
                   {c === l.lessons.length ? '✓ ' : ''}
                   {t('learn.tab', { n: l.n, title: tx(`levels.${l.n}.title`) })}
-                  <small>
-                    {t('learn.tabDone', { done: c, total: l.lessons.length })}
-                    <span class="si">{tx(`levels.${l.n}.si`)}</span>
-                  </small>
+                  <small>{t('learn.tabDone', { done: c, total: l.lessons.length })}</small>
                 </span>
               </button>
             );

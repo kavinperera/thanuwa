@@ -29,6 +29,9 @@ export async function open(page: Page, info: TestInfo, name: PageName) {
   await page.evaluate(() => document.fonts.ready);
   // Parts added after the prototype (site links in the footer, account and language settings) are
   // hidden here, so the rest of each page is still compared with the prototype pixel for pixel.
-  await page.addStyleTag({ content: '#footLinks,#setAccount,#setLang{display:none!important}' });
+  await page.addStyleTag({
+    content:
+      '#footLinks,#setAccount,#setLang,#acctBtn,.acct,.acct-slot{display:none!important}#tourBtn{display:grid!important}',
+  });
   await page.waitForTimeout(300);
 }
