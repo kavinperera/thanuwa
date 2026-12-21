@@ -8,6 +8,11 @@
   right: 16px;
   top: 18px;
 }
+/* Sinhala and Tamil names are longer: the heading wraps beside the button instead of under it. */
+:lang(si) #tTuner h3,
+:lang(ta) #tTuner h3 {
+  padding-right: 150px;
+}
 .mic-tuner {
   display: grid;
   grid-template-columns: minmax(150px, 220px) 1fr;
@@ -314,5 +319,16 @@ details.faq[open] summary {
   }
   .tg-lbl {
     font-size: 22px;
+  }
+}
+:lang(ta) #tTuner h3 {
+  padding-right: 180px;
+}
+@media (max-width: 520px) {
+  /* On a phone the mic button gets its own line above the Sinhala or Tamil heading. */
+  :lang(si) #tTuner h3,
+  :lang(ta) #tTuner h3 {
+    padding-right: 0;
+    margin-top: 56px;
   }
 }
