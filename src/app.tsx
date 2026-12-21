@@ -25,6 +25,8 @@ import { accent } from './state/settings';
 import { href } from './base';
 import { closeAdd, peekNavIntent, resetNavIntent, setRouteFn, viewOf, welcomeOpen } from './state/ui';
 import { Toasts } from './ui/Toasts';
+import { findSong } from './data/library';
+import { pageMeta, songMeta } from './seo';
 
 /** Gives non-component code access to the router. */
 function RouteBridge() {
@@ -69,6 +71,13 @@ function ViewEffects() {
     };
   }, [view]);
   useEffect(resetNavIntent, [path]);
+  // Each page and song has its own tab title, as in the pre-rendered HTML.
+  const slug = view === 'songs' ? decodeURIComponent(path.split('/songs/')[1] ?? '') : '';
+  const song = slug ? findSong(slug) : undefined;
+  const title = (song ? songMeta(song) : pageMeta(view)).title;
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
   return null;
 }
 

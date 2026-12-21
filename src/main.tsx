@@ -7,16 +7,23 @@ import { backendConfigured } from './data/supabase';
 import { initAuth } from './state/auth';
 import { startSync } from './state/sync';
 import './styles';
+import { registerPwa } from './pwa';
 
 // Old prototype links such as thanuwa.lk/#songs now live at /songs.
 const legacy = location.hash.slice(1);
 if (appPath() === '/' && (VIEWS as readonly string[]).includes(legacy))
   history.replaceState(null, '', href(legacy === 'home' ? '/' : `/${legacy}`));
 
-render(<App />, document.getElementById('app')!);
+// The page arrives pre-rendered for search engines and slow phones (scripts/prerender.ts). Local
+// progress and settings can differ from that snapshot, so the app renders fresh in its place.
+const root = document.getElementById('app')!;
+root.textContent = '';
+render(<App />, root);
 
 // Accounts: only when the build has a Supabase project (see README, "Environment variables").
 if (backendConfigured) {
   startSync();
   void initAuth();
 }
+
+void registerPwa();

@@ -8,9 +8,8 @@ import { createSupabaseAdapter, type SupabaseAdapter } from './supabase-adapter'
 import type { ClassListing, Song, SongRequest } from './types';
 
 /** The shared library: Supabase when the build has a project, otherwise everything stays on this device. */
-export const library: LibraryAdapter & Partial<Pick<SupabaseAdapter, 'myLikes' | 'myVotes'>> = backendConfigured
-  ? createSupabaseAdapter()
-  : createLocalAdapter();
+export const library: LibraryAdapter & Partial<Pick<SupabaseAdapter, 'myLikes' | 'myVotes'>> =
+  backendConfigured && !import.meta.env.SSR ? createSupabaseAdapter() : createLocalAdapter();
 
 // Device-only data, same tz- keys as the prototype.
 export const mySongs = persisted<Song[]>('tz-mysongs', []);

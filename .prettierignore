@@ -7,3 +7,4 @@ tests/visual/__screenshots__
 dist-preview
 supabase/seed.sql
 dist-backend
+dist-ssr

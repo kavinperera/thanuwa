@@ -133,3 +133,11 @@
   gap: 6px;
   flex-wrap: wrap;
 }
+
+/* "New version ready" banner (service worker update) */
+#toast .update {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

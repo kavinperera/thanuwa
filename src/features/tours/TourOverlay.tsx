@@ -19,8 +19,9 @@ export function TourOverlay() {
     if (!s || !R || !C) return;
     const r = s.el.getBoundingClientRect();
     const p = 8;
-    R.style.left = r.left - p + 'px';
-    R.style.top = r.top - p + 'px';
+    // Moved with transform rather than left/top: it looks the same, and a moving highlight is not
+    // counted as the page shifting (Cumulative Layout Shift).
+    R.style.transform = `translate(${r.left - p}px, ${r.top - p}px)`;
     R.style.width = r.width + 2 * p + 'px';
     R.style.height = Math.min(r.height + 2 * p, innerHeight - 20) + 'px';
     const cw = C.offsetWidth;
@@ -29,8 +30,7 @@ export function TourOverlay() {
     if (top + ch > innerHeight - 10) top = r.top - p - 12 - ch;
     if (top < 10) top = Math.max(10, innerHeight - ch - 90);
     const left = Math.min(Math.max(12, r.left), innerWidth - cw - 12);
-    C.style.top = top + 'px';
-    C.style.left = left + 'px';
+    C.style.transform = `translate(${left}px, ${top}px)`;
   };
 
   useLayoutEffect(() => {

@@ -1,7 +1,48 @@
 {
   "meta": {
     "title": "Thanuwa guitar school",
-    "description": "Free guitar lessons from Sri Lanka: a six-level path, Sinhala and English songs with play-along, transpose and capo tools, a tuner, metronome and practice games."
+    "description": "Free guitar lessons from Sri Lanka: a six-level path, Sinhala and English songs with play-along, transpose and capo tools, a tuner, metronome and practice games.",
+    "pages": {
+      "home": {
+        "title": "Thanuwa guitar school",
+        "description": "Free guitar lessons from Sri Lanka: a six-level path, Sinhala and English songs with play-along, transpose and capo tools, a tuner, metronome and practice games."
+      },
+      "learn": {
+        "title": "Learn guitar step by step · Thanuwa",
+        "description": "A free six-level path from holding the guitar to barre chords and Baila, with daily tasks, XP and badges."
+      },
+      "songs": {
+        "title": "Sinhala and English songs with chords · Thanuwa",
+        "description": "Guitar chords for Sinhala and English songs, with transpose, capo tips, easy shapes and play-along."
+      },
+      "chords": {
+        "title": "Guitar chord chart and chord namer · Thanuwa",
+        "description": "Diagrams for every common guitar chord, easy versions, and a chord namer that tells you what you are playing."
+      },
+      "practice": {
+        "title": "Guitar practice tools: tuner, metronome, strumming · Thanuwa",
+        "description": "Free tuner, metronome, strum trainer with Baila 6/8, one-minute chord changes, ear trainer and fretboard quiz."
+      },
+      "community": {
+        "title": "Guitar classes and song requests in Sri Lanka · Thanuwa",
+        "description": "Find guitar classes near you in Sri Lanka, request songs and add chords for the songs people want."
+      },
+      "me": {
+        "title": "Your profile · Thanuwa",
+        "description": "Free guitar lessons from Sri Lanka: a six-level path, Sinhala and English songs with play-along, transpose and capo tools, a tuner, metronome and practice games."
+      },
+      "admin": {
+        "title": "Moderation · Thanuwa",
+        "description": "Free guitar lessons from Sri Lanka: a six-level path, Sinhala and English songs with play-along, transpose and capo tools, a tuner, metronome and practice games."
+      }
+    },
+    "song": {
+      "title": "{title} chords – {artist} · Thanuwa",
+      "titleNoArtist": "{title} chords · Thanuwa",
+      "description": "{title}{by}: guitar chords in {key}{capo}, with transpose, easy shapes and play-along. Free on Thanuwa.",
+      "by": " by {artist}",
+      "capo": ", capo {n}"
+    }
   },
   "nav": {
     "home": "Home",
@@ -1112,5 +1153,9 @@
       "fulfil": "Marked fulfilled",
       "feature": "Featured"
     }
+  },
+  "pwa": {
+    "updateReady": "A new version of Thanuwa is ready.",
+    "reload": "Load it"
   }
 }

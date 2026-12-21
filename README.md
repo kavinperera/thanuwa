@@ -23,7 +23,7 @@ Then open http://localhost:5173.
 | Command                   | What it does                                                                               |
 | ------------------------- | ------------------------------------------------------------------------------------------ |
 | `npm run dev`             | Development server with hot reload                                                         |
-| `npm run build`           | Type-check and build to `dist/`                                                            |
+| `npm run build`           | Type-check, build to `dist/`, then pre-render every page and song, share images, sitemap   |
 | `npm run build:preview`   | Build a private preview to `dist-preview/` (relative paths, opens from any folder or link) |
 | `npm run preview`         | Serve the production build on port 4173                                                    |
 | `npm run lint`            | ESLint and Prettier check                                                                  |
@@ -31,6 +31,7 @@ Then open http://localhost:5173.
 | `npm test`                | Unit and prototype-parity tests (Vitest)                                                   |
 | `npm run e2e`             | Playwright end-to-end and visual tests (builds must exist: run `npm run build` first)      |
 | `npm run visual:baseline` | Re-record the reference screenshots from the prototype                                     |
+| `npm run icons`           | Redraw the app icons in `public/` from the mascot                                          |
 
 ## Visual comparison with the prototype
 
@@ -62,17 +63,34 @@ and a GitHub Pages site on a free plan is public. The workflow file says how to 
   `/thanuwa/songs/kawada-ho` then load the app (with an HTTP 404 status until pre-rendered pages arrive in
   a later phase).
 
+## Search engines, link previews and offline use
+
+`npm run build` writes a real HTML file for every page and every song (`dist/learn.html`,
+`dist/songs/kawada-ho.html`, …) with its own title, description, canonical link, Open Graph and
+Twitter tags, and schema.org data (`MusicComposition` for songs, `Course` for the lesson path). It
+also draws a 1200×630 share image per song in `dist/og/`, and writes `sitemap.xml` and `robots.txt`.
+When the build has a Supabase project, approved community songs are pre-rendered too, so rebuild
+the site now and then (or from a Supabase database webhook on approval) to add new songs to search.
+
+The app is installable (web app manifest, icons from the mascot) and works offline: a service worker
+keeps the app, fonts and the last songs fetched. When a new version is deployed, a "new version is
+ready" banner offers to load it. Fonts are self-hosted, so no request leaves for Google Fonts.
+
+Lighthouse (mobile, local build): performance 92–98, accessibility 98–100, best practices 100, SEO 100.
+
 ## Environment variables
 
 None are required: without them the app runs entirely on the device, like the prototype. Copy
 `.env.example` to `.env.local` to turn features on. Never commit `.env` files or secrets.
 
-| Variable                  | Secret?                                                | Purpose                                                        |
-| ------------------------- | ------------------------------------------------------ | -------------------------------------------------------------- |
-| `VITE_SUPABASE_URL`       | No                                                     | Supabase project URL. Turns on accounts and the shared library |
-| `VITE_SUPABASE_ANON_KEY`  | No (public by design, protected by Row Level Security) | Supabase client key                                            |
-| `VITE_AUTH_PROVIDERS`     | No                                                     | Sign-in methods to show: `google,email,phone` (default all)    |
-| `VITE_TURNSTILE_SITE_KEY` | No                                                     | Cloudflare Turnstile CAPTCHA on sign-in codes                  |
+| Variable                  | Secret?                                                | Purpose                                                                                    |
+| ------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `VITE_SUPABASE_URL`       | No                                                     | Supabase project URL. Turns on accounts and the shared library                             |
+| `VITE_SUPABASE_ANON_KEY`  | No (public by design, protected by Row Level Security) | Supabase client key                                                                        |
+| `VITE_AUTH_PROVIDERS`     | No                                                     | Sign-in methods to show: `google,email,phone` (default all)                                |
+| `VITE_TURNSTILE_SITE_KEY` | No                                                     | Cloudflare Turnstile CAPTCHA on sign-in codes                                              |
+| `VITE_SITE_URL`           | No                                                     | Public address for canonical links, sitemap and share cards (default `https://thanuwa.lk`) |
+| `BASE_PATH`               | No (build only)                                        | Serve from a sub-path, e.g. `/thanuwa/` on GitHub Pages (default `/`)                      |
 
 Secrets never go in the app or this repository. They live in the Supabase dashboard (Google OAuth client
 secret, SMS gateway credentials, Turnstile secret key) or in GitHub Actions secrets

@@ -71,7 +71,8 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Start local Supabase
-        run: npm run db:start
+        # Retried once: the runner sometimes still holds a port from an earlier container.
+        run: npm run db:start || (npx supabase stop --no-backup && npm run db:start)
       - name: Access-rule tests (pgTAP)
         run: npm run db:test
       - run: npx playwright install --with-deps chromium
