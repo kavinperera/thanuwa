@@ -27,6 +27,7 @@ Was blind but [D]now I [G]see`,
     id: 'b-muhudu',
     slug: 'muhudu-sulanga',
     title: 'මුහුදු සුළඟ',
+    titleEn: 'Muhudu Sulanga (Sea Breeze)',
     artist: 'Thanuwa original',
     lang: 'si',
     key: 'G',
@@ -449,12 +450,12 @@ export const POPULAR_SONGS: Song[] = [
 
 /** Trending songs that still need chords (becomes featured requests in Phase 2). */
 export const WANTED: { title: string; artist: string; tag: string }[] = [
-  { title: 'Adare Wediwela', artist: 'Piyath Rajapakse', tag: 'Trending now' },
-  { title: 'Senehe Badi Eda', artist: 'Rookantha Gunathilaka', tag: 'Classic' },
-  { title: 'Pamawee Pipunu Mal', artist: 'Kasun Kalhara & Uresha Ravihari', tag: 'Duet' },
-  { title: 'Kiri Kodu', artist: 'Bathiya & Santhush', tag: 'Sinhala & Tamil' },
-  { title: 'Unuhuma', artist: 'Tehan Perera', tag: 'Pop' },
-  { title: 'Me As Diha Balan', artist: 'Radeesh Vandebona', tag: 'Ballad' },
-  { title: 'Chanchala Hangumaka', artist: 'Sanka Dineth', tag: 'New wave' },
-  { title: 'Salli', artist: 'Sarith & Surith', tag: 'Party' },
+  { title: 'Adare Wediwela', artist: 'Piyath Rajapakse', tag: 'trending' },
+  { title: 'Senehe Badi Eda', artist: 'Rookantha Gunathilaka', tag: 'classic' },
+  { title: 'Pamawee Pipunu Mal', artist: 'Kasun Kalhara & Uresha Ravihari', tag: 'duet' },
+  { title: 'Kiri Kodu', artist: 'Bathiya & Santhush', tag: 'bilingual' },
+  { title: 'Unuhuma', artist: 'Tehan Perera', tag: 'pop' },
+  { title: 'Me As Diha Balan', artist: 'Radeesh Vandebona', tag: 'ballad' },
+  { title: 'Chanchala Hangumaka', artist: 'Sanka Dineth', tag: 'newWave' },
+  { title: 'Salli', artist: 'Sarith & Surith', tag: 'party' },
 ];

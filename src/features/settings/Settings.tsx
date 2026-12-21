@@ -66,17 +66,15 @@ export function Settings() {
               key={l}
               type="button"
               class={`btn s${locale.value === l ? ' p' : ''}`}
-              lang={l}
               data-lang={l}
               role="radio"
               aria-checked={locale.value === l}
               onClick={() => void setLocale(l)}
             >
-              {tx(`lang.${l}`, undefined, l)}
+              {tx(`lang.${l}`)}
             </button>
           ))}
         </div>
-        {locale.value !== 'en' && <p class="sm mu">{t('settings.languageNote')}</p>}
       </div>
       <h3 style="margin-top:18px">{t('settings.theme')}</h3>
       <div class="sw" id="swatches" role="radiogroup" aria-label={t('settings.theme')}>

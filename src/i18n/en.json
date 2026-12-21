@@ -85,7 +85,9 @@
     "account": "Your account: {name}",
     "profile": "My profile",
     "signOut": "Sign out",
-    "signedOut": "You’re signed out"
+    "signedOut": "You’re signed out",
+    "homeLabel": "Thanuwa home",
+    "mainNav": "Main menu"
   },
   "common": {
     "close": "Close",
@@ -462,7 +464,17 @@
     "wanted": "Chords wanted",
     "postedPending": "Sent for review. Your class appears once a moderator approves it.",
     "limited": "That’s the limit for today. Please try again tomorrow.",
-    "publicModerated": "Everything here is shown to everyone who opens the site, once a moderator approves it."
+    "publicModerated": "Everything here is shown to everyone who opens the site, once a moderator approves it.",
+    "tags": {
+      "trending": "Trending now",
+      "classic": "Classic",
+      "duet": "Duet",
+      "bilingual": "Sinhala & Tamil",
+      "pop": "Pop",
+      "ballad": "Ballad",
+      "newWave": "New wave",
+      "party": "Party"
+    }
   },
   "footer": {
     "tagline": " · free guitar lessons from Sri Lanka",
@@ -579,7 +591,6 @@
     "themeToast": "Theme: {name}",
     "followDevice": "Light or dark follows your device.",
     "language": "Language",
-    "languageNote": "The Sinhala and Tamil translations are drafts; anything not yet translated shows in English.",
     "tours": "Guided tours",
     "showTours": "Show a walkthrough the first time I open each page",
     "replay": "Replay tour for this page",
@@ -964,7 +975,7 @@
     "practice": {
       "0": {
         "title": "Tuner",
-        "text": "Tune by ear against each string’s note."
+        "text": "Tune by ear against each string’s note, or use the microphone."
       },
       "1": {
         "title": "Metronome",
@@ -1103,7 +1114,8 @@
     "deleteButton": "Delete for good",
     "deleted": "Your account was deleted.",
     "moderation": "Moderation",
-    "openAdmin": "Open the moderation page"
+    "openAdmin": "Open the moderation page",
+    "deleteWord": "DELETE"
   },
   "report": {
     "button": "Report",
@@ -1287,15 +1299,15 @@
         },
         "2": {
           "title": "How do I sign up or log in?",
-          "text": "Tap the ⚙ button at the top right, then Sign in. Enter your email (or mobile number) and type the 6-digit code you receive. The first time, this creates your account. No password needed."
+          "text": "Tap Sign in at the top right of any page. Enter your email (or mobile number) and type the 6-digit code you receive. The first time, this creates your account. No password needed."
         },
         "3": {
           "title": "How do I log out?",
-          "text": "Open ⚙ Settings → Your profile, then tap Sign out. Your progress stays saved in your account for next time."
+          "text": "Tap your name at the top right, then Sign out. Your progress stays saved in your account for next time."
         },
         "4": {
           "title": "What guitar do I need?",
-          "text": "Any acoustic or electric guitar with six strings. Tune it with the tuner on the Practice page first: tap Use mic and pluck one string at a time."
+          "text": "Any acoustic or electric guitar with six strings. Tune it with the tuner on the Practice page first. First time? Open the “How to tune your guitar” guide with its step-by-step video."
         },
         "5": {
           "title": "How much should I practise?",
@@ -1402,5 +1414,32 @@
       "songs": "Browse songs",
       "contact": "Contact us"
     }
+  },
+  "sheet": {
+    "sections": {
+      "verse": "Verse",
+      "chorus": "Chorus",
+      "intro": "Intro",
+      "outro": "Outro",
+      "bridge": "Bridge",
+      "prechorus": "Pre-chorus",
+      "solo": "Solo",
+      "instrumental": "Instrumental",
+      "interlude": "Interlude",
+      "riff": "Riff",
+      "ending": "Ending"
+    }
+  },
+  "days": {
+    "0": "Sun",
+    "1": "Mon",
+    "2": "Tue",
+    "3": "Wed",
+    "4": "Thu",
+    "5": "Fri",
+    "6": "Sat"
+  },
+  "brand": {
+    "name": "thanuwa"
   }
 }

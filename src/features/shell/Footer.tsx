@@ -1,6 +1,6 @@
 import { href } from '../../base';
 import { backendConfigured } from '../../data/supabase';
-import { t, tx } from '../../i18n';
+import { locale, t, tx } from '../../i18n';
 import { Mascot } from '../../ui/Sym';
 
 const LINKS = [
@@ -21,7 +21,9 @@ export function Footer() {
         <Mascot aria-hidden="true" />
         <div>
           <p style="margin-top:0">
-            <b style="font-family:'Lilita One';font-weight:400;font-size:22px;color:#fff">thanuwa.lk</b>
+            <b style="font-family:'Lilita One';font-weight:400;font-size:22px;color:#fff">
+              {locale.value === 'en' ? 'thanuwa.lk' : t('brand.name')}
+            </b>
             {t('footer.tagline')}
           </p>
           <p>

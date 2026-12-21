@@ -26,7 +26,7 @@ function newQuestion(): Q {
 
 export function FretQuiz() {
   const [q, setQ] = useState<Q | null>(null);
-  const [msg, setMsg] = useState(t('practice.fretPick'));
+  const [msg, setMsg] = useState<string | null>(null);
   const [score, setScore] = useState({ ok: 0, n: 0 });
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => {
@@ -123,7 +123,7 @@ export function FretQuiz() {
       </div>
       <p class="score">
         <span id="frMsg" aria-live="polite">
-          {msg}
+          {msg ?? t('practice.fretPick')}
         </span>
         <span id="frSc">
           {score.ok} / {score.n}

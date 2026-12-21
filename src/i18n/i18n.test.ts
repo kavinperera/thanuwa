@@ -35,6 +35,24 @@ describe.each([
     });
     expect(wrong).toEqual([]);
   });
+  it('translates every English message', () => {
+    const missing = Object.keys(EN).filter((k) => !(k in D) && !(k.replace(/\.(one|other)$/, '') in D));
+    expect(missing).toEqual([]);
+  });
+  it('has no English words (chord names, numbers, emails and links aside)', () => {
+    const chord = /^[A-G](#|♭|b)?(m|maj|min|dim|aug|sus|add)?\d*(sus\d|maj\d|add\d)?(\/[A-G])?$/;
+    const english = Object.entries(D).flatMap(([k, v]) =>
+      (v.replace(/\{c:|\{\w+\}|\S+@\S+|https?:\/\/\S+|\[[^\]]*\]/g, '').match(/[A-Za-z][A-Za-z#♭0-9/]*/g) ?? [])
+        .filter((w) => !chord.test(w) && !['I', 'IV', 'V', 'vi'].includes(w))
+        .map((w) => `${k}: ${w}`),
+    );
+    expect(english).toEqual([]);
+  });
+});
+
+it('en.json has no Sinhala or Tamil letters', () => {
+  const mixed = Object.entries(EN).filter(([, v]) => /[\u0D80-\u0DFF\u0B80-\u0BFF]/.test(v));
+  expect(mixed).toEqual([]);
 });
 
 describe('t()', () => {
@@ -45,7 +63,7 @@ describe('t()', () => {
     expect(t('nav.songs')).toBe('ගීත');
     await setLocale('ta');
     expect(t('nav.songs')).toBe('பாடல்கள்');
-    expect(t('songs.search')).toBe('Search songs or artists');
+    expect(t('songs.search')).toBe('பாடல்கள் அல்லது பாடகர்களைத் தேடு');
     await setLocale('en');
     expect(locale.value).toBe('en');
   });

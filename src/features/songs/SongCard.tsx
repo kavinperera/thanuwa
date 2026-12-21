@@ -6,6 +6,7 @@ import type { Song } from '../../data/types';
 import { openSong } from '../../state/ui';
 import { Sym } from '../../ui/Sym';
 import { artColour, labelColour } from './colours';
+import { songTitle } from './title';
 
 export function SongCard({ song: s }: { song: Song }) {
   const k = s.key || songChords(s.body)[0] || '?';
@@ -20,11 +21,13 @@ export function SongCard({ song: s }: { song: Song }) {
         <span class="k">{k}</span>
       </div>
       <div class="b">
-        <b>
+        <b translate={false}>
           {favSet.value.has(s.id) ? '★ ' : ''}
-          {s.title}
+          {songTitle(s)}
         </b>
-        <span class="mu sm">{s.artist}</span>
+        <span class="mu sm" translate={false}>
+          {s.artist}
+        </span>
         <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:8px">
           <span class="chip">{tx(`difficulty.${difficultyOf(s.body)}`)}</span>
           <span class={s.kind === 'community' ? 'chip a' : 'chip'}>{tx(`kind.${s.kind}`)}</span>

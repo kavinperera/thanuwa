@@ -3,6 +3,7 @@ import { LEVELS } from './content/levels';
 import type { Song } from './data/types';
 import { t, tx } from './i18n';
 import type { Page } from './state/ui';
+import { songTitle } from './features/songs/title';
 
 /** Public address of the site, used for canonical links, sitemaps and share previews. */
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://thanuwa.lk').replace(/\/$/, '');
@@ -61,8 +62,8 @@ export function pageMeta(page: Page): PageMeta {
 export function songMeta(s: Song): PageMeta {
   const key = s.key || songChords(s.body)[0] || '';
   const title = s.artist
-    ? t('meta.song.title', { title: s.title, artist: s.artist })
-    : t('meta.song.titleNoArtist', { title: s.title });
+    ? t('meta.song.title', { title: songTitle(s), artist: s.artist })
+    : t('meta.song.titleNoArtist', { title: songTitle(s) });
   const description = t('meta.song.description', {
     title: s.title,
     by: s.artist ? t('meta.song.by', { artist: s.artist }) : '',

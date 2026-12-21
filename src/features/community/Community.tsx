@@ -289,7 +289,7 @@ export function Community() {
               <div id="wantList">
                 {WANTED.map((w) => (
                   <div key={w.title} class="req">
-                    <span>
+                    <span translate={false}>
                       <b>{w.title}</b>
                       <br />
                       <span class="mu sm">{w.artist}</span>

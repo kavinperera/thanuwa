@@ -1,7 +1,6 @@
-import { t } from '../../i18n';
+import { t, tx } from '../../i18n';
 import { addXP, logMinutes, practiceLog, streak } from '../../state/progress';
 import { dayKey } from '../../state/dates';
-import { locale } from '../../i18n';
 import { Icon64 } from '../../ui/Sym';
 
 export function PracticeLog() {
@@ -13,7 +12,7 @@ export function PracticeLog() {
   for (let i = 0; i < 7; i++) {
     const v = log[dayKey(d)] || 0;
     week += v;
-    rows.push([d.toLocaleDateString(locale.value === 'en' ? undefined : locale.value, { weekday: 'short' }), v]);
+    rows.push([tx(`days.${d.getDay()}`), v]);
     d.setDate(d.getDate() + 1);
   }
   const max = Math.max(30, ...rows.map((r) => r[1]));

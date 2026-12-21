@@ -19,7 +19,7 @@ export function Changes() {
   const [a, setA] = useState('Em');
   const [b, setB] = useState('Am');
   const [running, setRunning] = useState(false);
-  const [label, setLabel] = useState(t('practice.ready'));
+  const [label, setLabel] = useState<string | null>(null);
   const count = useRef(0);
   const end = useRef(0);
   const timer = useRef<ReturnType<typeof setInterval>>(undefined);
@@ -107,7 +107,7 @@ export function Changes() {
         </button>
       </div>
       <button class="tap" id="chTap" ref={tapBtn} disabled={!running} onClick={hit} aria-live="polite">
-        {label}
+        {label ?? t('practice.ready')}
       </button>
       <div id="chHist" style="margin-top:12px">
         {rows.length > 0 && (

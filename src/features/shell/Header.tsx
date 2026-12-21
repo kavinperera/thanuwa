@@ -1,6 +1,6 @@
 import { href } from '../../base';
 import { useLocation } from 'preact-iso';
-import { t } from '../../i18n';
+import { locale, t } from '../../i18n';
 import { xp } from '../../state/progress';
 import { settingsOpen, VIEWS, pathFor, viewOf, type View } from '../../state/ui';
 import { Mascot } from '../../ui/Sym';
@@ -29,11 +29,17 @@ export function Header() {
     <>
       <header>
         <div class="wrap">
-          <a class="logo" href={href('/')} aria-label="thanuwa.lk home">
+          <a class="logo" href={href('/')} aria-label={t('header.homeLabel')}>
             <Mascot aria-hidden="true" />
-            thanuwa<small>.lk</small>
+            {locale.value === 'en' ? (
+              <>
+                thanuwa<small>.lk</small>
+              </>
+            ) : (
+              t('brand.name')
+            )}
           </a>
-          <nav id="nav" aria-label="Main">
+          <nav id="nav" aria-label={t('header.mainNav')}>
             {VIEWS.map((v) => (
               <a key={v} {...link(v)}>
                 {t(`nav.${v}`)}
@@ -62,7 +68,7 @@ export function Header() {
           <AccountMenu />
         </div>
       </header>
-      <nav id="tabbar" aria-label="Main">
+      <nav id="tabbar" aria-label={t('header.mainNav')}>
         {VIEWS.map((v) => (
           <a key={v} {...link(v)}>
             <svg

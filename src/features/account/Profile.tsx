@@ -4,6 +4,7 @@ import { LESSON_COUNT } from '../../content/levels';
 import { allClasses, allSongs, favSet } from '../../data/library';
 import { href } from '../../base';
 import { t, tx } from '../../i18n';
+import { songTitle } from '../songs/title';
 import {
   account,
   authReady,
@@ -156,7 +157,7 @@ function AccountCard() {
           <button
             class="btn"
             id="prDeleteGo"
-            disabled={confirm !== 'DELETE'}
+            disabled={confirm.trim().toUpperCase() !== t('profile.deleteWord').toUpperCase()}
             onClick={async () => {
               if (await deleteAccount()) {
                 toast(t('profile.deleted'));
@@ -194,7 +195,7 @@ function MySongs() {
         mine.map((s) => (
           <div class="req" key={s.id}>
             <span>
-              <b>{s.title}</b>
+              <b>{songTitle(s)}</b>
               <br />
               <span class="mu sm">{s.artist}</span>
             </span>

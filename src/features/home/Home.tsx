@@ -238,9 +238,13 @@ export function Home() {
         <div class="rail" id="homeWanted">
           {WANTED.map((w) => (
             <div key={w.title} class="wcard">
-              <span class="chip a">{w.tag}</span>
-              <b style="margin-top:8px">{w.title}</b>
-              <span class="mu sm">{w.artist}</span>
+              <span class="chip a">{tx(`community.tags.${w.tag}`)}</span>
+              <b style="margin-top:8px" translate={false}>
+                {w.title}
+              </b>
+              <span class="mu sm" translate={false}>
+                {w.artist}
+              </span>
               <div>
                 <button
                   class="btn s"

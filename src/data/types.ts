@@ -11,6 +11,8 @@ export interface Song {
   id: string;
   slug: string;
   title: string;
+  /** The title in Latin letters, shown when the interface is in English. */
+  titleEn?: string;
   artist: string;
   lang: LangId;
   key: string;

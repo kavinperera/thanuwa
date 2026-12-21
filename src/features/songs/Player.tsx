@@ -23,6 +23,7 @@ import { startTour } from '../tours/tours';
 import { artColour, labelColour } from './colours';
 import { playAlongOn, setPlayAlongSpeed, startPlayAlong, stopPlayAlong } from './playalong';
 import { Sheet } from './Sheet';
+import { songTitle } from './title';
 
 /** Sheet text size is remembered across songs for the session, like the prototype. */
 const fontSize = signal(17);
@@ -127,9 +128,9 @@ export function Player({ song: s }: { song: Song }) {
             style={`width:48px;height:48px;flex:none;color:${labelColour(colourKey)}`}
             aria-hidden="true"
           />
-          <div style="min-width:0">
+          <div style="min-width:0" translate={false}>
             <h2 id="pTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1b1b1f">
-              {s.title}
+              {songTitle(s)}
             </h2>
             <div class="sm" style="color:#1b1b1f;font-weight:800">
               {s.artist}

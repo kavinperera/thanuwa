@@ -17,7 +17,7 @@ interface Round {
 export function EarTrainer() {
   const [level, setLevel] = useState(0);
   const [round, setRound] = useState<Round | null>(null);
-  const [msg, setMsg] = useState(t('practice.earStart'));
+  const [msg, setMsg] = useState<string | null>(null);
   const [score, setScore] = useState({ ok: 0, n: 0 });
   const run = useRef(0);
   const doneRef = useRef(false);
@@ -111,7 +111,7 @@ export function EarTrainer() {
       </div>
       <p class="score">
         <span id="earMsg" aria-live="polite">
-          {msg}
+          {msg ?? t('practice.earStart')}
         </span>
         <span id="earSc">
           {score.ok} / {score.n}
