@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:preview": "tsc -b && vite build --base ./ --outDir dist-preview --sourcemap false",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "lint": "eslint . && prettier --check .",

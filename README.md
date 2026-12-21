@@ -20,16 +20,17 @@ Then open http://localhost:5173.
 
 ## Scripts
 
-| Command                   | What it does                                                                          |
-| ------------------------- | ------------------------------------------------------------------------------------- |
-| `npm run dev`             | Development server with hot reload                                                    |
-| `npm run build`           | Type-check and build to `dist/`                                                       |
-| `npm run preview`         | Serve the production build on port 4173                                               |
-| `npm run lint`            | ESLint and Prettier check                                                             |
-| `npm run format`          | Format all files with Prettier                                                        |
-| `npm test`                | Unit and prototype-parity tests (Vitest)                                              |
-| `npm run e2e`             | Playwright end-to-end and visual tests (builds must exist: run `npm run build` first) |
-| `npm run visual:baseline` | Re-record the reference screenshots from the prototype                                |
+| Command                   | What it does                                                                               |
+| ------------------------- | ------------------------------------------------------------------------------------------ |
+| `npm run dev`             | Development server with hot reload                                                         |
+| `npm run build`           | Type-check and build to `dist/`                                                            |
+| `npm run build:preview`   | Build a private preview to `dist-preview/` (relative paths, opens from any folder or link) |
+| `npm run preview`         | Serve the production build on port 4173                                                    |
+| `npm run lint`            | ESLint and Prettier check                                                                  |
+| `npm run format`          | Format all files with Prettier                                                             |
+| `npm test`                | Unit and prototype-parity tests (Vitest)                                                   |
+| `npm run e2e`             | Playwright end-to-end and visual tests (builds must exist: run `npm run build` first)      |
+| `npm run visual:baseline` | Re-record the reference screenshots from the prototype                                     |
 
 ## Visual comparison with the prototype
 
@@ -40,10 +41,17 @@ Font rendering differs between machines, so CI re-records these screenshots from
 `prototype/thanuwa_index.html` on its own runner before comparing. On your own machine, run
 `npm run visual:baseline` once before `npm run e2e` if the visual tests fail on every page.
 
+## Private preview
+
+`npm run build:preview` builds into `dist-preview/` with a relative base path. The app works out its
+prefix from the address it is loaded at, so the build can be opened from any folder or private link.
+The current private preview is a Claude artifact visible only to its owner.
+
 ## Hosting (GitHub Pages)
 
-`.github/workflows/deploy.yml` publishes the site to `https://kavinperera.github.io/thanuwa/` every time
-CI passes on `main` (or by hand from the Actions tab: "Deploy to GitHub Pages" → Run workflow).
+`.github/workflows/deploy.yml` publishes the site to `https://kavinperera.github.io/thanuwa/`. It runs by
+hand only for now (Actions tab: "Deploy to GitHub Pages" → Run workflow), because the repository is private
+and a GitHub Pages site on a free plan is public. The workflow file says how to deploy after every green CI run.
 
 - One-time set-up: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
   GitHub Pages needs a public repository, or a paid plan for a private one.

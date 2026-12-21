@@ -1,11 +1,9 @@
 name: Deploy to GitHub Pages
 
-# Deploys main only after the CI workflow has passed on it.
+# Manual for now: the repository is private and GitHub Pages is off. To deploy after every
+# green CI run on main, add:
+#   workflow_run: { workflows: [CI], types: [completed], branches: [main] }
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
 
 permissions:

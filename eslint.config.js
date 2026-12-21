@@ -17,7 +17,7 @@ const noRawHtml = [
 ];
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', 'prototype', 'playwright-report', 'test-results'] },
+  { ignores: ['dist', 'dist-preview', 'node_modules', 'prototype', 'playwright-report', 'test-results'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   prettier,
