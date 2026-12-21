@@ -104,7 +104,9 @@ const requestFromRow = (r: RequestRow, me: string | null): SongRequest => ({
 function failure(e: PostgrestError | null): WriteFailure {
   if (!e) return 'refused';
   if (/rate_limited/.test(e.message)) return 'limited';
-  if (e.code === '42501' || e.code === 'PGRST301' || /JWT/.test(e.message)) return 'signin';
+  // Signed in but not allowed (for example a banned account): a normal refusal, not a sign-in prompt.
+  if (e.code === '42501') return account.value ? 'refused' : 'signin';
+  if (e.code === 'PGRST301' || /JWT/.test(e.message)) return 'signin';
   if (!e.code && /fetch|network/i.test(e.message)) return 'offline';
   return 'refused';
 }

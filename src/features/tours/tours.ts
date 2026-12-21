@@ -1,6 +1,7 @@
 import { signal } from '@preact/signals';
 import { TOURS } from '../../content/tours';
-import { tx } from '../../i18n';
+import { tx, hasMsg } from '../../i18n';
+import { backendConfigured } from '../../data/supabase';
 import { toursEnabled, toursSeen } from '../../state/settings';
 import { addPanel, viewOf, welcomeOpen } from '../../state/ui';
 
@@ -27,7 +28,11 @@ export function startTour(name: string, force = false): void {
     .map((sel, i) => ({
       el: document.querySelector(sel),
       title: tx(`tours.${name}.${i}.title`),
-      text: tx(`tours.${name}.${i}.text`),
+      // With a shared library, contributions are reviewed first; the tour says so.
+      text:
+        backendConfigured && hasMsg(`tours.${name}.${i}.textModerated`)
+          ? tx(`tours.${name}.${i}.textModerated`)
+          : tx(`tours.${name}.${i}.text`),
     }))
     .filter((s): s is TourStep => visible(s.el));
   if (!steps.length) return;

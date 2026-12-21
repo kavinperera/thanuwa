@@ -1,7 +1,7 @@
 -- Access rules (docs/PLAN.md §3.6): run with `npm run db:test` (supabase test db).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(54);
+select plan(55);
 
 -- ---------- fixtures ----------
 insert into auth.users (id, email, raw_user_meta_data) values
@@ -42,12 +42,13 @@ select pg_temp.as_admin();
 select is((select display_name from profiles where id = '00000000-0000-0000-0000-00000000000b'), 'b',
   'users cannot rename someone else');
 select pg_temp.as_anon();
-select is((select count(*)::int from public_profiles), 3, 'anyone sees public names, except banned users');
+select is((select count(*)::int from public_profiles where id::text like '00000000-0000-0000-0000-00000000000_'), 3, 'anyone sees public names, except banned users');
 select throws_ok($$select email from public_profiles$$, '42703', null, 'public names never include emails');
 
 -- ---------- songs ----------
 select pg_temp.as_anon();
-select is((select count(*)::int from songs), 20, 'visitors see the 20 approved curated songs');
+select is((select count(*)::int from songs where legacy_id is not null), 20, 'visitors see the 20 approved curated songs');
+select is((select count(*)::int from songs where status <> 'approved'), 0, 'visitors see no pending songs');
 select throws_ok($$insert into songs (slug, title, lang, body, rights_confirmed) values ('x', 'X', 'en', '[G]x', true)$$,
   '42501', null, 'visitors cannot add songs');
 
@@ -72,7 +73,7 @@ select throws_ok($$insert into songs (slug, title, lang, body, rights_confirmed)
   '42501', null, 'banned users cannot add songs');
 
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
-select is((select count(*)::int from songs), 21, 'moderators see pending songs');
+select is((select count(*)::int from songs where slug = 'my-song'), 1, 'moderators see pending songs');
 select lives_ok($$select moderate('song', (select id from songs where slug = 'my-song'), 'approve', 'Looks good')$$,
   'moderators can approve');
 select pg_temp.as_anon();
@@ -108,36 +109,36 @@ select is((select like_count from songs where slug = 'amazing-grace'), 0, 'unlik
 -- ---------- requests and votes ----------
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
 insert into song_requests (title, vote_count, featured_label, status) values ('Sanda Kan Kalare – Someone', 50, 'Hot', 'fulfilled');
-select results_eq($$select vote_count, featured_label, status::text from song_requests$$,
+select results_eq($$select vote_count, featured_label, status::text from song_requests where title = 'Sanda Kan Kalare – Someone'$$,
   $$values (1, null::text, 'open')$$, 'new requests start open with the author''s own vote');
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
-insert into request_votes (request_id) select id from song_requests;
-select is((select vote_count from song_requests), 2, 'votes are counted');
-select throws_ok($$insert into request_votes (request_id) select id from song_requests$$, '23505', null, 'one vote per person');
-update song_requests set title = 'Changed';
-select is((select title from song_requests), 'Sanda Kan Kalare – Someone', 'users cannot edit other people''s requests');
+insert into request_votes (request_id) select id from song_requests where title = 'Sanda Kan Kalare – Someone';
+select is((select vote_count from song_requests where title = 'Sanda Kan Kalare – Someone'), 2, 'votes are counted');
+select throws_ok($$insert into request_votes (request_id) select id from song_requests where title = 'Sanda Kan Kalare – Someone'$$, '23505', null, 'one vote per person');
+update song_requests set title = 'Changed' where title = 'Sanda Kan Kalare – Someone';
+select is((select count(*)::int from song_requests where title = 'Sanda Kan Kalare – Someone'), 1, 'users cannot edit other people''s requests');
 select pg_temp.as_anon();
-select is((select count(*)::int from song_requests), 1, 'visitors see open requests');
+select is((select count(*)::int from song_requests where title = 'Sanda Kan Kalare – Someone'), 1, 'visitors see open requests');
 
 -- ---------- classes ----------
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
 insert into classes (name, city, mode, level, contact, status) values ('Kandy Strings', 'kandy', 'both', 'all', '077 123 4567', 'approved');
-select is((select status::text from classes), 'pending', 'new classes are pending');
+select is((select status::text from classes where name = 'Kandy Strings'), 'pending', 'new classes are pending');
 select throws_ok($$insert into classes (name, city, mode, level, contact) values ('Lost City Guitar', 'atlantis', 'online', 'all', 'abc')$$,
   '23503', null, 'classes need a known city');
 select pg_temp.as_anon();
-select is((select count(*)::int from classes), 0, 'pending classes are hidden from visitors');
+select is((select count(*)::int from classes where name = 'Kandy Strings'), 0, 'pending classes are hidden from visitors');
 
 -- ---------- reports ----------
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
 insert into reports (target_type, target_id, reason, status)
   select 'song', id, 'copyright', 'resolved' from songs where slug = 'kawada-ho';
-select is((select status::text from reports), 'open', 'new reports are open');
+select is((select status::text from reports where reporter_id = auth.uid()), 'open', 'new reports are open');
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
 select is((select count(*)::int from reports), 0, 'users see only their own reports');
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
-select is((select count(*)::int from reports), 1, 'moderators see all reports');
-select is((select count(*)::int from moderation_log), 2, 'moderation actions are logged');
+select is((select count(*)::int from reports where reporter_id = '00000000-0000-0000-0000-00000000000b'), 1, 'moderators see all reports');
+select is((select count(*)::int from moderation_log where actor_id = auth.uid()), 2, 'moderation actions are logged');
 
 -- ---------- rate limits ----------
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');

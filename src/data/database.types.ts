@@ -783,6 +783,23 @@ export type Database = {
         };
         Relationships: [];
       };
+      report_queue: {
+        Row: {
+          created_at: string;
+          details: string | null;
+          id: string;
+          open_reports: number | null;
+          reason: Database['public']['Enums']['report_reason'];
+          status: Database['public']['Enums']['report_status'];
+          target_id: string;
+          target_slug: string | null;
+          target_status: string | null;
+          target_title: string | null;
+          target_type: Database['public']['Enums']['report_target'];
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
     };
     Functions: {
       can_contribute: { Args: Record<PropertyKey, never>; Returns: boolean };
@@ -801,6 +818,7 @@ export type Database = {
       get_progress: { Args: Record<PropertyKey, never>; Returns: Json };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_moderator: { Args: Record<PropertyKey, never>; Returns: boolean };
+      lyric_line_count: { Args: { body: string }; Returns: number };
       moderate: {
         Args: {
           action: string;
@@ -815,6 +833,16 @@ export type Database = {
       set_role: { Args: { new_role: Database['public']['Enums']['user_role']; user_id: string }; Returns: undefined };
       show_limit: { Args: Record<PropertyKey, never>; Returns: number };
       show_trgm: { Args: { '': string }; Returns: string[] };
+      similar_songs: {
+        Args: { song: string };
+        Returns: {
+          artist: string;
+          id: string;
+          score: number;
+          slug: string;
+          title: string;
+        }[];
+      };
       sync_progress: { Args: { payload: Json; replace?: boolean }; Returns: Json };
     };
     Enums: {

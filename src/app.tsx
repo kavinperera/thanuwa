@@ -1,5 +1,5 @@
 import { useEffect } from 'preact/hooks';
-import { LocationProvider, Route, Router, useLocation } from 'preact-iso';
+import { LocationProvider, Route, Router, lazy, useLocation } from 'preact-iso';
 import { playChord } from './audio/engine';
 import { Chords } from './features/chords/Chords';
 import { Community } from './features/community/Community';
@@ -8,6 +8,10 @@ import { Learn } from './features/learn/Learn';
 import { Welcome } from './features/onboarding/Welcome';
 import { Profile } from './features/account/Profile';
 import { SignInSheet } from './features/account/SignIn';
+import { ReportDialog } from './features/moderation/Report';
+
+// The moderation page is only for moderators, so it loads on demand.
+const Admin = lazy(() => import('./features/moderation/Admin').then((m) => m.Admin));
 import { Practice } from './features/practice/Practice';
 import { Settings } from './features/settings/Settings';
 import { Footer } from './features/shell/Footer';
@@ -118,12 +122,14 @@ export function App() {
           <Route path={href('/practice')} component={Practice} />
           <Route path={href('/community')} component={Community} />
           <Route path={href('/me')} component={Profile} />
+          <Route path={href('/admin')} component={Admin} />
           <Route default component={Home} />
         </Router>
       </main>
       <ViewEffects />
       <AddSongPanel />
       <SignInSheet />
+      <ReportDialog />
       <Footer />
       <TourOverlay />
       <Welcome />

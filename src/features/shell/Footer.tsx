@@ -1,3 +1,4 @@
+import { backendConfigured } from '../../data/supabase';
 import { t } from '../../i18n';
 import { Mascot } from '../../ui/Sym';
 
@@ -31,7 +32,10 @@ export function Footer() {
               </>
             ))}
           </p>
-          <p style="margin-bottom:0">{t('footer.note')}</p>
+          <p style="margin-bottom:0">
+            {t('footer.note')}
+            {backendConfigured && <> {t('footer.takedown')}</>}
+          </p>
         </div>
       </div>
     </footer>

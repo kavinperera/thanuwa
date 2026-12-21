@@ -6,6 +6,8 @@ import { allClasses, allRequests, library, myClasses, myRequests, voted, votedSe
 import type { ClassLevel, ClassMode } from '../../data/types';
 import { t, tx } from '../../i18n';
 import { openAdd, openSignIn } from '../../state/ui';
+import { backendConfigured } from '../../data/supabase';
+import { ReportButton } from '../moderation/Report';
 import { toast } from '../../ui/feedback';
 import { Icon64 } from '../../ui/Sym';
 import { Band } from '../shell/Band';
@@ -143,7 +145,7 @@ function ClassBoard() {
           {t('community.about')}
           <input id="cAbout" placeholder={t('community.aboutPh')} maxLength={240} {...field('about')} />
         </label>
-        <p class="sm mu">{t('community.public')}</p>
+        <p class="sm mu">{backendConfigured ? t('community.publicModerated') : t('community.public')}</p>
         <div style="display:flex;gap:8px">
           <button class="btn p s">{t('community.post')}</button>
           <button class="btn s" type="button" id="clCancel" onClick={() => setFormOpen(false)}>
@@ -165,6 +167,9 @@ function ClassBoard() {
                 <span class="chip">{tx(`community.level.${x.level}`)}</span>
                 {x.fee ? <span class="chip">{t('community.feeMonth', { fee: (+x.fee).toLocaleString() })}</span> : null}
               </div>
+              {x.status && x.status !== 'approved' && (
+                <span class={`chip st-${x.status}`}>{tx(`status.${x.status}`)}</span>
+              )}
               {x.about && <div class="mu">{x.about}</div>}
               <div class="sm" style="margin-top:6px">
                 <b>{t('community.contactLabel')}</b>{' '}
@@ -176,6 +181,11 @@ function ClassBoard() {
                   x.contact
                 )}
               </div>
+              {x.status === 'approved' && !x.mine && (
+                <div style="margin-top:8px">
+                  <ReportButton target="class" id={x.id} title={x.name} />
+                </div>
+              )}
             </div>
           ))
         ) : (
@@ -246,6 +256,7 @@ function Requests() {
                 <button class="btn s" onClick={() => openAdd({ title: r.title, artist: '', lang: 'si' })}>
                   {t('common.add')}
                 </button>
+                {r.remote && !r.mine && <ReportButton target="request" id={r.id} title={r.title} compact />}
               </span>
             </div>
           ))

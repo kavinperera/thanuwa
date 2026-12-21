@@ -38,8 +38,13 @@ export const likedSet = computed(() => new Set([...liked.value, ...(library.myLi
 export const votedSet = computed(() => new Set([...voted.value, ...(library.myVotes?.value ?? [])]));
 export const favSet = computed(() => new Set(favourites.value));
 
-export const findSong = (idOrSlug: string): Song | undefined =>
-  allSongs.value.find((s) => s.slug === idOrSlug) ?? allSongs.value.find((s) => s.id === idOrSlug);
+/** Finds a song by slug or id; moderators can also open songs that are waiting for review. */
+export const findSong = (idOrSlug: string): Song | undefined => {
+  const match = (s: Song) => s.slug === idOrSlug || s.id === idOrSlug;
+  return (
+    allSongs.value.find((s) => s.slug === idOrSlug) ?? allSongs.value.find(match) ?? library.songs.value.find(match)
+  );
+};
 
 export const allClasses = computed(() =>
   library.status.value === 'online' ? [...library.classes.value, ...myClasses.value] : myClasses.value,

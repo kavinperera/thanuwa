@@ -388,7 +388,8 @@
     "voted": "Already voted",
     "wanted": "Chords wanted",
     "postedPending": "Sent for review. Your class appears once a moderator approves it.",
-    "limited": "That’s the limit for today. Please try again tomorrow."
+    "limited": "That’s the limit for today. Please try again tomorrow.",
+    "publicModerated": "Everything here is shown to everyone who opens the site, once a moderator approves it."
   },
   "footer": {
     "tagline": " · free guitar lessons from Sri Lanka",
@@ -400,7 +401,8 @@
       "compare": "Chord site comparison",
       "chordpro": "ChordPro"
     },
-    "note": "Popular songs show chord progressions only; find lyrics on licensed services and support the artists. Illustrations and starter songs are original to Thanuwa."
+    "note": "Popular songs show chord progressions only; find lyrics on licensed services and support the artists. Illustrations and starter songs are original to Thanuwa.",
+    "takedown": "Rights holder? Email takedown@thanuwa.lk and we’ll remove it."
   },
   "tour": {
     "skip": "Skip tour",
@@ -864,7 +866,8 @@
       },
       "3": {
         "title": "Publish",
-        "text": "Your song appears for everyone, and you earn 30 XP."
+        "text": "Your song appears for everyone, and you earn 30 XP.",
+        "textModerated": "Moderators check it, then it appears for everyone. You earn 30 XP for sharing."
       }
     },
     "chords": {
@@ -1021,5 +1024,93 @@
     "deleted": "Your account was deleted.",
     "moderation": "Moderation",
     "openAdmin": "Open the moderation page"
+  },
+  "report": {
+    "button": "Report",
+    "buttonLabel": "Report a problem with “{title}”",
+    "title": "Report a problem",
+    "why": "What’s wrong?",
+    "reasons": {
+      "copyright": "It copies lyrics or music without permission",
+      "wrong_chords": "The chords are wrong",
+      "spam": "Spam or advertising",
+      "offensive": "Offensive or hateful",
+      "personal_info": "It shares someone’s private details",
+      "other": "Something else"
+    },
+    "details": "Details (optional)",
+    "detailsPh": "e.g. which line, or a link to the original",
+    "takedown": "Rights holders can also email takedown@thanuwa.lk. We act quickly.",
+    "send": "Send report",
+    "thanks": "Thanks. A moderator will look at it.",
+    "limited": "You’ve sent a lot of reports today. Please try again tomorrow.",
+    "failed": "Couldn’t send the report. Please try again."
+  },
+  "admin": {
+    "title": "Moderation",
+    "lead": "Check new songs and classes, act on reports, and look after the community.",
+    "signIn": "Sign in with a moderator account to open this page.",
+    "notAllowed": "Only moderators can open this page.",
+    "loading": "Loading…",
+    "tabs": {
+      "songs": "Pending songs",
+      "classes": "Pending classes",
+      "reports": "Reports",
+      "requests": "Requests",
+      "users": "Users",
+      "log": "Log"
+    },
+    "by": "by {name}",
+    "lyricLines": "{n} lyric lines",
+    "chords": "{n} chords",
+    "flag": {
+      "long_lyrics": "Long lyrics: check copyright",
+      "possible_duplicate": "Possible duplicate",
+      "unknown_link": "Non-YouTube link",
+      "reported": "Reported by several people"
+    },
+    "video": "Video link",
+    "editBody": "Edit the song text",
+    "note": "Note to the person who shared it",
+    "notePh": "e.g. Please add only the chords for the chorus",
+    "approve": "Approve",
+    "reject": "Reject",
+    "takeDown": "Take down",
+    "dismiss": "Dismiss (keep it)",
+    "edit": "Edit text",
+    "doneEditing": "Done editing",
+    "checkDupes": "Check duplicates",
+    "noDupes": "No similar approved songs.",
+    "emptySongs": "No songs waiting. 🎉",
+    "emptyClasses": "No classes waiting.",
+    "emptyReports": "No open reports.",
+    "emptyRequests": "No open requests.",
+    "target": {
+      "song": "Song",
+      "class": "Class",
+      "request": "Request"
+    },
+    "openReports": "{n} open reports",
+    "featureLabel": "Label, e.g. Trending now",
+    "feature": "Feature",
+    "fulfil": "Mark fulfilled",
+    "remove": "Remove",
+    "searchUsers": "Search by name or email",
+    "role": "Role",
+    "ban": "Ban",
+    "unban": "Unban",
+    "banned": "Banned",
+    "saved": "Saved",
+    "failed": "That didn’t work. Please try again.",
+    "done": {
+      "approve": "Approved",
+      "reject": "Rejected",
+      "take_down": "Taken down",
+      "restore": "Restored",
+      "edit": "Saved",
+      "remove": "Removed",
+      "fulfil": "Marked fulfilled",
+      "feature": "Featured"
+    }
   }
 }

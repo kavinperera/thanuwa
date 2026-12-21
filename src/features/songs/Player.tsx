@@ -8,6 +8,7 @@ import type { Song } from '../../data/types';
 import { t, tx } from '../../i18n';
 import { addXP } from '../../state/progress';
 import { closeSong, openSignIn } from '../../state/ui';
+import { ReportButton } from '../moderation/Report';
 import { capoFind } from '../../theory/capo';
 import { difficultyOf } from '../../theory/difficulty';
 import { isEasy } from '../../theory/shapes';
@@ -249,6 +250,9 @@ export function Player({ song: s }: { song: Song }) {
             <button class="btn s" onClick={() => download(fileName(s.title) + '.txt', toText(s, tr))}>
               {t('player.txt')}
             </button>
+            {(s.remote || library.status.value === 'online') && !s.mine && s.source === 'community' && (
+              <ReportButton target="song" id={s.id} title={s.title} />
+            )}
             <button
               class="btn s"
               onClick={async () => {

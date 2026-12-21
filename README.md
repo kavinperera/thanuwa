@@ -112,6 +112,24 @@ gets the code `123456` locally.
 - Profile page `/me`: name, city, a short bio, stats, badges, shared songs with their review status,
   songbook, sign-out and account deletion.
 
+### Moderation and copyright
+
+- New songs and classes start as **pending**: only their author (with a "Pending review" chip) and
+  moderators see them. Editing an approved song sends it back for review. Taken-down songs can't be edited.
+- Moderation page `/admin` (moderators only, enforced by the database): pending songs with the raw text
+  beside the rendered sheet, a lyric-line count, automatic flags (long lyrics, possible duplicate,
+  non-YouTube link, reported), a duplicate check, edit-before-approve, and approve / reject (with a note to
+  the author) / take down. Tabs for classes, reports, requests (feature as "Chords wanted", fulfil, remove),
+  users (roles for admins, ban) and a log of every action.
+- A **Report** button on shared songs, classes and requests. Three copyright, offensive or privacy reports
+  from different people hide the item until a moderator looks at it.
+- Curated "chords only" songs can never hold lyrics (a database check). The sharing checkbox is required
+  by the database. Rights holders are pointed to `takedown@thanuwa.lk` in the footer and report dialog.
+- Daily limits: 5 songs, 3 classes, 10 requests and 20 reports per person (moderators exempt).
+
+This is a practical policy, not legal advice; a short review by a Sri Lankan IP lawyer before launch is
+worth it.
+
 ### Set up a real Supabase project
 
 1. Create a project at supabase.com (region: Mumbai, closest to Sri Lanka).
