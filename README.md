@@ -59,9 +59,13 @@ and a GitHub Pages site on a free plan is public. The workflow file says how to 
 - The build uses the base path `/thanuwa/`. All app code uses root paths such as `/songs`; `src/base.ts`
   adds and removes the prefix. With a custom domain (e.g. thanuwa.lk) the base path becomes `/`
   automatically.
-- GitHub Pages has no URL rewrites, so the workflow copies `index.html` to `404.html`. Links such as
-  `/thanuwa/songs/kawada-ho` then load the app (with an HTTP 404 status until pre-rendered pages arrive in
-  a later phase).
+- Every page and song is pre-rendered (`learn.html`, `songs/kawada-ho.html`, …), which GitHub Pages
+  serves at `/thanuwa/learn` and `/thanuwa/songs/kawada-ho`. The workflow also copies `index.html` to
+  `404.html`, so a song shared after the last build still opens.
+- Repository variables (Settings → Secrets and variables → Actions → Variables) named like the
+  environment variables below are passed to the build.
+- Cloudflare Pages or Netlify work the same way, for free, with a private repository: build command
+  `npm run build`, output folder `dist`, and the same environment variables.
 
 ## Search engines, link previews and offline use
 
@@ -109,19 +113,45 @@ follow it. Sinhala and Tamil strings load only when chosen.
 None are required: without them the app runs entirely on the device, like the prototype. Copy
 `.env.example` to `.env.local` to turn features on. Never commit `.env` files or secrets.
 
-| Variable                  | Secret?                                                | Purpose                                                                                    |
-| ------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `VITE_SUPABASE_URL`       | No                                                     | Supabase project URL. Turns on accounts and the shared library                             |
-| `VITE_SUPABASE_ANON_KEY`  | No (public by design, protected by Row Level Security) | Supabase client key                                                                        |
-| `VITE_AUTH_PROVIDERS`     | No                                                     | Sign-in methods to show: `google,email,phone` (default all)                                |
-| `VITE_TURNSTILE_SITE_KEY` | No                                                     | Cloudflare Turnstile CAPTCHA on sign-in codes                                              |
-| `VITE_SITE_URL`           | No                                                     | Public address for canonical links, sitemap and share cards (default `https://thanuwa.lk`) |
-| `BASE_PATH`               | No (build only)                                        | Serve from a sub-path, e.g. `/thanuwa/` on GitHub Pages (default `/`)                      |
+| Variable                  | Secret?                                                | Purpose                                                                                           |
+| ------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `VITE_SUPABASE_URL`       | No                                                     | Supabase project URL. Turns on accounts and the shared library                                    |
+| `VITE_SUPABASE_ANON_KEY`  | No (public by design, protected by Row Level Security) | Supabase client key                                                                               |
+| `VITE_AUTH_PROVIDERS`     | No                                                     | Sign-in methods to show: `google,email,phone` (default all)                                       |
+| `VITE_TURNSTILE_SITE_KEY` | No                                                     | Cloudflare Turnstile CAPTCHA on sign-in codes                                                     |
+| `VITE_SITE_URL`           | No                                                     | Public address for canonical links, sitemap and share cards (default `https://thanuwa.lk`)        |
+| `BASE_PATH`               | No (build only)                                        | Serve from a sub-path, e.g. `/thanuwa/` on GitHub Pages (default `/`)                             |
+| `VITE_UMAMI_SRC`          | No                                                     | Umami script address, e.g. `https://cloud.umami.is/script.js`. With the id, turns on visit counts |
+| `VITE_UMAMI_WEBSITE_ID`   | No                                                     | Umami website id                                                                                  |
+| `VITE_SENTRY_DSN`         | No (public by design)                                  | Sentry project DSN. Turns on error reports                                                        |
+| `VITE_RELEASE`            | No                                                     | Release name attached to error reports, e.g. the git commit                                       |
 
 Secrets never go in the app or this repository. They live in the Supabase dashboard (Google OAuth client
 secret, SMS gateway credentials, Turnstile secret key) or in GitHub Actions secrets
 (`SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_REF` for applying migrations). The
 Supabase service-role key is not used anywhere.
+
+## Accessibility, analytics and error reports
+
+- Every page, the song player and the settings, add-song and welcome dialogs are checked with axe
+  (WCAG 2.1 A and AA) in the browser tests. Lighthouse accessibility is 98–100.
+- **Analytics (Umami)** count page visits and a few anonymous events (`xp` with the reason, such as
+  `lesson`). No cookies, no IP addresses, Do Not Track respected, search words left out.
+- **Error reports (Sentry)** collect no user fields, cookies, headers, request bodies or query strings,
+  and email addresses and phone numbers are blanked out of error text before sending.
+- Both load only after the page is idle, and only when their variables are set. With either one, or
+  accounts, switched on, the footer links to `/privacy`, which describes only the services that are on.
+
+## Launch checklist
+
+1. Create the Supabase project (see below) and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+2. Choose hosting: Cloudflare Pages (free, works with this private repository) is recommended; GitHub Pages
+   needs the repository to be public or a paid plan.
+3. Point `thanuwa.lk` at it (a CNAME at your DNS provider) and set `VITE_SITE_URL=https://thanuwa.lk`.
+4. Optional: Umami and Sentry accounts, then their variables.
+5. Have a native speaker review `src/i18n/si.json` and complete `ta.json`.
+6. Have a Sri Lankan IP lawyer look over the copyright policy and takedown process.
+7. Submit `https://thanuwa.lk/sitemap.xml` in Google Search Console.
 
 ## Accounts and the database (Supabase)
 

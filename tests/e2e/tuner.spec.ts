@@ -50,7 +50,7 @@ test('the microphone tuner hears a flat A string', async ({ page }) => {
   await page.goto('/practice');
   await page.locator('#tunMic').click();
   const meter = page.locator('#tunMeter');
-  await expect(meter.locator('.note')).toHaveText('A', { timeout: 8000 });
+  await expect(meter.locator('.mt-note')).toHaveText('A', { timeout: 8000 });
   await expect(meter.locator('.cents')).toContainText(/^-(1[5-9]|2[0-5]) cents/);
   await expect(meter).toHaveClass(/flat/);
   await expect(page.locator('#tunBtns button[data-i="1"]')).toHaveClass(/on/);

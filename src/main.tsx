@@ -8,6 +8,7 @@ import { initAuth } from './state/auth';
 import { startSync } from './state/sync';
 import './styles';
 import { registerPwa } from './pwa';
+import { startObservability } from './observability';
 
 // Old prototype links such as thanuwa.lk/#songs now live at /songs.
 const legacy = location.hash.slice(1);
@@ -27,3 +28,4 @@ if (backendConfigured) {
 }
 
 void registerPwa();
+startObservability();

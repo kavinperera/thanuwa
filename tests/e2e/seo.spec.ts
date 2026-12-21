@@ -27,3 +27,11 @@ test('the tab title follows the page', async ({ page }) => {
   await page.goto('/learn');
   await expect(page).toHaveTitle(/Learn guitar/);
 });
+
+test('the privacy page explains what is kept on the device', async ({ page }) => {
+  await page.goto('/privacy');
+  await expect(page.locator('#pv-device')).toBeVisible();
+  await expect(page.locator('#pv-mic')).toBeVisible();
+  // Services that are switched off in this build are not described.
+  await expect(page.locator('#pv-analytics')).toHaveCount(0);
+});

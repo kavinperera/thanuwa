@@ -34,6 +34,10 @@
       "admin": {
         "title": "Moderation · Thanuwa",
         "description": "Free guitar lessons from Sri Lanka: a six-level path, Sinhala and English songs with play-along, transpose and capo tools, a tuner, metronome and practice games."
+      },
+      "privacy": {
+        "title": "Privacy · Thanuwa",
+        "description": "What Thanuwa keeps about you, where it is kept, and how to delete it."
       }
     },
     "song": {
@@ -446,7 +450,8 @@
       "chordpro": "ChordPro"
     },
     "note": "Popular songs show chord progressions only; find lyrics on licensed services and support the artists. Illustrations and starter songs are original to Thanuwa.",
-    "takedown": "Rights holder? Email takedown@thanuwa.lk and we’ll remove it."
+    "takedown": "Rights holder? Email takedown@thanuwa.lk and we’ll remove it.",
+    "privacy": "Privacy"
   },
   "tour": {
     "skip": "Skip tour",
@@ -1179,6 +1184,34 @@
       "nomic": "No microphone was found. Tune by ear with the reference tones.",
       "unsupported": "This browser cannot use the microphone. Tune by ear with the reference tones.",
       "failed": "The microphone could not start. Tune by ear with the reference tones."
+    }
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "Thanuwa is free and has no adverts. We keep as little about you as we can.",
+    "device": {
+      "title": "On your device",
+      "text": "Your progress, XP, songbook, practice log and settings are kept in your browser’s storage. Nothing is sent anywhere unless you sign in. Clearing your browser data, or Settings → Reset my progress, removes it."
+    },
+    "account": {
+      "title": "If you sign in",
+      "text": "We keep your email address or phone number (to send sign-in codes), the name, city and short bio you choose, your progress, and the songs, classes and requests you share. Only the name and city are public. Data is stored by Supabase in Mumbai. Your profile page has a button that deletes your account and everything in it straight away."
+    },
+    "mic": {
+      "title": "The microphone",
+      "text": "The tuner listens only while it is open and measures pitch on your device. Sound is never recorded or sent anywhere."
+    },
+    "analytics": {
+      "title": "Visit counts",
+      "text": "We count page visits and a few anonymous events (such as “lesson finished”) with Umami. It uses no cookies, stores no IP address and respects Do Not Track."
+    },
+    "errors": {
+      "title": "Error reports",
+      "text": "When something breaks, a report with the error and the page (without your name, email, phone or search words) goes to Sentry so we can fix it."
+    },
+    "rights": {
+      "title": "Questions and takedowns",
+      "text": "Email hello@thanuwa.lk about your data, or takedown@thanuwa.lk if you hold the rights to something shared here."
     }
   }
 }

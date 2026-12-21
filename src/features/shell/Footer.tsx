@@ -1,3 +1,5 @@
+import { href } from '../../base';
+import { analyticsOn, errorReportsOn } from '../../observability';
 import { backendConfigured } from '../../data/supabase';
 import { t } from '../../i18n';
 import { Mascot } from '../../ui/Sym';
@@ -35,6 +37,12 @@ export function Footer() {
           <p style="margin-bottom:0">
             {t('footer.note')}
             {backendConfigured && <> {t('footer.takedown')}</>}
+            {(backendConfigured || analyticsOn || errorReportsOn) && (
+              <>
+                {' '}
+                <a href={href('/privacy')}>{t('footer.privacy')}</a>
+              </>
+            )}
           </p>
         </div>
       </div>

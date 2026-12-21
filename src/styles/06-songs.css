@@ -397,3 +397,9 @@ textarea {
   margin: 10px 0;
   display: none;
 }
+/* AA contrast for links inside notes (the link colour was too light on lemon) */
+.note a {
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: underline;
+}

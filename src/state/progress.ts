@@ -1,3 +1,4 @@
+import { track } from '../observability';
 import { computed } from '@preact/signals';
 import { LEVELS, type Level } from '../content/levels';
 import { t, tx } from '../i18n';
@@ -34,6 +35,7 @@ export type XpReason = 'lesson' | 'song' | 'share' | 'changes' | 'ear' | 'fretbo
 export function addXP(n: number, why: XpReason): void {
   xp.value += n;
   toast(t('xp.toast', { n, why: tx(`xp.why.${why}`) }));
+  track('xp', { why });
   checkBadges();
 }
 

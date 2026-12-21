@@ -55,12 +55,12 @@
   flex-direction: column;
   gap: 2px;
 }
-.mic-tuner .note {
+.mic-tuner .mt-note {
   font-family: 'Lilita One';
   font-size: 48px;
   line-height: 1;
 }
-.mic-tuner.ok .note {
+.mic-tuner.ok .mt-note {
   color: #0f8f79;
 }
 .mic-tuner .cents {

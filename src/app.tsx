@@ -9,6 +9,7 @@ import { Welcome } from './features/onboarding/Welcome';
 import { Profile } from './features/account/Profile';
 import { SignInSheet } from './features/account/SignIn';
 import { ReportDialog } from './features/moderation/Report';
+import { Privacy } from './features/legal/Privacy';
 
 // The moderation page is only for moderators, so it loads on demand.
 const Admin = lazy(() => import('./features/moderation/Admin').then((m) => m.Admin));
@@ -132,6 +133,7 @@ export function App() {
           <Route path={href('/community')} component={Community} />
           <Route path={href('/me')} component={Profile} />
           <Route path={href('/admin')} component={Admin} />
+          <Route path={href('/privacy')} component={Privacy} />
           <Route default component={Home} />
         </Router>
       </main>

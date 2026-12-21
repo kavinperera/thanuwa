@@ -110,7 +110,7 @@ export function MicTuner({ onString, onClose }: { onString: (i: number) => void;
         </svg>
       </div>
       <div class="readout">
-        <b class="note">{reading ? reading.note : '–'}</b>
+        <b class="mt-note">{reading ? reading.note : '–'}</b>
         <span class="cents">
           {reading
             ? `${reading.cents > 0 ? '+' : ''}${Math.round(reading.cents)} ${t('tuner.cents')}`

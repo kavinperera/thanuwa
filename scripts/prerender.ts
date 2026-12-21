@@ -74,6 +74,11 @@ for (const view of ssr.VIEWS) {
   write(meta.path, page(await ssr.renderPath(meta.path), ssr.headTags(meta)));
   urls.push(meta.path);
 }
+{
+  const meta = ssr.pageMeta('privacy');
+  write(meta.path, page(await ssr.renderPath(meta.path), ssr.headTags(meta)));
+  urls.push(meta.path);
+}
 for (const s of songs) {
   const meta = ssr.songMeta(s);
   write(meta.path, page(await ssr.renderPath(meta.path), ssr.headTags(meta)));
