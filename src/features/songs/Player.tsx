@@ -18,9 +18,7 @@ import { saveText } from '../../ui/download';
 import { toast } from '../../ui/feedback';
 import { useDialog, useScrollLock } from '../../ui/focus';
 import { Playable } from '../../ui/Playable';
-import { Sym } from '../../ui/Sym';
 import { startTour } from '../tours/tours';
-import { artColour, labelColour } from './colours';
 import { playAlongOn, setPlayAlongSpeed, startPlayAlong, stopPlayAlong } from './playalong';
 import { Sheet } from './Sheet';
 import { songTitle } from './title';
@@ -55,7 +53,6 @@ export function Player({ song: s }: { song: Song }) {
   const chords = songChords(s.body).map((c) => transposeChord(c, tr));
   const cf = capoFind(chords);
   const key = s.key ? transposeChord(s.key, tr) : (chords[0] ?? '');
-  const colourKey = s.key || chords[0];
   const pattern = patternById(s.pattern);
   const showCapoTip = !s.capo && cf.capo > 0 && cf.easy > chords.filter(isEasy).length;
 
@@ -120,19 +117,12 @@ export function Player({ song: s }: { song: Song }) {
         aria-labelledby="pTitle"
         tabIndex={-1}
       >
-        <div class="ph" style={`--c:${artColour(colourKey)}`}>
-          <Sym
-            id="vinyl"
-            viewBox="0 0 100 100"
-            class="spin"
-            style={`width:48px;height:48px;flex:none;color:${labelColour(colourKey)}`}
-            aria-hidden="true"
-          />
+        <div class="ph">
           <div style="min-width:0" translate={false}>
-            <h2 id="pTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1b1b1f">
+            <h2 id="pTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
               {songTitle(s)}
             </h2>
-            <div class="sm" style="color:#1b1b1f;font-weight:800">
+            <div class="sm" style="font-weight:800">
               {s.artist}
             </div>
           </div>

@@ -19,7 +19,7 @@
     transform: none;
   }
   .btn:hover {
-    box-shadow: 3px 3px 0 var(--ol);
+    box-shadow: var(--sh);
   }
   .scard:hover {
     box-shadow: var(--sh);

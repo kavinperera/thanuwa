@@ -99,10 +99,10 @@ test.describe('songs', () => {
     await expect(page.locator('#xpN')).toHaveText('30');
   });
 
-  test('“Add chords” on Home opens the add form pre-filled', async ({ page }) => {
+  test('“Add” on a wanted song opens the add form pre-filled', async ({ page }) => {
     await setup(page);
-    await page.goto('/');
-    await page.locator('#homeWanted').getByRole('button', { name: '+ Add chords' }).first().click();
+    await page.goto('/community');
+    await page.locator('#wantList').getByRole('button', { name: 'Add' }).first().click();
     await expect(page.locator('#addPanel .sheetw')).toBeVisible();
     await expect(page.locator('#fTitle')).toHaveValue('Adare Wediwela');
     await expect(page.locator('#fArtist')).toHaveValue('Piyath Rajapakse');

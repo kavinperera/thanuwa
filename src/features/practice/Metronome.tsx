@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { audio, click } from '../../audio/engine';
 import { atAudioTime, Loop } from '../../audio/transport';
 import { t } from '../../i18n';
-import { Icon64 } from '../../ui/Sym';
 
 /** Estimates BPM from taps within the last 3 seconds (clamped 40–200). */
 export function tapTempo(taps: number[]): number | null {
@@ -55,10 +54,7 @@ export function Metronome() {
   };
   return (
     <div class="card" id="tMetro">
-      <h3>
-        <Icon64 id="ic-metro" aria-hidden="true" />
-        {t('practice.metronome')}
-      </h3>
+      <h3>{t('practice.metronome')}</h3>
       <div class="big">
         <span id="mBpm">{bpm}</span>
         <span style="font:800 16px Nunito;color:var(--mu);text-shadow:none"> {t('common.bpm')}</span>

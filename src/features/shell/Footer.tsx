@@ -1,7 +1,7 @@
 import { href } from '../../base';
+import { Mascot } from '../../ui/Sym';
 import { backendConfigured } from '../../data/supabase';
 import { locale, t, tx } from '../../i18n';
-import { Mascot } from '../../ui/Sym';
 
 const LINKS = [
   ['fender', 'https://www.musicradar.com/news/90-of-beginner-guitar-players-give-up-within-a-year-says-fender'],

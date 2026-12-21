@@ -15,7 +15,7 @@
   border: var(--bw) solid var(--ol);
   background: var(--pp);
   text-align: left;
-  box-shadow: 3px 3px 0 var(--ol);
+  box-shadow: var(--sh);
   font-weight: 900;
   transition: transform 0.15s;
 }
@@ -32,7 +32,7 @@
 .lvtabs button.on {
   background: var(--a);
   color: var(--ai);
-  transform: translateY(-3px) rotate(-1.5deg);
+  transform: translateY(-3px);
 }
 .lvtabs button.on small {
   color: var(--ai);
@@ -69,7 +69,7 @@
   background: var(--pp);
   display: grid;
   place-items: center;
-  box-shadow: 3px 3px 0 var(--ol);
+  box-shadow: var(--sh);
   transition: transform 0.2s;
 }
 .chk svg {
@@ -88,7 +88,7 @@
 }
 .chk:active {
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--ol);
+  box-shadow: none;
 }
 .les h3 {
   margin: 4px 0 6px;
@@ -97,7 +97,7 @@
   display: flex;
   gap: 10px;
   background: var(--lemon);
-  border: 2px solid var(--ol);
+  border: 1px solid var(--ol);
   padding: 10px 14px;
   border-radius: 14px;
   margin-top: 12px;
@@ -117,10 +117,10 @@
   cursor: pointer;
   color: var(--ink);
   background: var(--pp);
-  border: 2px solid var(--ol);
+  border: 1px solid var(--ol);
   border-radius: 14px;
   padding: 4px;
-  box-shadow: 2px 2px 0 var(--ol);
+  box-shadow: none;
 }
 .acc details {
   border-bottom: 2px dashed color-mix(in srgb, var(--ol) 25%, transparent);
@@ -137,7 +137,7 @@
 }
 .acc summary::after {
   content: '+';
-  font-family: 'Lilita One';
+  font-family: var(--fd);
   font-size: 26px;
   line-height: 0.8;
 }

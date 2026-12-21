@@ -1,10 +1,9 @@
 import { href } from '../../base';
+import { Mascot } from '../../ui/Sym';
 import { useLocation } from 'preact-iso';
 import { locale, t } from '../../i18n';
 import { xp } from '../../state/progress';
 import { settingsOpen, VIEWS, pathFor, viewOf, type View } from '../../state/ui';
-import { Mascot } from '../../ui/Sym';
-import { replayCurrentTour } from '../tours/tours';
 import { AccountMenu } from './AccountMenu';
 
 const ICON: Record<View, string> = {
@@ -47,11 +46,8 @@ export function Header() {
             ))}
           </nav>
           <span class="xpb" id="xpBadge" title={t('header.xp')}>
-            ★ <span id="xpN">{xp.value}</span>
+            <span id="xpN">{xp.value}</span> {t('home.statXp')}
           </span>
-          <button class="hb" id="tourBtn" aria-label={t('header.tour')} onClick={replayCurrentTour}>
-            ?
-          </button>
           <button class="hb" id="setBtn" aria-label={t('header.settings')} onClick={() => (settingsOpen.value = true)}>
             <svg
               viewBox="0 0 24 24"

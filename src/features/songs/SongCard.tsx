@@ -4,16 +4,13 @@ import { difficultyOf } from '../../theory/difficulty';
 import { favSet } from '../../data/library';
 import type { Song } from '../../data/types';
 import { openSong } from '../../state/ui';
-import { Sym } from '../../ui/Sym';
-import { artColour, labelColour } from './colours';
 import { songTitle } from './title';
 
 export function SongCard({ song: s }: { song: Song }) {
   const k = s.key || songChords(s.body)[0] || '?';
   return (
     <button class="scard" data-open={s.id} onClick={() => openSong(s.slug)}>
-      <div class="art" style={{ background: artColour(k) }}>
-        <Sym id="vinyl" viewBox="0 0 100 100" class="vy" style={{ color: labelColour(k) }} aria-hidden="true" />
+      <div class="art">
         <div class="t">
           <span>{tx(`lang.${s.lang}`)}</span>
           {s.capo ? <span>{t('common.capo', { n: s.capo })}</span> : null}

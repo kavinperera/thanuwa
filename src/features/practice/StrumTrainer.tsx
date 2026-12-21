@@ -4,7 +4,6 @@ import { atAudioTime, Loop } from '../../audio/transport';
 import { PATTERNS, PROGRESSIONS } from '../../content/practice';
 import { t, tx } from '../../i18n';
 import { shapeFor } from '../../theory/shapes';
-import { Icon64 } from '../../ui/Sym';
 
 const SYMBOL: Record<string, string> = { '.': '·', X: '✕', D: '↓', U: '↑' };
 const TRAINER_PATTERNS = PATTERNS.slice(0, 7);
@@ -58,10 +57,7 @@ export function StrumTrainer() {
   };
   return (
     <div class="card" id="tStrum">
-      <h3>
-        <Icon64 id="ic-strum" aria-hidden="true" />
-        {t('practice.strum')}
-      </h3>
+      <h3>{t('practice.strum')}</h3>
       <div class="row">
         <select
           id="stPat"

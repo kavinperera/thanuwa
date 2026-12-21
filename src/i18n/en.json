@@ -137,25 +137,34 @@
     "badge": "New badge: {name}"
   },
   "home": {
-    "sticker": "Ayubowan! 🇱🇰 Made in Sri Lanka",
+    "sticker": "Free · Made in Sri Lanka",
     "titleA": "Learn guitar the fun way, ",
     "titleHl": "from zero",
     "titleB": " to hero.",
-    "lead": "Bite-size lessons, the Sinhala and English songs you love, and games that make practice feel like play. Twenty minutes a day. Totally free.",
-    "ctaStart": "Start learning ▶",
+    "lead": "Never touched a guitar? Perfect. Follow three simple steps: tune your guitar, learn your first chords, then play your first song. Twenty minutes a day, totally free.",
+    "ctaStart": "Start lesson 1",
     "ctaSongs": "Explore songs",
-    "factLevels": "levels",
-    "factLessons": "lessons",
-    "factTools": "tools & games",
-    "stageTap": "Tap a chord to see it and hear it",
-    "strum": "Strum",
-    "arpeggio": "Arpeggio",
-    "neckLabel": "Guitar neck showing the selected chord",
-    "hint": {
-      "major": "major",
-      "minor": "minor",
-      "barre": "major · barre"
+    "ctaTune": "How to tune your guitar",
+    "startTitle": "Start here: three steps",
+    "startLead": "New to guitar? Do these in order. Each step takes about ten minutes.",
+    "steps": {
+      "0": {
+        "title": "Tune your guitar",
+        "text": "Watch a short video and use the free tuner. A guitar that is in tune sounds right from day one.",
+        "cta": "Watch and tune"
+      },
+      "1": {
+        "title": "Learn your first chords",
+        "text": "Level 0 shows you how to hold the guitar, then your first easy chords, one small goal at a time.",
+        "cta": "Start lesson 1"
+      },
+      "2": {
+        "title": "Play your first song",
+        "text": "Put your new chords together in a simple four-chord song, with a play-along to keep you in time.",
+        "cta": "Play the song"
+      }
     },
+    "progressTitle": "Your progress",
     "continue": "Continue · Level {n} of 5",
     "next": "Next: {lesson}",
     "continueBtn": "Continue →",
@@ -185,15 +194,15 @@
     "planDone": "Plan complete! Practice logged",
     "popular": "Popular to play",
     "allSongs": "All songs →",
-    "whyTitle": "9 in 10 beginners quit. Here's how we beat that.",
+    "whyTitle": "Why beginners stay with Thanuwa",
     "why": {
       "0": {
         "big": "1 goal",
         "text": "per lesson, so you always know when you've nailed it."
       },
       "1": {
-        "big": "XP & badges",
-        "text": "make slow progress visible. A third of quitters say they feel stuck."
+        "big": "Points",
+        "text": "make slow progress visible, so you can see yourself getting better."
       },
       "2": {
         "big": "20 min",
@@ -203,17 +212,13 @@
         "big": "Free",
         "text": "play-along and fingerstyle tools other sites put behind a paywall."
       }
-    },
-    "wantedTitle": "Trending in Sri Lanka · chords wanted",
-    "communityLink": "Community →",
-    "wantedLead": "Know how to play one of these? Add the chords and help thousands of learners.",
-    "addChords": "+ Add chords"
+    }
   },
   "learn": {
     "title": "Your learning path",
     "lead": "Tick a lesson only when you've reached its goal. Each tick earns 20 XP.",
     "tab": "Level {n} · {title}",
-    "tabDone": "{done}/{total} done · ",
+    "tabDone": "{done}/{total} done",
     "levelLabel": "LEVEL {n}",
     "markDone": "Mark “{title}” as done",
     "goal": "Goal",
@@ -865,28 +870,24 @@
   "tours": {
     "home": {
       "0": {
-        "title": "Hear any chord",
-        "text": "Tap a chord name to see exactly where your fingers go, and hear how it should sound. Switch between strum and arpeggio."
+        "title": "Start here",
+        "text": "New to guitar? Follow these three steps in order: tune, learn your first chords, play your first song."
       },
       "1": {
         "title": "Pick up where you left off",
-        "text": "Your current level, next lesson, streak, XP and badges live here."
+        "text": "Your current level, next lesson, streak and points live here."
       },
       "2": {
         "title": "Today’s plan",
-        "text": "A short plan sized to the minutes you chose. Tick each step to earn XP; finishing all four logs your practice."
+        "text": "A short plan sized to the minutes you chose. Tick each step to earn points; finishing all four logs your practice."
       },
       "3": {
         "title": "Popular songs",
         "text": "Sinhala and English favourites. Tap one to open it with play-along, transpose and capo tools."
       },
       "4": {
-        "title": "Help the community",
-        "text": "Trending songs that still need chords. If you know one, add it."
-      },
-      "5": {
-        "title": "Make it yours",
-        "text": "Change the colour theme and replay these tours any time from Settings."
+        "title": "Settings and help",
+        "text": "Change the language or theme, and replay these guides any time, from Settings."
       }
     },
     "learn": {

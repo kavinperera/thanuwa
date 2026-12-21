@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import { t } from '../../i18n';
-import { reducedMotion, toast } from '../../ui/feedback';
 import { Mascot } from '../../ui/Sym';
+import { reducedMotion, toast } from '../../ui/feedback';
 import { activeTour, endTour, stepTour } from './tours';
 
 export function TourOverlay() {

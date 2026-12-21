@@ -1,6 +1,5 @@
 import type { ComponentChildren } from 'preact';
 import { hasMsg, tx } from '../../i18n';
-import { Mascot } from '../../ui/Sym';
 import { Band } from '../shell/Band';
 
 /** Numbered sections from en.json: pages.<id>.sections.0.title / .text, 1, 2… until one is missing. */
@@ -10,26 +9,11 @@ export function sectionsOf(id: string): number[] {
   return out;
 }
 
-/** A plain content page in the site's style: coloured band, then cards. */
-export function InfoPage({
-  id,
-  colour,
-  children,
-  faq,
-}: {
-  id: string;
-  colour: string;
-  children?: ComponentChildren;
-  faq?: boolean;
-}) {
+/** A plain content page in the site's style: plain header, then cards. */
+export function InfoPage({ id, children, faq }: { id: string; children?: ComponentChildren; faq?: boolean }) {
   return (
     <section class="view on info-page" id={`v-${id}`}>
-      <Band
-        colour={colour}
-        title={tx(`pages.${id}.title`)}
-        lead={<p>{tx(`pages.${id}.lead`)}</p>}
-        art={<Mascot class="art bob" aria-hidden="true" />}
-      />
+      <Band title={tx(`pages.${id}.title`)} lead={<p>{tx(`pages.${id}.lead`)}</p>} />
       <div class="wrap">
         {children}
         {sectionsOf(id).map((i) =>
@@ -50,6 +34,6 @@ export function InfoPage({
   );
 }
 
-export const About = () => <InfoPage id="about" colour="var(--lemon)" />;
-export const Faq = () => <InfoPage id="faq" colour="var(--sky)" faq />;
-export const Terms = () => <InfoPage id="terms" colour="var(--mint)" />;
+export const About = () => <InfoPage id="about" />;
+export const Faq = () => <InfoPage id="faq" faq />;
+export const Terms = () => <InfoPage id="terms" />;

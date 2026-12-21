@@ -1,16 +1,11 @@
 import { defineConfig } from '@playwright/test';
-import { pathToFileURL } from 'node:url';
-import { resolve } from 'node:path';
 
 /**
- * Two kinds of projects:
- *  - `prototype-*` load the original single-file prototype and record the reference screenshots
- *    (run with `npm run visual:baseline`).
- *  - `app-*` run against the production build and must match those references.
+ * Projects:
+ *  - `app-*` run the end-to-end flows against the production build at phone and desktop sizes.
  *  - `backend-*` (only with E2E_BACKEND=1, see `npm run e2e:backend`) run the accounts, sync and
  *    moderation flows against a local Supabase stack (`npm run db:start`).
  */
-const PROTO = pathToFileURL(resolve('prototype/thanuwa_index.html')).href;
 const PORT = 4173;
 const BACKEND_PORT = 4174;
 const BACKEND = !!process.env.E2E_BACKEND;
@@ -22,12 +17,11 @@ const sizes = [
 
 export default defineConfig({
   testDir: 'tests',
-  testMatch: ['e2e/**/*.spec.ts', 'visual/**/*.spec.ts'],
+  testMatch: ['e2e/**/*.spec.ts'],
   testIgnore: BACKEND ? [] : ['e2e-backend/**'],
-  snapshotPathTemplate: '{testDir}/visual/__screenshots__/{arg}{ext}',
   fullyParallel: true,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
-  expect: { timeout: 15_000, toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled', caret: 'hide' } },
+  expect: { timeout: 15_000 },
   use: { reducedMotion: 'reduce', deviceScaleFactor: 1, locale: 'en-GB', timezoneId: 'Asia/Colombo' },
   webServer: [
     {
@@ -46,12 +40,6 @@ export default defineConfig({
       : []),
   ],
   projects: [
-    ...sizes.map((s) => ({
-      name: `prototype-${s.name}`,
-      testMatch: 'visual/**/*.spec.ts',
-      use: { viewport: s.viewport, baseURL: PROTO },
-      metadata: { target: 'prototype' },
-    })),
     ...sizes.map((s) => ({
       name: `app-${s.name}`,
       use: { viewport: s.viewport, baseURL: `http://localhost:${PORT}` },

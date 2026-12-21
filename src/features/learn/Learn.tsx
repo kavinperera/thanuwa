@@ -6,7 +6,7 @@ import { currentLevel, done, toggleLesson } from '../../state/progress';
 import { learnLevel, openSong } from '../../state/ui';
 import { ChordDiagram } from '../../ui/ChordDiagram';
 import { Ring } from '../../ui/Ring';
-import { Icon64, Mascot } from '../../ui/Sym';
+import { Mascot } from '../../ui/Sym';
 import { Band } from '../shell/Band';
 import { Playable } from '../../ui/Playable';
 
@@ -31,12 +31,7 @@ export function Learn() {
   const count = lv.lessons.filter((l) => d.has(l.id)).length;
   return (
     <section class="view on" id="v-learn">
-      <Band
-        colour="var(--mint)"
-        title={t('learn.title')}
-        lead={<p>{t('learn.lead')}</p>}
-        art={<Icon64 id="lv3" class="art bob" aria-hidden="true" />}
-      />
+      <Band title={t('learn.title')} lead={<p>{t('learn.lead')}</p>} />
       <div class="wrap">
         <div class="lvtabs" id="lvTabs">
           {LEVELS.map((l) => {
@@ -49,7 +44,6 @@ export function Learn() {
                 aria-pressed={l.n === sel}
                 onClick={() => (learnLevel.value = l.n)}
               >
-                <Icon64 id={`lv${l.n}`} aria-hidden="true" />
                 <span>
                   {c === l.lessons.length ? '✓ ' : ''}
                   {t('learn.tab', { n: l.n, title: tx(`levels.${l.n}.title`) })}

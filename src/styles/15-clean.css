@@ -1,0 +1,218 @@
+/* Clean layer: a calmer, more professional look on top of the original styles.
+   Palette: ink, one warm accent (--a), white and warm-grey surfaces, and grey text. */
+
+/* Page headers: plain, no coloured bands or wavy edges. */
+.band {
+  background: transparent;
+  padding: 36px 0 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--ol);
+}
+.band h2 {
+  margin-bottom: 6px;
+}
+.band p {
+  color: var(--mu);
+}
+.band .art.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+}
+h2 {
+  font-size: clamp(26px, 3.2vw, 36px);
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 20px;
+}
+
+/* Header: quieter points counter. */
+.xpb {
+  background: var(--p2);
+  color: var(--ink);
+  font-size: 14px;
+}
+.btn {
+  border-radius: 12px;
+  font-weight: 800;
+}
+.btn:hover {
+  transform: none;
+  box-shadow: var(--sh2);
+}
+.btn.p {
+  border-color: transparent;
+}
+.card {
+  border-radius: var(--r);
+}
+
+/* Home hero */
+.hero {
+  background: var(--pp);
+  border-bottom: 1px solid var(--ol);
+  padding: 56px 0 40px;
+}
+.hero .wrap {
+  align-items: center;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+}
+.hero h1 {
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.hero h1 .hl {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  color: inherit;
+  display: inline;
+  text-decoration: underline;
+  text-decoration-color: var(--a);
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.12em;
+}
+.hero .lead {
+  color: var(--mu);
+  font-weight: 600;
+  max-width: 52ch;
+}
+.sticker {
+  background: var(--p2);
+  border-color: transparent;
+  box-shadow: none;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--mu);
+}
+.hero .cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.scene {
+  height: 300px;
+}
+.scene .m {
+  width: 190px;
+  height: 253px;
+  bottom: 0;
+  margin-left: -95px;
+}
+
+/* Start here: three numbered steps */
+.startpath {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.startpath .step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 20px;
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+.startpath .step:hover {
+  box-shadow: var(--sh2);
+  border-color: var(--a);
+}
+.startpath .num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--a);
+  color: var(--ai);
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+.startpath b {
+  font-size: 19px;
+}
+.startpath .go {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--at);
+  font-weight: 800;
+}
+@media (max-width: 760px) {
+  .startpath {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding: 28px 0 24px;
+  }
+  .hero .wrap {
+    grid-template-columns: 1fr;
+  }
+  .scene {
+    display: none;
+  }
+}
+
+/* Benefits: plain cards, no tilt */
+.why .card {
+  transform: none;
+}
+.why .card b {
+  color: var(--ink);
+}
+
+/* Song cards: neutral, no rainbow art */
+.scard:hover {
+  transform: none;
+}
+.scard .art {
+  height: 72px;
+  background: var(--p2);
+}
+.scard .k {
+  font-size: 32px;
+  text-shadow: none;
+  color: var(--ink);
+}
+.scard .t {
+  left: auto;
+  right: 10px;
+}
+.scard .t span {
+  background: var(--pp);
+  color: var(--ink);
+}
+.ph {
+  background: var(--pp);
+}
+
+/* Lesson level tabs without pictures */
+.lvtabs button {
+  transform: none;
+}
+
+/* Benefits on phones: heading above the text, left aligned */
+@media (max-width: 600px) {
+  .why .card {
+    display: block;
+  }
+  .why .card b {
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+}
+.why .card {
+  text-align: left;
+}
+.why .card b {
+  font-size: 28px;
+}
+.lvtabs button.on {
+  transform: none;
+}

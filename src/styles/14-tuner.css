@@ -61,7 +61,7 @@
   gap: 2px;
 }
 .mic-tuner .mt-note {
-  font-family: 'Lilita One';
+  font-family: var(--fd);
   font-size: 48px;
   line-height: 1;
 }
@@ -103,7 +103,7 @@
   }
 }
 
-/* Sinhala and Tamil: Lilita One has no Sinhala or Tamil letters, and both scripts need more
+/* Sinhala and Tamil: both scripts need more
    room above and below the line than Latin. */
 :lang(si) body,
 :lang(ta) body {
@@ -138,7 +138,8 @@
 }
 details.faq summary {
   cursor: pointer;
-  font-family: 'Lilita One', 'Noto Sans Sinhala', 'Noto Sans Tamil', Nunito, sans-serif;
+  font-family: var(--fd);
+  font-weight: 800;
   font-size: 20px;
   list-style-position: outside;
 }
@@ -230,7 +231,7 @@ details.faq[open] summary {
   background: var(--a);
   border: var(--bw) solid var(--ol);
   font:
-    400 22px 'Lilita One',
+    800 20px Nunito,
     sans-serif;
 }
 .tg-steps h3 {
@@ -255,7 +256,7 @@ details.faq[open] summary {
     sans-serif;
   padding: 6px 10px;
   border-radius: 10px;
-  border: 3px solid #1b1b1f;
+  border: 1px solid var(--ol);
   color: #1b1b1f;
   display: inline-block;
 }

@@ -13,7 +13,7 @@
   border: var(--bw) solid var(--ol);
   background: var(--pp);
   font-weight: 900;
-  box-shadow: 2px 2px 0 var(--ol);
+  box-shadow: none;
 }
 .ctabs button.on {
   background: var(--ink);
@@ -32,11 +32,11 @@
   padding: 10px 8px 8px;
   text-align: center;
   cursor: pointer;
-  box-shadow: 3px 3px 0 var(--ol);
+  box-shadow: var(--sh);
   transition: transform 0.15s;
 }
 .cbox:hover {
-  transform: rotate(-3deg) translateY(-3px);
+  transform: translateY(-3px);
 }
 .cbox svg {
   width: 100%;
@@ -69,10 +69,10 @@
 }
 .nmres b {
   display: block;
-  font-family: 'Lilita One';
-  font-weight: 400;
+  font-family: var(--fd);
+  font-weight: 800;
   font-size: 58px;
   line-height: 1.05;
   color: var(--ink);
-  text-shadow: 4px 4px 0 var(--a);
+  text-shadow: none;
 }

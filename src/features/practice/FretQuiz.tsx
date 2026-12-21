@@ -3,7 +3,6 @@ import { now, pluck } from '../../audio/engine';
 import { t } from '../../i18n';
 import { addXP } from '../../state/progress';
 import { NOTES, OPEN_STRINGS, STRING_NAMES } from '../../theory/notes';
-import { Icon64 } from '../../ui/Sym';
 
 const fx = (k: number) => 40 + k * 46;
 const sy = (i: number) => 18 + (5 - i) * 27;
@@ -49,10 +48,7 @@ export function FretQuiz() {
     !q.chosen ? '' : o === q.chosen ? (o === q.answer ? 'ok' : 'no') : o === q.answer ? 'ok' : '';
   return (
     <div class="card" id="tFret">
-      <h3>
-        <Icon64 id="ic-fret" aria-hidden="true" />
-        {t('practice.fret')}
-      </h3>
+      <h3>{t('practice.fret')}</h3>
       <p class="mu sm">{t('practice.fretLead')}</p>
       <svg
         id="frSvg"

@@ -1,6 +1,6 @@
 /** CSS selectors for each tour step. Titles and text live in i18n under tours.<name>.<i>. */
 export const TOURS: Record<string, string[]> = {
-  home: ['#stage', '#contCard', '#planCard', '#homeRail', '#homeWanted', '#setBtn'],
+  home: ['#startPath', '#contCard', '#planCard', '#homeRail', '#setBtn'],
   learn: ['#lvTabs', '#lessons .les', '#lessons .chk', '#stuck'],
   songs: ['.sbar', '#sChips', '#sGrid .scard', '#openAdd'],
   player: ['#pKey', '#pPlay', '#pStrip', '#pDl'],

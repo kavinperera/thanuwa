@@ -22,8 +22,8 @@
   padding: 0 12px;
   border: var(--bw) solid var(--ol);
   border-radius: 14px;
-  transform: rotate(-2deg);
-  box-shadow: 4px 4px 0 var(--ol);
+  transform: none;
+  box-shadow: var(--sh);
 }
 .hero .lead {
   font-size: 19px;
@@ -39,8 +39,8 @@
   border: var(--bw) solid var(--ol);
   border-radius: 999px;
   background: var(--pp);
-  box-shadow: 3px 3px 0 var(--ol);
-  transform: rotate(-3deg);
+  box-shadow: var(--sh);
+  transform: none;
   margin-bottom: 14px;
 }
 .facts {
@@ -54,18 +54,18 @@
   border: var(--bw) solid var(--ol);
   border-radius: 16px;
   background: var(--pp);
-  box-shadow: 3px 3px 0 var(--ol);
+  box-shadow: var(--sh);
 }
 .facts div:nth-child(2) {
-  transform: rotate(2deg);
+  transform: none;
 }
 .facts div:nth-child(3) {
-  transform: rotate(-1.5deg);
+  transform: none;
 }
 .facts b {
-  font-family: 'Lilita One';
+  font-family: var(--fd);
   font-size: 24px;
-  font-weight: 400;
+  font-weight: 800;
   margin-right: 4px;
 }
 .scene {
@@ -139,14 +139,14 @@
 }
 @keyframes float {
   0% {
-    transform: translateY(10px) rotate(-8deg);
+    transform: translateY(10px);
     opacity: 0;
   }
   30% {
     opacity: 1;
   }
   100% {
-    transform: translateY(-60px) rotate(10deg);
+    transform: translateY(-60px);
     opacity: 0;
   }
 }
@@ -184,7 +184,7 @@
   border: var(--bw) solid var(--ol);
   border-radius: 26px;
   padding: 16px;
-  box-shadow: 6px 6px 0 var(--ol);
+  box-shadow: var(--sh2);
   color: #fff;
   margin-top: -10px;
   position: relative;
@@ -203,8 +203,8 @@
   flex-wrap: wrap;
 }
 .stage .top b {
-  font-family: 'Lilita One';
-  font-weight: 400;
+  font-family: var(--fd);
+  font-weight: 800;
   font-size: 34px;
   color: var(--a);
 }
@@ -225,17 +225,17 @@
   border: var(--bw) solid var(--ol);
   background: #fff8ec;
   color: #1b1b1f;
-  font-family: 'Lilita One';
+  font-family: var(--fd);
   font-size: 19px;
-  box-shadow: 3px 3px 0 #000;
+  box-shadow: var(--sh);
   transition: transform 0.15s;
 }
 .pills button:hover {
-  transform: rotate(-4deg) translateY(-2px);
+  transform: translateY(-2px);
 }
 .pills button.on {
   background: var(--a);
-  transform: translateY(-4px) rotate(-3deg);
+  transform: translateY(-4px);
 }
 .str {
   transform-box: fill-box;

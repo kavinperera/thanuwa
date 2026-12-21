@@ -1,4 +1,5 @@
 import { signal } from '@preact/signals';
+import { Mascot } from '../../ui/Sym';
 import { useEffect } from 'preact/hooks';
 import { allSongs, CURATED_COUNT, favSet, findSong, library } from '../../data/library';
 import type { Song } from '../../data/types';
@@ -6,7 +7,6 @@ import { t, tx } from '../../i18n';
 import { persisted } from '../../state/storage';
 import { navigate, openAdd } from '../../state/ui';
 import { difficultyOf } from '../../theory/difficulty';
-import { Mascot } from '../../ui/Sym';
 import { Band } from '../shell/Band';
 import { Player } from './Player';
 import { SongCard } from './SongCard';
@@ -64,19 +64,11 @@ export function Songs({ slug }: { slug?: string }) {
   return (
     <section class="view on" id="v-songs">
       <Band
-        colour="var(--peach)"
         title={t('songs.title')}
         lead={
           <p class="sm" id="dbState" role="status">
             {libraryStatus()}
           </p>
-        }
-        art={
-          <svg class="art" viewBox="0 0 100 100" style="color:#ffc93c" aria-hidden="true">
-            <g class="spin">
-              <use href="#vinyl" />
-            </g>
-          </svg>
         }
       />
       <div class="wrap">
