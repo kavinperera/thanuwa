@@ -11,3 +11,4 @@ dist-preview
 dist-backend
 dist-ssr
 tests/e2e/.tuner-a-flat.wav
+screens/
