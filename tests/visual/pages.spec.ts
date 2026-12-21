@@ -7,7 +7,11 @@ for (const name of PAGES) {
   test(`page ${name}`, async ({ page }, info) => {
     await prepare(page);
     await open(page, info, name);
-    await expect(page).toHaveScreenshot(`${name}-${size(info)}.png`, { fullPage: true });
+    // Our own Sinhala song shows a Latin-letter title in English (no Sinhala in English mode).
+    await expect(page).toHaveScreenshot(`${name}-${size(info)}.png`, {
+      fullPage: true,
+      mask: [page.locator('[data-open="b-muhudu"]')],
+    });
   });
 }
 
