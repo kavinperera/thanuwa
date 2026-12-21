@@ -20,17 +20,17 @@ Then open http://localhost:5173.
 
 ## Scripts
 
-| Command                   | What it does                                                                               |
-| ------------------------- | ------------------------------------------------------------------------------------------ |
-| `npm run dev`             | Development server with hot reload                                                         |
-| `npm run build`           | Type-check, build to `dist/`, then pre-render every page and song, share images, sitemap   |
-| `npm run build:preview`   | Build a private preview to `dist-preview/` (relative paths, opens from any folder or link) |
-| `npm run preview`         | Serve the production build on port 4173                                                    |
-| `npm run lint`            | ESLint and Prettier check                                                                  |
-| `npm run format`          | Format all files with Prettier                                                             |
-| `npm test`                | Unit and prototype-parity tests (Vitest)                                                   |
-| `npm run e2e`             | Playwright end-to-end tests (builds must exist: run `npm run build` first)                 |
-| `npm run icons`           | Redraw the app icons in `public/` from the mascot                                          |
+| Command                 | What it does                                                                               |
+| ----------------------- | ------------------------------------------------------------------------------------------ |
+| `npm run dev`           | Development server with hot reload                                                         |
+| `npm run build`         | Type-check, build to `dist/`, then pre-render every page and song, share images, sitemap   |
+| `npm run build:preview` | Build a private preview to `dist-preview/` (relative paths, opens from any folder or link) |
+| `npm run preview`       | Serve the production build on port 4173                                                    |
+| `npm run lint`          | ESLint and Prettier check                                                                  |
+| `npm run format`        | Format all files with Prettier                                                             |
+| `npm test`              | Unit and prototype-parity tests (Vitest)                                                   |
+| `npm run e2e`           | Playwright end-to-end tests (builds must exist: run `npm run build` first)                 |
+| `npm run icons`         | Redraw the app icons in `public/` from the mascot                                          |
 
 ## Design
 
