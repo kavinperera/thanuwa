@@ -51,6 +51,7 @@ jobs:
           VITE_UMAMI_WEBSITE_ID: ${{ vars.VITE_UMAMI_WEBSITE_ID }}
           VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}
           VITE_RELEASE: ${{ github.sha }}
+          VITE_CONTACT_EMAIL: ${{ vars.VITE_CONTACT_EMAIL }}
       # GitHub Pages has no rewrites: serve the app for deep links such as /songs/kawada-ho.
       - run: touch dist/.nojekyll # dist/404.html comes from the pre-render step
       - uses: actions/upload-pages-artifact@v3

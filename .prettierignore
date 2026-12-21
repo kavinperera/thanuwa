@@ -8,3 +8,4 @@ dist-preview
 supabase/seed.sql
 dist-backend
 dist-ssr
+marketing/videos

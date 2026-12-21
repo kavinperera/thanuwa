@@ -107,6 +107,22 @@ follow it. Sinhala and Tamil strings load only when chosen.
 - `npm test` checks that translations only use keys English has and keep every `{placeholder}`.
 - Before launch, a native speaker should review `si.json` and translate the rest of `ta.json`.
 
+## Website pages and demo accounts
+
+Besides the six main sections, every page links in its footer to **About**, **FAQ**, **Contact**,
+**Privacy** and **Terms**, and unknown addresses show a friendly **404** page. The contact form stores
+messages in the database (moderators read them in Admin → Messages; 5 a day per address). Without a
+database it opens the visitor's email app, addressed to `VITE_CONTACT_EMAIL`.
+
+Without a database (the public demo), **sign up, log in, profiles, log out and delete account still
+work**: the sign-in code is shown on screen instead of being emailed, and accounts are kept in the
+visitor's browser. The sign-in sheet says so. Connect Supabase and the same screens use real accounts.
+
+## Marketing videos
+
+`marketing/` holds seven captioned videos recorded from the real site (TikTok, Reels, Shorts and a
+YouTube tutorial) with post captions, hashtags and a posting plan. `npm run videos` records them again.
+
 ## Environment variables
 
 None are required: without them the app runs entirely on the device, like the prototype. Copy
@@ -123,6 +139,7 @@ None are required: without them the app runs entirely on the device, like the pr
 | `VITE_UMAMI_SRC`          | No                                                     | Umami script address, e.g. `https://cloud.umami.is/script.js`. With the id, turns on visit counts |
 | `VITE_UMAMI_WEBSITE_ID`   | No                                                     | Umami website id                                                                                  |
 | `VITE_SENTRY_DSN`         | No (public by design)                                  | Sentry project DSN. Turns on error reports                                                        |
+| `VITE_CONTACT_EMAIL`      | No                                                     | Address the contact page shows and sends to (default `hello@thanuwa.lk`)                          |
 | `VITE_RELEASE`            | No                                                     | Release name attached to error reports, e.g. the git commit                                       |
 
 Secrets never go in the app or this repository. They live in the Supabase dashboard (Google OAuth client

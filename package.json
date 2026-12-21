@@ -28,7 +28,8 @@
     "db:types": "supabase gen types typescript --local > src/data/database.types.ts && prettier --write src/data/database.types.ts",
     "build:backend-test": "VITE_SUPABASE_URL=http://127.0.0.1:54321 VITE_SUPABASE_ANON_KEY=$(supabase status -o json | node -e \"process.stdout.write(JSON.parse(require('fs').readFileSync(0)).ANON_KEY)\") VITE_AUTH_PROVIDERS=google,email,phone vite build --outDir dist-backend",
     "e2e:backend": "E2E_BACKEND=1 playwright test --trace off --project \"backend-*\" --workers 1",
-    "icons": "tsx scripts/gen-icons.ts"
+    "icons": "tsx scripts/gen-icons.ts",
+    "videos": "node scripts/videos/record.mjs"
   },
   "dependencies": {
     "@fontsource/lilita-one": "^5.3.1",
