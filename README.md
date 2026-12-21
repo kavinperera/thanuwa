@@ -90,6 +90,20 @@ The plucked-string synth is now in tune to within a cent (it was up to 30 cents 
 and the metronome, strum trainer and play-along keep time in background tabs (their clock runs in
 a Worker).
 
+## Languages
+
+The interface is in English, Sinhala (සිංහල) and Tamil (தமிழ்); pick one in Settings → Language.
+The choice is remembered on the device and sets the page's `lang`, so screen readers and fonts
+follow it. Sinhala and Tamil strings load only when chosen.
+
+- `src/i18n/en.json` is the source. `si.json` is a **draft** covering navigation, home, songs, the
+  player, chords, practice tools, the welcome setup and settings; lessons, tours, sign-in and the
+  moderation pages still show in English. `ta.json` covers navigation and settings only.
+- A missing string falls back to English, never to a raw key.
+- Plurals use `Intl.PluralRules`: write `{ "one": "{n} change", "other": "{n} changes" }`.
+- `npm test` checks that translations only use keys English has and keep every `{placeholder}`.
+- Before launch, a native speaker should review `si.json` and translate the rest of `ta.json`.
+
 ## Environment variables
 
 None are required: without them the app runs entirely on the device, like the prototype. Copy

@@ -33,6 +33,7 @@
   "dependencies": {
     "@fontsource/lilita-one": "^5.3.1",
     "@fontsource/noto-sans-sinhala": "^5.3.1",
+    "@fontsource/noto-sans-tamil": "^5.3.1",
     "@fontsource/nunito": "^5.3.1",
     "@preact/signals": "^2.12.0",
     "@supabase/supabase-js": "^2.120.1",

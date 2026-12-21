@@ -72,7 +72,7 @@ export function MicTuner({ onString, onClose }: { onString: (i: number) => void;
   // Screen readers hear the direction only when it changes, not 45 times a second.
   useEffect(() => {
     if (!reading) return;
-    const msg = `${reading.note} ${t(`tuner.${state}`)}`;
+    const msg = `${reading.note} ${tx(`tuner.${state}`)}`;
     if (msg !== said) setSaid(msg);
   }, [reading?.note, state]);
 
@@ -117,7 +117,7 @@ export function MicTuner({ onString, onClose }: { onString: (i: number) => void;
             : t('tuner.listening')}
         </span>
         <span class="hint">
-          {reading ? `${tx(`practice.strings.${reading.string}`)} · ${t(`tuner.${state}`)}` : t('tuner.pluck')}
+          {reading ? `${tx(`practice.strings.${reading.string}`)} · ${tx(`tuner.${state}`)}` : t('tuner.pluck')}
         </span>
       </div>
       <p class="sr-only" role="status" aria-live="polite">

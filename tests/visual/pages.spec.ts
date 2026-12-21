@@ -31,6 +31,8 @@ test('settings', async ({ page }, info) => {
   await prepare(page);
   await open(page, info, 'home');
   await page.locator('#setBtn').click();
+  // The language switcher is new (Phase 6); the rest of the panel must still match the prototype.
+  await page.addStyleTag({ content: '#setLang{display:none}' });
   await expect(page).toHaveScreenshot(`settings-${size(info)}.png`);
 });
 

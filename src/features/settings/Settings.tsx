@@ -1,5 +1,5 @@
 import { useRef, useState } from 'preact/hooks';
-import { t, tx } from '../../i18n';
+import { LOCALES, locale, setLocale, t, tx } from '../../i18n';
 import { resetProgress } from '../../state/progress';
 import { ACCENTS, accent, toursEnabled, toursSeen } from '../../state/settings';
 import { learnLevel, navigate, openSignIn, settingsOpen, welcomeOpen } from '../../state/ui';
@@ -59,6 +59,26 @@ export function Settings() {
         </button>
       </div>
       {backendConfigured && <AccountSection close={close} />}
+      <div id="setLang">
+        <h3 style="margin-top:18px">{t('settings.language')}</h3>
+        <div class="row" role="radiogroup" aria-label={t('settings.language')}>
+          {LOCALES.map((l) => (
+            <button
+              key={l}
+              type="button"
+              class={`btn s${locale.value === l ? ' p' : ''}`}
+              lang={l}
+              data-lang={l}
+              role="radio"
+              aria-checked={locale.value === l}
+              onClick={() => void setLocale(l)}
+            >
+              {tx(`lang.${l}`, undefined, l)}
+            </button>
+          ))}
+        </div>
+        {locale.value !== 'en' && <p class="sm mu">{t('settings.languageNote')}</p>}
+      </div>
       <h3 style="margin-top:18px">{t('settings.theme')}</h3>
       <div class="sw" id="swatches" role="radiogroup" aria-label={t('settings.theme')}>
         {ACCENTS.map((a) => {

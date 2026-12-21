@@ -349,7 +349,10 @@
     "ready": "Ready?",
     "tapEach": "Tap each change",
     "running": "{n} · {s}s",
-    "result": "{n} changes",
+    "result": {
+      "one": "{n} change",
+      "other": "{n} changes"
+    },
     "newBest": " · new best!",
     "bestPerPair": "Best per pair · goal 30+",
     "ear": "Ear trainer",
@@ -538,6 +541,8 @@
     "themeLabel": "{name} theme",
     "themeToast": "Theme: {name}",
     "followDevice": "Light or dark follows your device.",
+    "language": "Language",
+    "languageNote": "The Sinhala and Tamil translations are drafts; anything not yet translated shows in English.",
     "tours": "Guided tours",
     "showTours": "Show a walkthrough the first time I open each page",
     "replay": "Replay tour for this page",
@@ -1159,7 +1164,7 @@
     "reload": "Load it"
   },
   "tuner": {
-    "useMic": "🎤 Use microphone",
+    "useMic": "🎤 Use mic",
     "stop": "Stop listening",
     "useTones": "Use reference tones",
     "listening": "Listening…",
@@ -1168,7 +1173,6 @@
     "ok": "in tune",
     "flat": "too low: tighten the peg",
     "sharp": "too high: loosen the peg",
-    "idle": "",
     "a4": "A =",
     "problem": {
       "denied": "Thanuwa could not use the microphone. Allow it in your browser settings, or tune by ear with the reference tones.",
