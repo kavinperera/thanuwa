@@ -19,10 +19,17 @@
     "test:watch": "vitest",
     "e2e": "playwright test --trace off",
     "e2e:update": "playwright test --trace off --update-snapshots",
-    "visual:baseline": "playwright test --trace off --project 'prototype-*' --update-snapshots"
+    "visual:baseline": "playwright test --trace off --project 'prototype-*' --update-snapshots",
+    "db:start": "supabase start -x studio,imgproxy,storage-api,edge-runtime,logflare,vector,realtime,supavisor,postgres-meta",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:seed": "tsx scripts/gen-seed.ts",
+    "db:types": "supabase gen types typescript --local > src/data/database.types.ts && prettier --write src/data/database.types.ts"
   },
   "dependencies": {
     "@preact/signals": "^2.12.0",
+    "@supabase/supabase-js": "^2.120.1",
     "preact": "^11.3.0",
     "preact-iso": "^2.12.2",
     "preact-render-to-string": "^6.8.4"
@@ -38,6 +45,8 @@
     "globals": "^17.15.0",
     "jsdom": "^31.3.0",
     "prettier": "^3.10.3",
+    "supabase": "^3.7.0",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",
     "vite": "^8.4.5",
