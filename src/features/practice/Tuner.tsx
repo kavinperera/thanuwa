@@ -3,13 +3,15 @@ import { now, pluck } from '../../audio/engine';
 import { t, tx } from '../../i18n';
 import { OPEN_STRINGS } from '../../theory/notes';
 import { Icon64 } from '../../ui/Sym';
+import { MicTuner } from './MicTuner';
 
 const NAMES = ['E', 'A', 'D', 'G', 'B', 'e'];
 
-/** Reference-tone tuner. (Phase 5 adds the microphone tuner; this stays as the fallback.) */
+/** Tuner: listens through the microphone, or plays reference tones to match by ear. */
 export function Tuner() {
   const [on, setOn] = useState(-1);
   const [ring, setRing] = useState(false);
+  const [mic, setMic] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval>>(undefined);
   const stop = () => clearInterval(timer.current);
   useEffect(() => stop, []);
@@ -27,6 +29,15 @@ export function Tuner() {
         {t('practice.tuner')}
       </h3>
       <p class="mu sm">{t('practice.tunerLead')}</p>
+      {mic && (
+        <MicTuner
+          onString={setOn}
+          onClose={() => {
+            setMic(false);
+            setOn(-1);
+          }}
+        />
+      )}
       <div class="tun" id="tunBtns">
         {NAMES.map((n, i) => (
           <button key={n} data-i={i} class={on === i ? 'on' : ''} aria-pressed={on === i} onClick={() => play(i)}>
@@ -49,6 +60,20 @@ export function Tuner() {
         />{' '}
         {t('practice.ring')}
       </label>
+      {!mic && (
+        <button
+          type="button"
+          class="btn ghost sm"
+          id="tunMic"
+          onClick={() => {
+            stop();
+            setOn(-1);
+            setMic(true);
+          }}
+        >
+          {t('tuner.useMic')}
+        </button>
+      )}
     </div>
   );
 }

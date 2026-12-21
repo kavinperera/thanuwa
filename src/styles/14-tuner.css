@@ -1,0 +1,98 @@
+/* Microphone tuner (Phase 5). Same card language as the rest of the practice page. */
+#tTuner {
+  position: relative;
+}
+#tunMic {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+}
+.mic-tuner {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) 1fr;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 8px 0 12px;
+  padding: 12px;
+  border: var(--bw) solid var(--ol);
+  border-radius: 18px;
+  background: var(--pp);
+}
+.mic-tuner .gauge svg {
+  width: 100%;
+  display: block;
+}
+.mic-tuner .arc {
+  fill: none;
+  stroke: var(--ol);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.mic-tuner .zone {
+  fill: none;
+  stroke: #19c3a6;
+  stroke-width: 10;
+}
+.mic-tuner .tick {
+  stroke: var(--ol);
+  stroke-width: 3;
+}
+.mic-tuner .needle {
+  stroke: #ff6b57;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: transform 0.12s ease-out;
+}
+.mic-tuner.ok .needle {
+  stroke: #19c3a6;
+}
+.mic-tuner .hub {
+  fill: var(--ol);
+}
+.mic-tuner .readout {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mic-tuner .note {
+  font-family: 'Lilita One';
+  font-size: 48px;
+  line-height: 1;
+}
+.mic-tuner.ok .note {
+  color: #0f8f79;
+}
+.mic-tuner .cents {
+  font-weight: 800;
+}
+.mic-tuner .hint {
+  color: var(--mu);
+  font-weight: 700;
+  font-size: 14px;
+}
+.mic-tuner .mic-foot {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mic-tuner select {
+  min-height: 36px;
+  width: auto;
+}
+.mic-tuner .mic-msg {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-weight: 700;
+}
+@media (max-width: 420px) {
+  .mic-tuner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mic-tuner .needle {
+    transition: none;
+  }
+}

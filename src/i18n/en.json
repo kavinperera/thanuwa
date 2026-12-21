@@ -1157,5 +1157,24 @@
   "pwa": {
     "updateReady": "A new version of Thanuwa is ready.",
     "reload": "Load it"
+  },
+  "tuner": {
+    "useMic": "🎤 Use microphone",
+    "stop": "Stop listening",
+    "useTones": "Use reference tones",
+    "listening": "Listening…",
+    "pluck": "Pluck one string",
+    "cents": "cents",
+    "ok": "in tune",
+    "flat": "too low: tighten the peg",
+    "sharp": "too high: loosen the peg",
+    "idle": "",
+    "a4": "A =",
+    "problem": {
+      "denied": "Thanuwa could not use the microphone. Allow it in your browser settings, or tune by ear with the reference tones.",
+      "nomic": "No microphone was found. Tune by ear with the reference tones.",
+      "unsupported": "This browser cannot use the microphone. Tune by ear with the reference tones.",
+      "failed": "The microphone could not start. Tune by ear with the reference tones."
+    }
   }
 }

@@ -18,20 +18,41 @@ export function audio(): AudioContext {
 
 export const now = (): number => audio().currentTime;
 
-/** Karplus-Strong plucked string for a MIDI note, cached per note. */
+/**
+ * Karplus-Strong plucked string, in tune: the loop delay is fractional (linear interpolation) and
+ * allows for the half sample the two-point average takes off, so a note's pitch is exact to within a
+ * cent rather than up to 30 cents off on the high strings. The pluck noise is softened a little
+ * for a warmer, less "chiptune" tone.
+ */
+export function ksString(freq: number, sr: number, len: number, decay: number, rand = Math.random): Float32Array {
+  const d = new Float32Array(len);
+  const loop = Math.max(2, sr / freq + 0.5);
+  const p = Math.floor(loop);
+  const fr = loop - p;
+  const start = Math.min(len, p + 2);
+  let prev = 0;
+  for (let i = 0; i < start; i++) {
+    const r = rand() * 2 - 1;
+    d[i] = 0.6 * r + 0.4 * prev;
+    prev = r;
+  }
+  for (let i = start; i < len; i++) {
+    const a = d[i - p]! * (1 - fr) + d[i - p - 1]! * fr;
+    const b = d[i - p + 1]! * (1 - fr) + d[i - p]! * fr;
+    d[i] = decay * 0.5 * (a + b);
+  }
+  return d;
+}
+
+/** A plucked note for a MIDI number, cached per note. */
 function stringBuffer(midi: number): AudioBuffer {
   const cached = buffers.get(midi);
   if (cached) return cached;
   const c = audio();
   const sr = c.sampleRate;
-  const freq = 440 * 2 ** ((midi - 69) / 12);
-  const period = Math.max(2, Math.round(sr / freq));
   const len = Math.floor(sr * 2.2);
   const b = c.createBuffer(1, len, sr);
-  const d = b.getChannelData(0);
-  for (let i = 0; i < period; i++) d[i] = Math.random() * 2 - 1;
-  const decay = midi < 50 ? 0.9975 : 0.996;
-  for (let i = period; i < len; i++) d[i] = decay * 0.5 * (d[i - period]! + d[i - period + 1]!);
+  b.getChannelData(0).set(ksString(440 * 2 ** ((midi - 69) / 12), sr, len, midi < 50 ? 0.9975 : 0.996));
   buffers.set(midi, b);
   return b;
 }

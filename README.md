@@ -78,6 +78,18 @@ ready" banner offers to load it. Fonts are self-hosted, so no request leaves for
 
 Lighthouse (mobile, local build): performance 92–98, accessibility 98–100, best practices 100, SEO 100.
 
+## Tuner and audio
+
+The tuner listens through the microphone (tap **Use microphone** on the Practice page). Pitch is
+measured with the YIN method on the audio thread (an AudioWorklet), about 45 times a second; the
+needle shows how many cents sharp or flat you are, which string you are on, and which way to turn
+the peg. Concert pitch can be set from A = 432 to 444 Hz. Sound never leaves the device. When the
+microphone is refused or missing, the reference tones are still there.
+
+The plucked-string synth is now in tune to within a cent (it was up to 30 cents off on high notes),
+and the metronome, strum trainer and play-along keep time in background tabs (their clock runs in
+a Worker).
+
 ## Environment variables
 
 None are required: without them the app runs entirely on the device, like the prototype. Copy
