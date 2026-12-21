@@ -36,6 +36,10 @@ Then open http://localhost:5173.
 `tests/visual/__screenshots__/` holds screenshots of the original prototype at 360 px and 1280 px.
 The `app-*` Playwright projects render the new app and must match them within 1% of pixels.
 
+Font rendering differs between machines, so CI re-records these screenshots from
+`prototype/thanuwa_index.html` on its own runner before comparing. On your own machine, run
+`npm run visual:baseline` once before `npm run e2e` if the visual tests fail on every page.
+
 ## Environment variables
 
 Phase 1 needs none. Copy `.env.example` to `.env.local` when later phases add them.

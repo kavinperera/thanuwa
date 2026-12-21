@@ -45,7 +45,12 @@ jobs:
           name: dist
           path: dist
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test --trace off --project 'app-*'
+      # Screenshots depend on the machine's font rendering, so re-record the
+      # prototype baselines on this runner, then compare the app against them.
+      - name: Record prototype screenshots on this runner
+        run: npm run visual:baseline
+      - name: Compare the app with the prototype and run end-to-end flows
+        run: npx playwright test --trace off --project 'app-*'
       - if: failure()
         uses: actions/upload-artifact@v4
         with:
