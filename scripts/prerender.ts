@@ -74,10 +74,17 @@ for (const view of ssr.VIEWS) {
   write(meta.path, page(await ssr.renderPath(meta.path), ssr.headTags(meta)));
   urls.push(meta.path);
 }
-{
-  const meta = ssr.pageMeta('privacy');
+for (const p of ['about', 'faq', 'contact', 'privacy', 'terms'] as const) {
+  const meta = ssr.pageMeta(p);
   write(meta.path, page(await ssr.renderPath(meta.path), ssr.headTags(meta)));
   urls.push(meta.path);
+}
+// A real "page not found" page. Hosts serve it for unknown addresses; the app then shows the right
+// page if the address is a song shared after the last build.
+{
+  const html = await ssr.renderPath('/this-page-does-not-exist');
+  const meta = { ...ssr.pageMeta('home'), title: 'Page not found · Thanuwa', noindex: true };
+  writeFileSync(join(DIST, '404.html'), page(html, ssr.headTags(meta)));
 }
 for (const s of songs) {
   const meta = ssr.songMeta(s);

@@ -10,6 +10,9 @@ import { Profile } from './features/account/Profile';
 import { SignInSheet } from './features/account/SignIn';
 import { ReportDialog } from './features/moderation/Report';
 import { Privacy } from './features/legal/Privacy';
+import { About, Faq, Terms } from './features/site/InfoPage';
+import { Contact } from './features/site/Contact';
+import { NotFound } from './features/site/NotFound';
 
 // The moderation page is only for moderators, so it loads on demand.
 const Admin = lazy(() => import('./features/moderation/Admin').then((m) => m.Admin));
@@ -134,7 +137,11 @@ export function App() {
           <Route path={href('/me')} component={Profile} />
           <Route path={href('/admin')} component={Admin} />
           <Route path={href('/privacy')} component={Privacy} />
-          <Route default component={Home} />
+          <Route path={href('/about')} component={About} />
+          <Route path={href('/faq')} component={Faq} />
+          <Route path={href('/contact')} component={Contact} />
+          <Route path={href('/terms')} component={Terms} />
+          <Route default component={NotFound} />
         </Router>
       </main>
       <ViewEffects />

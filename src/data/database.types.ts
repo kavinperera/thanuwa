@@ -167,6 +167,40 @@ export type Database = {
           },
         ];
       };
+      contact_messages: {
+        Row: {
+          body: string;
+          created_at: string;
+          email: string;
+          handled: boolean;
+          id: string;
+          name: string;
+          topic: string;
+          user_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          created_at?: string;
+          email: string;
+          handled?: boolean;
+          id?: string;
+          name: string;
+          topic: string;
+          user_id?: string | null;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          email?: string;
+          handled?: boolean;
+          id?: string;
+          name?: string;
+          topic?: string;
+          user_id?: string | null;
+        };
+        Relationships: [];
+      };
       favourites: {
         Row: {
           created_at: string;

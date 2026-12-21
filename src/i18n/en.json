@@ -38,6 +38,26 @@
       "privacy": {
         "title": "Privacy · Thanuwa",
         "description": "What Thanuwa keeps about you, where it is kept, and how to delete it."
+      },
+      "about": {
+        "title": "About Thanuwa · free guitar school from Sri Lanka",
+        "description": "Why Thanuwa exists, what it offers, and why it is free."
+      },
+      "faq": {
+        "title": "Questions and answers · Thanuwa",
+        "description": "How to sign up, log in, practise, add songs, use offline, and more."
+      },
+      "terms": {
+        "title": "Terms of use · Thanuwa",
+        "description": "The simple rules for using and sharing on Thanuwa."
+      },
+      "contact": {
+        "title": "Contact · Thanuwa",
+        "description": "Send a question, idea, song request or takedown notice to the Thanuwa team."
+      },
+      "notFound": {
+        "title": "Page not found · Thanuwa",
+        "description": "This page could not be found."
       }
     },
     "song": {
@@ -451,7 +471,14 @@
     },
     "note": "Popular songs show chord progressions only; find lyrics on licensed services and support the artists. Illustrations and starter songs are original to Thanuwa.",
     "takedown": "Rights holder? Email takedown@thanuwa.lk and we’ll remove it.",
-    "privacy": "Privacy"
+    "nav": {
+      "about": "About",
+      "faq": "FAQ",
+      "contact": "Contact",
+      "privacy": "Privacy",
+      "terms": "Terms"
+    },
+    "navLabel": "About Thanuwa"
   },
   "tour": {
     "skip": "Skip tour",
@@ -1024,7 +1051,9 @@
       "failed": "Something went wrong. Please try again.",
       "smsOff": "Sign-in by SMS isn’t available yet. Please use your email."
     },
-    "unavailable": "Accounts aren’t switched on for this copy of Thanuwa yet. Everything is saved on this device."
+    "unavailable": "Accounts aren’t switched on for this copy of Thanuwa yet. Everything is saved on this device.",
+    "demoCode": "Demo: your code is {code}. (On the live site it arrives by email or SMS.)",
+    "demoNote": "Demo mode: accounts are kept in this browser only, until Thanuwa’s server is switched on."
   },
   "profile": {
     "title": "Your profile",
@@ -1108,6 +1137,7 @@
       "classes": "Pending classes",
       "reports": "Reports",
       "requests": "Requests",
+      "messages": "Messages",
       "users": "Users",
       "log": "Log"
     },
@@ -1162,7 +1192,9 @@
       "remove": "Removed",
       "fulfil": "Marked fulfilled",
       "feature": "Featured"
-    }
+    },
+    "noMessages": "No new messages.",
+    "markHandled": "Mark as handled"
   },
   "pwa": {
     "updateReady": "A new version of Thanuwa is ready.",
@@ -1212,6 +1244,163 @@
     "rights": {
       "title": "Questions and takedowns",
       "text": "Email hello@thanuwa.lk about your data, or takedown@thanuwa.lk if you hold the rights to something shared here."
+    }
+  },
+  "pages": {
+    "about": {
+      "title": "About Thanuwa",
+      "lead": "A free guitar school made in Sri Lanka, for everyone who has ever wanted to play the songs they love.",
+      "sections": {
+        "0": {
+          "title": "Why we built it",
+          "text": "Nine in ten beginners give up within a year, usually in the first few weeks. Most quit because they feel stuck, or because lessons and songs are behind a paywall or only in English. Thanuwa gives you one clear goal per lesson, Sinhala and English songs, and practice that feels like a game."
+        },
+        "1": {
+          "title": "What you get",
+          "text": "A six-level path from holding the guitar to barre chords and fingerstyle, songs with chords you can transpose and play along with, a chord library and chord namer, a microphone tuner, metronome, strum trainer with Baila 6/8, chord-change drills, an ear trainer and a fretboard quiz."
+        },
+        "2": {
+          "title": "Always free",
+          "text": "Every lesson and tool is free. There are no adverts and no paid tier. Popular songs show chord progressions only, so artists and songwriters keep their rights; we link to the original so you can listen and support them."
+        },
+        "3": {
+          "title": "Made with the community",
+          "text": "Players across Sri Lanka add songs, request chords and list their classes. Every shared song is checked by a moderator before it goes public."
+        },
+        "4": {
+          "title": "Who we are",
+          "text": "Thanuwa (තනුව, “melody”) is an independent project from Sri Lanka. Write to us any time from the Contact page."
+        }
+      }
+    },
+    "faq": {
+      "title": "Questions and answers",
+      "lead": "Quick answers to what people ask most. Can’t find yours? Use the Contact page.",
+      "sections": {
+        "0": {
+          "title": "Is Thanuwa really free?",
+          "text": "Yes. Every lesson, song and tool is free, with no adverts. You don’t even need an account to start."
+        },
+        "1": {
+          "title": "Do I need an account?",
+          "text": "No. Your progress is saved on your device. Create a free account to keep your progress, XP and songbook on every phone and computer, and to share songs and classes."
+        },
+        "2": {
+          "title": "How do I sign up or log in?",
+          "text": "Tap the ⚙ button at the top right, then Sign in. Enter your email (or mobile number) and type the 6-digit code you receive. The first time, this creates your account. No password needed."
+        },
+        "3": {
+          "title": "How do I log out?",
+          "text": "Open ⚙ Settings → Your profile, then tap Sign out. Your progress stays saved in your account for next time."
+        },
+        "4": {
+          "title": "What guitar do I need?",
+          "text": "Any acoustic or electric guitar with six strings. Tune it with the tuner on the Practice page first: tap Use mic and pluck one string at a time."
+        },
+        "5": {
+          "title": "How much should I practise?",
+          "text": "Twenty minutes a day is the sweet spot. The home page builds a daily plan around the time you choose."
+        },
+        "6": {
+          "title": "Why do some songs only show chords?",
+          "text": "Lyrics belong to the songwriters. For popular songs we show the chord progression and link to the original, so you can play along and support the artist."
+        },
+        "7": {
+          "title": "Can I add a song?",
+          "text": "Yes. Go to Songs → + Add a song. Paste or type the chords (ChordPro format works too). A moderator checks it before it becomes public."
+        },
+        "8": {
+          "title": "I teach guitar. Can I list my classes?",
+          "text": "Yes. Go to Community → Find a teacher or class and add your class with your city and contact details."
+        },
+        "9": {
+          "title": "Does it work offline?",
+          "text": "Yes. Once you have opened Thanuwa, you can install it on your phone (Add to Home screen) and use lessons, songs and tools without internet."
+        },
+        "10": {
+          "title": "Which languages are there?",
+          "text": "English, Sinhala and Tamil. Choose in ⚙ Settings → Language."
+        },
+        "11": {
+          "title": "How do I delete my account?",
+          "text": "Open your profile and tap Delete account. Everything is removed straight away."
+        }
+      }
+    },
+    "terms": {
+      "title": "Terms of use",
+      "lead": "The simple rules for using Thanuwa. By using the site you agree to them.",
+      "sections": {
+        "0": {
+          "title": "Using Thanuwa",
+          "text": "Thanuwa is free for personal learning. Please don’t copy the site, its lessons or illustrations to sell them, and don’t use automated tools to download the song library."
+        },
+        "1": {
+          "title": "Your account",
+          "text": "Keep your email or phone secure; anyone who can read your sign-in codes can use your account. You can delete your account at any time from your profile."
+        },
+        "2": {
+          "title": "What you share",
+          "text": "When you share a song, class or request, you confirm you have the right to share it and you let Thanuwa show it on the site. Only share chords you worked out yourself or that you have permission to share. Don’t post full lyrics of copyrighted songs, personal information, or anything offensive."
+        },
+        "3": {
+          "title": "Moderation",
+          "text": "Moderators may edit, hide or remove anything shared, and may block accounts that break these rules. Anyone can report content with the Report button."
+        },
+        "4": {
+          "title": "Copyright",
+          "text": "If you own the rights to something on Thanuwa and want it removed, email takedown@thanuwa.lk with a link. We act quickly."
+        },
+        "5": {
+          "title": "No warranty",
+          "text": "We work hard to keep Thanuwa accurate and available, but it is provided as it is. Practise safely and take breaks."
+        },
+        "6": {
+          "title": "Changes",
+          "text": "We may update these terms. The date of the latest change is shown at the bottom of this page."
+        },
+        "7": {
+          "title": "Last updated",
+          "text": "21 December 2026."
+        }
+      }
+    },
+    "contact": {
+      "title": "Contact us",
+      "lead": "Questions, ideas, a song you want, or something not working? We read every message.",
+      "name": "Your name",
+      "email": "Your email",
+      "topic": "About",
+      "message": "Message",
+      "topics": {
+        "question": "A question",
+        "feedback": "Ideas and feedback",
+        "bug": "Something isn’t working",
+        "song": "A song request",
+        "rights": "Copyright or takedown",
+        "teach": "Listing my classes",
+        "other": "Something else"
+      },
+      "send": "Send message",
+      "sending": "Sending…",
+      "result": {
+        "sent": "Thank you! Your message has been sent. We usually reply within two days.",
+        "mail": "Your email app has opened with your message. Press Send there to send it to {email}.",
+        "limited": "You’ve sent several messages today. Please try again tomorrow, or email {email}.",
+        "offline": "The message could not be sent. Check your connection, or email {email}.",
+        "invalid": "Please add your name, a valid email and a message of at least 10 characters."
+      },
+      "otherTitle": "Other ways to reach us",
+      "emailUs": "Email:",
+      "rights": "Rights holders: email takedown@thanuwa.lk with a link to the page, and we’ll remove it.",
+      "reply": "We reply in English, Sinhala or Tamil."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "lead": "This page has moved or never existed. Let’s get you back to playing.",
+      "home": "Go to the home page",
+      "songs": "Browse songs",
+      "contact": "Contact us"
     }
   }
 }

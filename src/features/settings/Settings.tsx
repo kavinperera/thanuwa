@@ -5,7 +5,6 @@ import { ACCENTS, accent, toursEnabled, toursSeen } from '../../state/settings';
 import { learnLevel, navigate, openSignIn, settingsOpen, welcomeOpen } from '../../state/ui';
 import { toast } from '../../ui/feedback';
 import { Modal } from '../../ui/Modal';
-import { backendConfigured } from '../../data/supabase';
 import { account, displayName } from '../../state/auth';
 import { currentTourName, startTour } from '../tours/tours';
 
@@ -58,7 +57,7 @@ export function Settings() {
           ✕
         </button>
       </div>
-      {backendConfigured && <AccountSection close={close} />}
+      <AccountSection close={close} />
       <div id="setLang">
         <h3 style="margin-top:18px">{t('settings.language')}</h3>
         <div class="row" role="radiogroup" aria-label={t('settings.language')}>

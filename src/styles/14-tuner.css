@@ -122,3 +122,34 @@
   font-size: clamp(34px, 4.8vw, 58px);
   line-height: 1.15;
 }
+
+/* Site pages: About, FAQ, Contact, Terms, Privacy, 404 */
+.info-page .wrap > .card,
+.info-page .wrap > details.card {
+  margin-bottom: 16px;
+}
+.info-page .card p {
+  margin-bottom: 0;
+}
+details.faq summary {
+  cursor: pointer;
+  font-family: 'Lilita One', 'Noto Sans Sinhala', 'Noto Sans Tamil', Nunito, sans-serif;
+  font-size: 20px;
+  list-style-position: outside;
+}
+details.faq[open] summary {
+  margin-bottom: 6px;
+}
+#ctResult.ok {
+  background: var(--mint);
+}
+#footLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0 0 12px;
+}
+#footLinks a {
+  color: #fff;
+  font-weight: 800;
+}

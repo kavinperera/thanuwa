@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { authProviders } from '../../data/supabase';
+import { demoAccounts } from '../../state/auth';
 import { t, tx } from '../../i18n';
 import {
   account,
@@ -27,6 +28,7 @@ export function SignInSheet() {
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
+  const [demoCode, setDemoCode] = useState('');
   const [captcha, setCaptcha] = useState<string | undefined>(undefined);
   useDialog(wrap, open, closeSignIn, () => wrap.current?.querySelector<HTMLElement>('#auTo, #auCode') ?? null);
   useScrollLock(open);
@@ -66,6 +68,7 @@ export function SignInSheet() {
     setBusy(true);
     const r = await (mode === 'email' ? sendEmailCode(target, captcha) : sendPhoneCode(target, captcha));
     if (fail(r)) {
+      setDemoCode(r.ok ? (r.demoCode ?? '') : '');
       setSentTo(target);
       setCode('');
       setTimeout(() => wrap.current?.querySelector<HTMLInputElement>('#auCode')?.focus(), 50);
@@ -181,6 +184,11 @@ export function SignInSheet() {
                     {t('auth.back')}
                   </button>
                 </p>
+                {demoCode && (
+                  <p class="note" id="auDemoCode">
+                    {t('auth.demoCode', { code: demoCode })}
+                  </p>
+                )}
                 <label>
                   {t('auth.code')}
                   <input
@@ -227,6 +235,11 @@ export function SignInSheet() {
                 {t('auth.skip')}
               </button>
             </div>
+          )}
+          {demoAccounts && (
+            <p class="sm mu" id="auDemo" style="margin-top:18px">
+              {t('auth.demoNote')}
+            </p>
           )}
           <p class="sm mu" style="margin-top:18px">
             {t('auth.privacy')}

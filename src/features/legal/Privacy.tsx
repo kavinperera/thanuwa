@@ -1,5 +1,4 @@
 import { tx } from '../../i18n';
-import { backendConfigured } from '../../data/supabase';
 import { analyticsOn, errorReportsOn } from '../../observability';
 import { Band } from '../shell/Band';
 
@@ -7,12 +6,7 @@ const SECTIONS = ['device', 'account', 'mic', 'analytics', 'errors', 'rights'] a
 
 /** What Thanuwa keeps, where, and why. Sections for switched-off services are left out. */
 export function Privacy() {
-  const shown = SECTIONS.filter(
-    (s) =>
-      (s !== 'account' || backendConfigured) &&
-      (s !== 'analytics' || analyticsOn) &&
-      (s !== 'errors' || errorReportsOn),
-  );
+  const shown = SECTIONS.filter((s) => (s !== 'analytics' || analyticsOn) && (s !== 'errors' || errorReportsOn));
   return (
     <section class="view on" id="v-privacy">
       <Band

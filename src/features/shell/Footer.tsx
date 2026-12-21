@@ -1,7 +1,6 @@
 import { href } from '../../base';
-import { analyticsOn, errorReportsOn } from '../../observability';
 import { backendConfigured } from '../../data/supabase';
-import { t } from '../../i18n';
+import { t, tx } from '../../i18n';
 import { Mascot } from '../../ui/Sym';
 
 const LINKS = [
@@ -34,15 +33,16 @@ export function Footer() {
               </>
             ))}
           </p>
+          <nav id="footLinks" aria-label={t('footer.navLabel')}>
+            {(['about', 'faq', 'contact', 'privacy', 'terms'] as const).map((k) => (
+              <a key={k} href={href(`/${k}`)}>
+                {tx(`footer.nav.${k}`)}
+              </a>
+            ))}
+          </nav>
           <p style="margin-bottom:0">
             {t('footer.note')}
             {backendConfigured && <> {t('footer.takedown')}</>}
-            {(backendConfigured || analyticsOn || errorReportsOn) && (
-              <>
-                {' '}
-                <a href={href('/privacy')}>{t('footer.privacy')}</a>
-              </>
-            )}
           </p>
         </div>
       </div>

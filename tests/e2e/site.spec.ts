@@ -1,0 +1,96 @@
+import { readFileSync } from 'node:fs';
+import { expect, test } from '@playwright/test';
+import { setup } from './helpers';
+
+test('demo accounts: sign up, edit the profile, log out and log back in', async ({ page }) => {
+  await setup(page);
+  await page.goto('/');
+  await page.locator('#setBtn').click();
+  await page.locator('#setSignIn').click();
+  const sheet = page.locator('#authPanel');
+  await expect(sheet.locator('#auDemo')).toBeVisible();
+  await expect(sheet.locator('#auGoogle')).toHaveCount(0); // Google needs the real server
+  await sheet.locator('#auTo').fill('nimali@example.com');
+  await sheet.locator('#auSend').click();
+  const code = ((await sheet.locator('#auDemoCode').textContent()) ?? '').match(/\d{6}/)![0];
+  await sheet.locator('#auCode').fill('000000');
+  await sheet.locator('#auVerify').click();
+  await expect(sheet.locator('#auMsg')).toBeVisible(); // wrong code refused
+  await sheet.locator('#auCode').fill(code);
+  await sheet.locator('#auVerify').click();
+  await expect(sheet).toBeHidden();
+  await expect(page.locator('#setBtn .ini')).toHaveText('N');
+
+  await page.goto('/me');
+  await page.locator('#prName').fill('Nimali Perera');
+  await page.locator('#prCity').selectOption('galle');
+  await page.locator('#prBio').fill('Learning Baila');
+  await page.locator('#prSave').click();
+  await expect(page.locator('#toast')).toContainText('Profile saved');
+  await page.reload();
+  await expect(page.locator('.band h2')).toHaveText('Nimali Perera');
+
+  await page.locator('#prSignOut').click();
+  await expect(page.locator('#prSignIn')).toBeVisible();
+  await expect(page.locator('#setBtn .ini')).toHaveCount(0);
+
+  await page.locator('#prSignIn').click();
+  await sheet.locator('#auTo').fill('nimali@example.com');
+  await sheet.locator('#auSend').click();
+  const code2 = ((await sheet.locator('#auDemoCode').textContent()) ?? '').match(/\d{6}/)![0];
+  await sheet.locator('#auCode').fill(code2);
+  await sheet.locator('#auVerify').click();
+  await expect(page.locator('.band h2')).toHaveText('Nimali Perera');
+  await expect(page.locator('#prCity')).toHaveValue('galle');
+});
+
+for (const [path, heading] of [
+  ['/about', 'About Thanuwa'],
+  ['/faq', 'Questions and answers'],
+  ['/contact', 'Contact us'],
+  ['/privacy', 'Privacy'],
+  ['/terms', 'Terms of use'],
+]) {
+  test(`${path} is linked from the footer and has its own title`, async ({ page }) => {
+    await setup(page);
+    await page.goto('/');
+    await page.locator(`#footLinks a[href="${path}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+    await expect(page.locator('.band h2')).toHaveText(heading);
+    await expect(page).toHaveTitle(new RegExp(heading.split(' ')[0]!));
+  });
+}
+
+test('the FAQ opens and closes answers', async ({ page }) => {
+  await setup(page);
+  await page.goto('/faq');
+  const q = page.locator('#faq-2');
+  await q.locator('summary').click();
+  await expect(q.locator('p')).toContainText('6-digit code');
+});
+
+test('the contact form checks its fields, then hands the message to the email app', async ({ page }) => {
+  await setup(page);
+  await page.goto('/contact');
+  await page.locator('#ctSend').click();
+  await expect(page.locator('#ctResult')).toContainText('valid email');
+  await page.locator('#ctName').fill('Kasun');
+  await page.locator('#ctEmail').fill('kasun@example.com');
+  await page.locator('#ctTopic').selectOption('song');
+  await page.locator('#ctBody').fill('Please add chords for Mal Pipila.');
+  const mailto = page.waitForEvent('request', (r) => r.url().startsWith('mailto:')).catch(() => null);
+  await page.locator('#ctSend').click();
+  await expect(page.locator('#ctResult')).toContainText('email app has opened');
+  const req = await Promise.race([mailto, page.waitForTimeout(1000).then(() => null)]);
+  if (req) expect(decodeURIComponent(req.url())).toContain('Mal Pipila');
+});
+
+test('an unknown address shows a friendly 404 page', async ({ page }) => {
+  // Static hosts serve dist/404.html (with a 404 status) for unknown addresses.
+  expect(readFileSync('dist/404.html', 'utf8')).toContain('id="v-notfound"');
+  await setup(page);
+  await page.goto('/no-such-page');
+  await expect(page.locator('#v-notfound')).toBeVisible();
+  await page.locator('#v-notfound a[href="/songs"]').click();
+  await expect(page).toHaveURL(/\/songs$/);
+});

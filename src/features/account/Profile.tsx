@@ -2,7 +2,6 @@ import { useEffect, useState } from 'preact/hooks';
 import { CITIES } from '../../content/cities';
 import { LESSON_COUNT } from '../../content/levels';
 import { allClasses, allSongs, favSet } from '../../data/library';
-import { backendConfigured } from '../../data/supabase';
 import { href } from '../../base';
 import { t, tx } from '../../i18n';
 import {
@@ -266,9 +265,7 @@ export function Profile() {
               ? `${tx(`profile.role.${p.role}`)} · ${t('profile.member', {
                   date: new Date(p.created_at).toLocaleDateString(undefined, { year: 'numeric', month: 'long' }),
                 })}`
-              : backendConfigured
-                ? t('profile.signedOutLead')
-                : t('auth.unavailable')}
+              : t('profile.signedOutLead')}
           </p>
         }
         art={
@@ -280,7 +277,7 @@ export function Profile() {
         }
       />
       <div class="wrap">
-        {!a && backendConfigured && authReady.value && (
+        {!a && authReady.value && (
           <div class="card" style="margin-bottom:20px">
             <button class="btn p" id="prSignIn" onClick={() => openSignIn({ reason: 'account' })}>
               {t('profile.signIn')}

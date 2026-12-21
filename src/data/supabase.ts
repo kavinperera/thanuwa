@@ -11,7 +11,11 @@ export const backendConfigured = !!(URL && KEY);
 
 /** Sign-in methods offered in the sign-in sheet (comma list: google,email,phone). */
 export const authProviders = new Set(
-  (import.meta.env.VITE_AUTH_PROVIDERS || 'google,email,phone').split(',').map((s) => s.trim()),
+  (import.meta.env.VITE_AUTH_PROVIDERS || 'google,email,phone')
+    .split(',')
+    .map((s) => s.trim())
+    // Demo accounts (no project) cannot sign in with Google.
+    .filter((s) => (URL && KEY ? true : s !== 'google')),
 );
 
 let client: Promise<DB> | null = null;

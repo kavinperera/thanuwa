@@ -2,7 +2,21 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { setup } from './helpers';
 
-const PAGES = ['/', '/learn', '/songs', '/songs/kawada-ho', '/chords', '/practice', '/community', '/privacy'];
+const PAGES = [
+  '/',
+  '/learn',
+  '/songs',
+  '/songs/kawada-ho',
+  '/chords',
+  '/practice',
+  '/community',
+  '/privacy',
+  '/about',
+  '/faq',
+  '/contact',
+  '/terms',
+  '/me',
+];
 
 for (const path of PAGES) {
   test(`no accessibility violations on ${path}`, async ({ page }) => {

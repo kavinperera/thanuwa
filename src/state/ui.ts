@@ -8,7 +8,7 @@ export type View = (typeof VIEWS)[number];
 /** Real URL of a page (includes the base path). */
 export const pathFor = (v: View) => href(v === 'home' ? '/' : `/${v}`);
 /** Pages that aren't in the main navigation. */
-export const EXTRA_PAGES = ['me', 'admin', 'privacy'] as const;
+export const EXTRA_PAGES = ['me', 'admin', 'privacy', 'about', 'faq', 'contact', 'terms'] as const;
 export type Page = View | (typeof EXTRA_PAGES)[number];
 export const viewOf = (path: string): Page => {
   const seg = appPath(path).split('/')[1] || 'home';

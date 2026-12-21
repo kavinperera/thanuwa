@@ -22,10 +22,8 @@ root.textContent = '';
 render(<App />, root);
 
 // Accounts: only when the build has a Supabase project (see README, "Environment variables").
-if (backendConfigured) {
-  startSync();
-  void initAuth();
-}
+if (backendConfigured) startSync();
+void initAuth(); // real accounts, or demo accounts on this device when there is no database
 
 void registerPwa();
 startObservability();

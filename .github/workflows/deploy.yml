@@ -48,7 +48,7 @@ jobs:
           VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}
           VITE_RELEASE: ${{ github.sha }}
       # GitHub Pages has no rewrites: serve the app for deep links such as /songs/kawada-ho.
-      - run: cp dist/index.html dist/404.html && touch dist/.nojekyll
+      - run: touch dist/.nojekyll # dist/404.html comes from the pre-render step
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

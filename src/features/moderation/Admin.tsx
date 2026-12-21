@@ -20,7 +20,7 @@ type Request = Tables['song_requests']['Row'];
 type LogRow = Tables['moderation_log']['Row'];
 type UserRow = Database['public']['Functions']['find_users']['Returns'][number];
 
-const TABS = ['songs', 'classes', 'reports', 'requests', 'users', 'log'] as const;
+const TABS = ['songs', 'classes', 'reports', 'requests', 'messages', 'users', 'log'] as const;
 type Tab = (typeof TABS)[number];
 
 /** Counts lines with lyrics, the same way as the database's lyric_line_count(). */
@@ -396,6 +396,50 @@ function LogTab() {
   );
 }
 
+type MessageRow = { id: string; created_at: string; name: string; email: string; topic: string; body: string };
+
+/** Messages from the Contact page, newest first, until someone marks them handled. */
+function MessagesTab() {
+  const [rows, reload] = useLoad(async () => {
+    const sb = await getClient();
+    const { data } = await sb!
+      .from('contact_messages')
+      .select('id, created_at, name, email, topic, body')
+      .eq('handled', false)
+      .order('created_at', { ascending: false })
+      .limit(100);
+    return (data ?? []) as MessageRow[];
+  }, []);
+  if (!rows) return <p class="mu">{t('admin.loading')}</p>;
+  if (!rows.length) return <p class="mu">{t('admin.noMessages')}</p>;
+  return (
+    <div>
+      {rows.map((m) => (
+        <div class="card adm-item" key={m.id} style="margin-bottom:12px">
+          <p class="sm mu" style="margin-top:0">
+            {tx(`pages.contact.topics.${m.topic}`)} · {new Date(m.created_at).toLocaleString()}
+          </p>
+          <p style="white-space:pre-wrap">{m.body}</p>
+          <p class="sm">
+            <b>{m.name}</b> · <a href={`mailto:${m.email}?subject=${encodeURIComponent('Re: Thanuwa')}`}>{m.email}</a>
+          </p>
+          <button
+            class="btn s"
+            data-act="handled"
+            onClick={async () => {
+              const sb = await getClient();
+              await sb!.from('contact_messages').update({ handled: true }).eq('id', m.id);
+              reload();
+            }}
+          >
+            {t('admin.markHandled')}
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function Admin() {
   const [tab, setTab] = useState<Tab>('songs');
   const allowed = isModerator.value;
@@ -444,6 +488,7 @@ export function Admin() {
               {tab === 'classes' && <ClassesTab />}
               {tab === 'reports' && <ReportsTab />}
               {tab === 'requests' && <RequestsTab />}
+              {tab === 'messages' && <MessagesTab />}
               {tab === 'users' && <UsersTab />}
               {tab === 'log' && <LogTab />}
             </div>
