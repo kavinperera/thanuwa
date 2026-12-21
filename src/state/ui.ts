@@ -1,0 +1,69 @@
+import { signal } from '@preact/signals';
+import type { LangId } from '../data/types';
+
+export const VIEWS = ['home', 'learn', 'songs', 'chords', 'practice', 'community'] as const;
+export type View = (typeof VIEWS)[number];
+
+export const pathFor = (v: View) => (v === 'home' ? '/' : `/${v}`);
+export const viewOf = (path: string): View => {
+  const seg = path.split('/')[1] || 'home';
+  return (VIEWS as readonly string[]).includes(seg) ? (seg as View) : 'home';
+};
+
+/** Set by <RouteBridge> so non-component code can navigate through the router. */
+let routeFn: ((url: string, replace?: boolean) => void) | null = null;
+export const setRouteFn = (fn: typeof routeFn) => (routeFn = fn);
+export function navigate(url: string, replace = false) {
+  if (routeFn) routeFn(url, replace);
+  else location.assign(url);
+}
+
+/**
+ * Why the URL last changed. The router scrolls to the top on every push; overlays (the song
+ * player) and back/forward should keep or restore the scroll position instead.
+ */
+let navIntent: 'push' | 'pop' | 'overlay' = 'push';
+if (typeof addEventListener === 'function')
+  addEventListener('popstate', () => {
+    if (navIntent !== 'overlay') navIntent = 'pop';
+  });
+export const peekNavIntent = () => navIntent;
+export const resetNavIntent = (): void => {
+  navIntent = 'push';
+};
+
+/** Changes the URL without the router's scroll-to-top (it treats it like a back/forward move). */
+function softNavigate(url: string) {
+  navIntent = 'overlay';
+  history.pushState(null, '', url);
+  dispatchEvent(new PopStateEvent('popstate'));
+}
+
+/** Where the song player was opened from, so closing it goes back there. */
+let playerReturn: string | null = null;
+export function openSong(slug: string) {
+  playerReturn = location.pathname + location.search;
+  softNavigate(`/songs/${encodeURIComponent(slug)}`);
+}
+export function closeSong() {
+  if (playerReturn !== null) {
+    playerReturn = null;
+    history.back();
+  } else navigate('/songs', true);
+}
+
+export interface AddPrefill {
+  title?: string;
+  artist?: string;
+  lang?: LangId;
+}
+/** The "Add a song" panel can be opened from Home, Songs and Community. */
+export const addPanel = signal<{ open: boolean; prefill?: AddPrefill }>({ open: false });
+export const openAdd = (prefill?: AddPrefill) => (addPanel.value = { open: true, prefill });
+export const closeAdd = () => (addPanel.value = { open: false });
+
+/** Level shown on the Learn page; null = the learner's current level. */
+export const learnLevel = signal<number | null>(null);
+
+export const settingsOpen = signal(false);
+export const welcomeOpen = signal(false);
