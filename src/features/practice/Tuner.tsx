@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { now, pluck } from '../../audio/engine';
+import { href } from '../../base';
 import { t, tx } from '../../i18n';
 import { OPEN_STRINGS } from '../../theory/notes';
 import { Icon64 } from '../../ui/Sym';
@@ -28,7 +29,12 @@ export function Tuner() {
         <Icon64 id="ic-tuner" aria-hidden="true" />
         {t('practice.tuner')}
       </h3>
-      <p class="mu sm">{t('practice.tunerLead')}</p>
+      <p class="mu sm">
+        {t('practice.tunerLead')}{' '}
+        <a href={href('/tuning')} id="tunGuide">
+          {t('tuner.guide')}
+        </a>
+      </p>
       {mic && (
         <MicTuner
           onString={setOn}

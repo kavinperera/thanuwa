@@ -112,6 +112,8 @@ export async function startCapture(page, dir) {
     everyNthFrame: 1,
   });
   return {
+    /** Time of the first captured frame (seconds since 1970): the video's zero. */
+    firstFrameTime: () => frames[0]?.t,
     async stop(out, { width = 1080, height = 1920 } = {}) {
       await new Promise((r) => setTimeout(r, 300));
       const endT = Date.now() / 1000; // the last frame is held until now (end cards don't change)

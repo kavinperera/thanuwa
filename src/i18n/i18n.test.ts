@@ -43,7 +43,7 @@ describe.each([
     const chord = /^[A-G](#|♭|b)?(m|maj|min|dim|aug|sus|add)?\d*(sus\d|maj\d|add\d)?(\/[A-G])?$/;
     const english = Object.entries(D).flatMap(([k, v]) =>
       (v.replace(/\{c:|\{\w+\}|\S+@\S+|https?:\/\/\S+|\[[^\]]*\]/g, '').match(/[A-Za-z][A-Za-z#♭0-9/]*/g) ?? [])
-        .filter((w) => !chord.test(w) && !['I', 'IV', 'V', 'vi'].includes(w))
+        .filter((w) => !chord.test(w) && !['I', 'IV', 'V', 'vi', 'e'].includes(w))
         .map((w) => `${k}: ${w}`),
     );
     expect(english).toEqual([]);

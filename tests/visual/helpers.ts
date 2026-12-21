@@ -31,7 +31,7 @@ export async function open(page: Page, info: TestInfo, name: PageName) {
   // hidden here, so the rest of each page is still compared with the prototype pixel for pixel.
   await page.addStyleTag({
     content:
-      '#footLinks,#setAccount,#setLang,#acctBtn,.acct,.acct-slot{display:none!important}#tourBtn{display:grid!important}',
+      '#footLinks,#tunGuide,#setAccount,#setLang,#acctBtn,.acct,.acct-slot{display:none!important}#tourBtn{display:grid!important}',
   });
   await page.waitForTimeout(300);
 }

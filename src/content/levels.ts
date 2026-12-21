@@ -11,7 +11,7 @@ export interface Level {
 }
 
 export const LEVELS: Level[] = [
-  { n: 0, lessons: [{ id: '0a' }, { id: '0b' }, { id: '0c', link: '/practice' }, { id: '0d' }] },
+  { n: 0, lessons: [{ id: '0a' }, { id: '0b' }, { id: '0c', link: '/tuning' }, { id: '0d' }] },
   {
     n: 1,
     lessons: [

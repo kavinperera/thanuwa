@@ -5,7 +5,7 @@ import { setup } from './helpers';
 // Sinhala or Tamil pages carry no English words. Song titles and artists (marked translate="no"),
 // chord names and email addresses are content, not interface text.
 const PAGES = ['/', '/learn', '/songs', '/chords', '/practice', '/community', '/me', '/about', '/faq', '/contact'];
-const PAGES_MORE = ['/privacy', '/terms', '/no-such-page', '/songs/amazing-grace'];
+const PAGES_MORE = ['/privacy', '/terms', '/tuning', '/no-such-page', '/songs/amazing-grace'];
 const CHORD = /^[A-G](#|b|♭)?(m|maj|min|dim|aug|sus|add)?\d*(sus\d|maj\d|add\d)?(\/[A-G])?$/;
 
 async function visibleText(page: import('@playwright/test').Page): Promise<string[]> {

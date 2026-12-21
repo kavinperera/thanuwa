@@ -88,3 +88,27 @@ VIDEO_URL=thanuwa.lk npm run videos
 
 `VIDEO_URL` is the address shown on the end card. One video: `npm run videos -- tune-with-your-phone`.
 The scenes are in `scripts/videos/record.mjs`; captions are plain text there, easy to change.
+
+## Tuning guide video (on the site at /tuning)
+
+`public/videos/tuning-guide.mp4` is a 2-minute, step-by-step "How to tune your guitar" video for
+complete beginners, recorded from the real site with an English voiceover and subtitles in English,
+Sinhala and Tamil (`tuning-guide.<lang>.vtt`). The voice is the free, open-source Piper voice
+"lessac" (github.com/rhasspy/piper, MIT; the voice model from the sherpa-onnx GitHub releases).
+
+To change the words and record it again:
+
+1. Edit `scripts/videos/tuning-guide.txt` (English, one clip per line) and the matching lines in
+   `scripts/videos/tuning-guide.subs.json` (Sinhala and Tamil subtitles).
+2. Make the voice clips (n0.wav, n1.wav, …):
+   ```bash
+   pip install piper-tts
+   curl -L -o voice.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-lessac-medium.tar.bz2 && tar xjf voice.tar.bz2
+   mkdir -p /tmp/thanuwa-narration
+   while IFS='|' read -r i text; do echo "$text" | python3 -m piper -m vits-piper-en_US-lessac-medium/en_US-lessac-medium.onnx -c vits-piper-en_US-lessac-medium/en_US-lessac-medium.onnx.json --length-scale 1.1 --sentence-silence 0.35 -f /tmp/thanuwa-narration/n$i.wav; done < scripts/videos/tuning-guide.txt
+   ```
+3. Record and write the subtitles:
+   ```bash
+   npm run build && npx vite preview --port 4199 &
+   node scripts/videos/tuning-guide.mjs && python3 scripts/videos/tuning-guide-subs.py
+   ```

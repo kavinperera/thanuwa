@@ -117,3 +117,38 @@ test('sign in, profile and sign out from the top-right corner of any page', asyn
   await expect(page.locator('#acctBtn .ini')).toHaveCount(0);
   await expect(page.locator('#acctBtn')).toHaveAccessibleName('Sign in');
 });
+
+test('the tuner links to a step-by-step tuning guide with a narrated video', async ({ page, request }) => {
+  await setup(page);
+  await page.goto('/practice');
+  await page.locator('#tunGuide').click();
+  await expect(page).toHaveURL(/\/tuning$/);
+  await expect(page.locator('#v-tuning h2')).toHaveText('How to tune your guitar');
+  await expect(page.locator('.tg-steps > li')).toHaveCount(8);
+  const video = page.locator('#tgVideo');
+  await expect(video.locator('source')).toHaveAttribute('src', /tuning-guide\.mp4$/);
+  for (const src of [
+    await video.locator('source').getAttribute('src'),
+    await video.getAttribute('poster'),
+    ...(await video.locator('track').evaluateAll((ts) => ts.map((t) => t.getAttribute('src')))),
+  ])
+    expect((await request.get(src!)).status(), src!).toBe(200);
+  await expect(video.locator('track[default]')).toHaveAttribute('srclang', 'en');
+  // the video can play: its length is known once the metadata loads
+  expect(
+    await video.evaluate(
+      (v: HTMLVideoElement) =>
+        new Promise((r) => (v.readyState ? r(v.duration) : v.addEventListener('loadedmetadata', () => r(v.duration)))),
+    ),
+  ).toBeGreaterThan(60);
+  await page.locator('#tgOpenTuner').click();
+  await expect(page).toHaveURL(/\/practice#tTuner$/);
+  await expect(page.locator('#tTuner')).toBeInViewport();
+});
+
+test('the tuning guide shows subtitles in the chosen language', async ({ page }) => {
+  await setup(page, { 'tz-lang': 'si' });
+  await page.goto('/tuning');
+  await expect(page.locator('#tgVideo track[default]')).toHaveAttribute('srclang', 'si');
+  await expect(page.locator('#v-tuning h2')).toHaveText('ගිටාරය සුසර කරන්නේ කෙසේද');
+});

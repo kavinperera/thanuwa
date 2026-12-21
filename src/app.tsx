@@ -11,6 +11,7 @@ import { SignInSheet } from './features/account/SignIn';
 import { ReportDialog } from './features/moderation/Report';
 import { Privacy } from './features/legal/Privacy';
 import { About, Faq, Terms } from './features/site/InfoPage';
+import { Tuning } from './features/site/Tuning';
 import { Contact } from './features/site/Contact';
 import { NotFound } from './features/site/NotFound';
 
@@ -64,7 +65,10 @@ function ViewEffects() {
   const view = viewOf(path);
   useEffect(() => {
     closeAdd();
-    scrollTo(0, peekNavIntent() === 'pop' ? (scrollMemory.get(view) ?? 0) : 0);
+    // A link such as /practice#tTuner opens the page at that card.
+    const target = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+    if (target && peekNavIntent() !== 'pop') setTimeout(() => target.scrollIntoView({ block: 'start' }), 50);
+    else scrollTo(0, peekNavIntent() === 'pop' ? (scrollMemory.get(view) ?? 0) : 0);
     document.querySelectorAll('.rv:not(.in)').forEach((el) => (reveal ? reveal.observe(el) : el.classList.add('in')));
     const id = setTimeout(() => startTour(view), 650);
     const save = () => scrollMemory.set(view, scrollY);
@@ -141,6 +145,7 @@ export function App() {
           <Route path={href('/faq')} component={Faq} />
           <Route path={href('/contact')} component={Contact} />
           <Route path={href('/terms')} component={Terms} />
+          <Route path={href('/tuning')} component={Tuning} />
           <Route default component={NotFound} />
         </Router>
       </main>

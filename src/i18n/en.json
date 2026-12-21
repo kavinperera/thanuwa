@@ -58,6 +58,10 @@
       "notFound": {
         "title": "Page not found · Thanuwa",
         "description": "This page could not be found."
+      },
+      "tuning": {
+        "title": "How to tune your guitar, step by step · Thanuwa",
+        "description": "A short video and simple steps for complete beginners: name the strings, find the pegs and tune with your phone’s microphone."
       }
     },
     "song": {
@@ -642,7 +646,7 @@
       "title": "Tune up every time",
       "desc": "An out-of-tune guitar makes right chords sound wrong, and that kills motivation.",
       "task": "Tune all six strings with the Tuner.",
-      "linkLabel": "Open the tuner"
+      "linkLabel": "Watch how to tune"
     },
     "0d": {
       "title": "Posture, thumb and pick",
@@ -1228,7 +1232,8 @@
       "nomic": "No microphone was found. Tune by ear with the reference tones.",
       "unsupported": "This browser cannot use the microphone. Tune by ear with the reference tones.",
       "failed": "The microphone could not start. Tune by ear with the reference tones."
-    }
+    },
+    "guide": "▶ How to tune (video)"
   },
   "privacy": {
     "title": "Privacy",
@@ -1413,6 +1418,65 @@
       "home": "Go to the home page",
       "songs": "Browse songs",
       "contact": "Contact us"
+    },
+    "tuning": {
+      "title": "How to tune your guitar",
+      "lead": "A short video and eight simple steps. No experience needed: just your guitar and this page.",
+      "videoLabel": "Video: how to tune your guitar, step by step",
+      "videoNote": "The video is spoken in English, with subtitles in English, Sinhala and Tamil. Use the CC button to choose.",
+      "openTuner": "Open the tuner →",
+      "steps": {
+        "0": {
+          "title": "Get ready",
+          "text": "Sit in a quiet room with the guitar on your lap, the thickest string nearest your face. Keep this page open on your phone or computer."
+        },
+        "1": {
+          "title": "Meet the six strings",
+          "text": "From the thickest to the thinnest they are E, A, D, G, B and e. The thickest is string 6 and the thinnest is string 1. Both E strings play the note E."
+        },
+        "2": {
+          "title": "Find the pegs",
+          "text": "Every string is wound around a tuning peg on the head of the guitar. Follow a string with your finger to find its peg. Tightening the string makes the note higher; loosening it makes the note lower."
+        },
+        "3": {
+          "title": "Open the tuner",
+          "text": "Go to Practice, find the Tuner and tap “Use mic”. When your browser asks, choose Allow. The tuner listens only on your device; nothing is recorded."
+        },
+        "4": {
+          "title": "Pluck one string",
+          "text": "Start with the thickest string, the low E. Pluck it once without pressing any fret, and let it ring."
+        },
+        "5": {
+          "title": "Read the needle",
+          "text": "Needle on the left and “too low”: tighten the peg a little. On the right and “too high”: loosen it a little. In the middle and green: that string is in tune."
+        },
+        "6": {
+          "title": "Small turns, then pluck again",
+          "text": "Turn the peg only a little each time, then pluck again and look. If you go past the note, go a little lower and come back up to it: the string stays in tune better."
+        },
+        "7": {
+          "title": "Repeat, then check all six",
+          "text": "Tune A, D, G, B and the thin e the same way. Then check all six strings once more, because tuning one string can pull the others a little."
+        }
+      },
+      "noMic": {
+        "title": "No microphone?",
+        "text": "Tap a string button in the Tuner to hear the note it should make. Pluck your string and turn its peg until both sound the same."
+      },
+      "safety": {
+        "title": "Turn gently",
+        "text": "If the note gets much higher than it should, stop and loosen the string. A string tuned far too high can snap."
+      },
+      "art": {
+        "strings": "The six strings from the thickest, string 6 (E), to the thinnest, string 1 (e), each going to its own peg",
+        "peg": "Turning a peg one way tightens the string and raises the note; the other way loosens it and lowers the note",
+        "tighten": "Tighten = higher",
+        "loosen": "Loosen = lower",
+        "meter": "The tuner needle: left is too low, the middle is in tune, right is too high",
+        "tooLow": "too low",
+        "inTune": "in tune",
+        "tooHigh": "too high"
+      }
     }
   },
   "sheet": {

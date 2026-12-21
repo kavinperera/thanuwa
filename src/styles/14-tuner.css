@@ -184,3 +184,135 @@ details.faq[open] summary {
     font-size: 24px;
   }
 }
+
+/* "How to tune your guitar" (/tuning) */
+.tg-video {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.tg-video video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #1b1b1f;
+  border: var(--bw) solid var(--ol);
+  border-radius: 16px;
+}
+.tg-video p {
+  margin: 0;
+}
+.tg-steps {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 20px;
+}
+.tg-steps li {
+  position: relative;
+  padding-left: 74px;
+}
+.tg-n {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--a);
+  border: var(--bw) solid var(--ol);
+  font:
+    400 22px 'Lilita One',
+    sans-serif;
+}
+.tg-steps h3 {
+  margin-top: 4px;
+}
+.tg-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 10px;
+  margin-left: -56px;
+  width: calc(100% + 56px);
+}
+.tg-art text {
+  font-family: Nunito, sans-serif;
+}
+.tg-lbl {
+  font:
+    900 17px/1.2 Nunito,
+    'Noto Sans Sinhala',
+    'Noto Sans Tamil',
+    sans-serif;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 3px solid #1b1b1f;
+  color: #1b1b1f;
+  display: inline-block;
+}
+.tg-lbl.up {
+  background: #b9f0d6;
+}
+.tg-lbl.down {
+  background: #ffd0c8;
+}
+.tg-meter {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  margin: 12px 0 0 -56px;
+  border: var(--bw) solid var(--ol);
+  border-radius: 14px;
+  overflow: hidden;
+  font-weight: 900;
+  font-size: 14px;
+  text-align: center;
+}
+.tg-meter span {
+  padding: 12px 4px;
+  color: #1b1b1f;
+}
+.tg-meter .lo,
+.tg-meter .hi {
+  background: #ffd0c8;
+}
+.tg-meter .ok {
+  background: #7ee0b0;
+  border-left: var(--bw) solid var(--ol);
+  border-right: var(--bw) solid var(--ol);
+}
+#tunGuide {
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .tg-steps li {
+    padding-left: 18px;
+  }
+  .tg-n {
+    position: static;
+    float: left;
+    margin: 0 10px 4px 0;
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+  }
+  .tg-steps h3 {
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+  }
+  .tg-art,
+  .tg-meter {
+    clear: both;
+    margin-left: 0;
+    width: 100%;
+  }
+  .tg-lbl {
+    font-size: 22px;
+  }
+}

@@ -74,7 +74,7 @@ for (const view of ssr.VIEWS) {
   write(meta.path, page(await ssr.renderPath(meta.path), ssr.headTags(meta)));
   urls.push(meta.path);
 }
-for (const p of ['about', 'faq', 'contact', 'privacy', 'terms'] as const) {
+for (const p of ['about', 'faq', 'contact', 'privacy', 'terms', 'tuning'] as const) {
   const meta = ssr.pageMeta(p);
   write(meta.path, page(await ssr.renderPath(meta.path), ssr.headTags(meta)));
   urls.push(meta.path);
