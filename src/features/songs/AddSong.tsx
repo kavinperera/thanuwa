@@ -3,12 +3,13 @@ import { useEffect, useRef } from 'preact/hooks';
 import { convertChordsAbove } from '../../chordpro/convert-above';
 import { songChords } from '../../chordpro/parse';
 import { PATTERNS } from '../../content/practice';
+import { slugify } from '../../data/slug';
 import type { NewSong } from '../../data/adapter';
 import { library, mySongs } from '../../data/library';
 import type { LangId, Song } from '../../data/types';
 import { t, tx } from '../../i18n';
 import { addXP, sharedCount } from '../../state/progress';
-import { addPanel, closeAdd, openSong } from '../../state/ui';
+import { addPanel, closeAdd, openSignIn, openSong } from '../../state/ui';
 import { toast } from '../../ui/feedback';
 import { useDialog, useScrollLock } from '../../ui/focus';
 import { startTour } from '../tours/tours';
@@ -48,13 +49,7 @@ const set = (patch: Partial<Draft>) => (draft.value = { ...draft.value, ...patch
 
 const LANGS: LangId[] = ['si', 'en', 'ta', 'instrumental'];
 
-export const slugify = (title: string) =>
-  (
-    title
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '') || 'song'
-  ).slice(0, 40);
+export { slugify };
 
 /** Limits and normalises a song before it is stored (same limits as the prototype's clean()). */
 function toSong(doc: NewSong, id: string): Song {
@@ -113,21 +108,30 @@ export function AddSongPanel() {
       addXP(30, 'share');
       draft.value = { ...EMPTY, lang: d.lang, pattern: d.pattern };
     };
-    const result = await library.publishSong(doc);
-    if (result.ok) {
+    const saveHere = (reason: 'offline' | 'refused' | 'signin') => {
+      if (reason === 'refused') set({ msg: t('add.refused') });
+      const local = toSong(doc, 'local-' + id);
+      mySongs.value = [local, ...mySongs.value];
       finish();
       closeAdd();
-      toast(t('add.published'));
-      setTimeout(() => openSong(result.id), 700);
-      return;
-    }
-    if (result.reason === 'refused') set({ msg: t('add.refused') });
-    const local = toSong(doc, 'local-' + id);
-    mySongs.value = [local, ...mySongs.value];
-    finish();
-    closeAdd();
-    toast(result.reason === 'offline' ? t('add.savedOffline') : t('add.savedLocal'));
-    setTimeout(() => openSong(local.slug), 500);
+      toast(reason === 'offline' ? t('add.savedOffline') : t('add.savedLocal'));
+      setTimeout(() => openSong(local.slug), 500);
+    };
+    const send = async (): Promise<void> => {
+      const result = await library.publishSong(doc);
+      if (result.ok) {
+        finish();
+        closeAdd();
+        toast(result.pending ? t('add.sentForReview') : t('add.published'));
+        setTimeout(() => openSong(result.id), 700);
+        return;
+      }
+      if (result.reason === 'signin')
+        return void openSignIn({ reason: 'share', onDone: () => void send(), onSkip: () => saveHere('signin') });
+      if (result.reason === 'limited') return void set({ msg: t('add.limited') });
+      saveHere(result.reason);
+    };
+    await send();
   };
 
   const input = (k: keyof Draft) => ({

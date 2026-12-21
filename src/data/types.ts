@@ -4,6 +4,8 @@ export type LangId = 'si' | 'en' | 'ta' | 'instrumental';
 /** How a song is labelled on its card: lyrics + chords, chords only, or a community upload. */
 export type SongKind = 'lyrics' | 'chords' | 'community';
 export type SongSource = 'starter' | 'editorial' | 'community';
+/** Review state of shared content (only shown to its owner and moderators unless approved). */
+export type ContentStatus = 'pending' | 'approved' | 'rejected' | 'taken_down';
 
 export interface Song {
   id: string;
@@ -29,6 +31,13 @@ export interface Song {
   remote?: boolean;
   /** Saved on this device only. */
   local?: boolean;
+  /** Database id (uuid) of a shared song. */
+  uuid?: string;
+  status?: ContentStatus;
+  /** Moderator's note, shown to the owner. */
+  note?: string;
+  /** Shared by the signed-in person. */
+  mine?: boolean;
 }
 
 export type ClassMode = 'physical' | 'online' | 'both';
@@ -45,6 +54,9 @@ export interface ClassListing {
   about: string;
   created: number;
   local?: boolean;
+  status?: ContentStatus;
+  note?: string;
+  mine?: boolean;
 }
 
 export interface SongRequest {
@@ -52,4 +64,5 @@ export interface SongRequest {
   title: string;
   votes: number;
   remote?: boolean;
+  mine?: boolean;
 }

@@ -9,10 +9,13 @@ export function createLocalAdapter(): LibraryAdapter {
     songs: signal<Song[]>([]),
     requests: signal<SongRequest[]>([]),
     classes: signal<ClassListing[]>([]),
+    likeCounts: signal({}),
     publishSong: async () => ({ ok: false, reason: 'offline' }),
-    likeSong: async () => false,
+    likeSong: async () => 'offline',
     postRequest: async () => ({ ok: false, reason: 'offline' }),
-    voteRequest: async () => false,
+    voteRequest: async () => 'offline',
     postClass: async () => ({ ok: false, reason: 'offline' }),
+    report: async () => 'offline',
+    refresh: async () => {},
   };
 }

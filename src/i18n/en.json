@@ -14,7 +14,8 @@
   "header": {
     "xp": "Your XP",
     "tour": "Show the walkthrough for this page",
-    "settings": "Settings and colour themes"
+    "settings": "Settings and colour themes",
+    "settingsSignedIn": "Settings and account ({name})"
   },
   "common": {
     "close": "Close",
@@ -26,7 +27,8 @@
     "bpm": "BPM",
     "capo": "Capo {n}",
     "back": "Back",
-    "arrow": "{label} →"
+    "arrow": "{label} →",
+    "open": "Open"
   },
   "lang": {
     "si": "Sinhala",
@@ -208,7 +210,8 @@
       "copied": "Copied",
       "copyBlocked": "Copy was blocked",
       "finished": "Nice! Song finished"
-    }
+    },
+    "like": "Like this song ({n} likes)"
   },
   "add": {
     "title": "Add a song",
@@ -245,7 +248,9 @@
     "previewEmpty": "Your sheet appears here as you type.",
     "published": "Published to Songs",
     "savedLocal": "Saved on this device",
-    "savedOffline": "Saved on this device (offline)"
+    "savedOffline": "Saved on this device (offline)",
+    "sentForReview": "Sent for review. Thanks! It appears for everyone once a moderator approves it.",
+    "limited": "You’ve shared a lot today. Please try again tomorrow."
   },
   "chords": {
     "title": "Chords",
@@ -381,7 +386,9 @@
     "noRequests": "No requests yet.",
     "requestPosted": "Request posted",
     "voted": "Already voted",
-    "wanted": "Chords wanted"
+    "wanted": "Chords wanted",
+    "postedPending": "Sent for review. Your class appears once a moderator approves it.",
+    "limited": "That’s the limit for today. Please try again tomorrow."
   },
   "footer": {
     "tagline": " · free guitar lessons from Sri Lanka",
@@ -497,7 +504,12 @@
     "redo": "Redo the welcome setup",
     "reset": "Reset my progress",
     "resetConfirm": "Tap again to erase progress",
-    "resetDone": "Progress reset"
+    "resetDone": "Progress reset",
+    "account": "Your account",
+    "signedOut": "Not signed in. Progress is saved on this device.",
+    "openProfile": "Your profile",
+    "signIn": "Sign in",
+    "signedInAs": "Signed in as {name}"
   },
   "levels": {
     "0": {
@@ -905,5 +917,109 @@
         "text": "Ask for chords to new releases and vote for the ones you want most."
       }
     }
+  },
+  "status": {
+    "pending": "Pending review",
+    "approved": "Approved",
+    "rejected": "Not approved",
+    "taken_down": "Taken down",
+    "pendingHelp": "Only you can see this until a moderator approves it.",
+    "rejectedHelp": "A moderator didn’t approve this. You can edit it and send it again.",
+    "taken_downHelp": "This was taken down and is hidden from everyone.",
+    "note": "Moderator’s note: “{note}”"
+  },
+  "auth": {
+    "title": "Sign in",
+    "reason": {
+      "share": "Sign in to share your song with the community",
+      "class": "Sign in to list your class",
+      "request": "Sign in to request a song",
+      "like": "Sign in to like songs",
+      "vote": "Sign in to vote for requests",
+      "report": "Sign in to report a problem",
+      "account": "Sign in to keep your progress on every device"
+    },
+    "lead": "Your lessons, XP, streak and songbook follow you to any phone or computer. No password needed.",
+    "google": "Continue with Google",
+    "or": "or",
+    "email": "Email address",
+    "emailPh": "you@example.com",
+    "phone": "Mobile number",
+    "phonePh": "077 123 4567",
+    "useEmail": "Use email instead",
+    "usePhone": "Use a mobile number instead",
+    "sendCode": "Send me a code",
+    "sending": "Sending…",
+    "codeSentEmail": "We sent a 6-digit code to {to}. It can take a minute; check spam too.",
+    "codeSentPhone": "We sent a 6-digit code by SMS to {to}.",
+    "code": "6-digit code",
+    "verify": "Sign in",
+    "verifying": "Checking…",
+    "back": "Change",
+    "resend": "Send a new code",
+    "skip": "Save on this device only",
+    "privacy": "We only use your email or number to sign you in. Your name is shown on what you share; nothing else is public.",
+    "welcome": "Signed in. Welcome, {name}!",
+    "signedOut": "Signed out. Your progress is safe in your account.",
+    "problem": {
+      "invalidEmail": "Please type a full email address.",
+      "invalidPhone": "Please type a mobile number, like 077 123 4567.",
+      "badCode": "That code didn’t work. Check it, or send a new one.",
+      "tooMany": "Too many tries. Please wait a few minutes and try again.",
+      "offline": "Can’t reach Thanuwa. Check your connection.",
+      "failed": "Something went wrong. Please try again.",
+      "smsOff": "Sign-in by SMS isn’t available yet. Please use your email."
+    },
+    "unavailable": "Accounts aren’t switched on for this copy of Thanuwa yet. Everything is saved on this device."
+  },
+  "profile": {
+    "title": "Your profile",
+    "signedOutLead": "Sign in to keep your progress safe and see it on any device. Until then, it’s saved on this phone or computer.",
+    "signIn": "Sign in",
+    "name": "Your name",
+    "namePh": "Shown on songs you share",
+    "city": "City",
+    "cityNone": "Not set",
+    "bio": "About you",
+    "bioPh": "e.g. Learning Baila strumming on weekends",
+    "save": "Save profile",
+    "saved": "Profile saved",
+    "saveFailed": "Couldn’t save. Please try again.",
+    "member": "Member since {date}",
+    "role": {
+      "user": "Learner",
+      "moderator": "Moderator",
+      "admin": "Admin"
+    },
+    "stats": {
+      "xp": "XP",
+      "level": "Level",
+      "streak": "Day streak",
+      "lessons": "Lessons done",
+      "minutes": "Minutes practised",
+      "best": "Best changes"
+    },
+    "badges": "Badges",
+    "noBadges": "Finish your first lesson to earn a badge.",
+    "mySongs": "Songs you shared",
+    "noSongs": "You haven’t shared a song yet.",
+    "addSong": "+ Add a song",
+    "myClasses": "Your classes",
+    "favourites": "Your songbook",
+    "noFavourites": "Tap ☆ Save on a song to keep it here.",
+    "account": "Account",
+    "signedInWith": "Signed in with {how}",
+    "how": {
+      "google": "Google",
+      "email": "email",
+      "phone": "mobile number"
+    },
+    "signOut": "Sign out",
+    "delete": "Delete my account",
+    "deleteConfirm": "Type DELETE to confirm. This removes your profile and progress for good. Songs you shared stay, without your name.",
+    "deleteButton": "Delete for good",
+    "deleted": "Your account was deleted.",
+    "moderation": "Moderation",
+    "openAdmin": "Open the moderation page"
   }
 }

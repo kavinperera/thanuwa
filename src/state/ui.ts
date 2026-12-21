@@ -7,9 +7,12 @@ export type View = (typeof VIEWS)[number];
 
 /** Real URL of a page (includes the base path). */
 export const pathFor = (v: View) => href(v === 'home' ? '/' : `/${v}`);
-export const viewOf = (path: string): View => {
+/** Pages that aren't in the main navigation. */
+export const EXTRA_PAGES = ['me', 'admin'] as const;
+export type Page = View | (typeof EXTRA_PAGES)[number];
+export const viewOf = (path: string): Page => {
   const seg = appPath(path).split('/')[1] || 'home';
-  return (VIEWS as readonly string[]).includes(seg) ? (seg as View) : 'home';
+  return ([...VIEWS, ...EXTRA_PAGES] as readonly string[]).includes(seg) ? (seg as Page) : 'home';
 };
 
 /** Set by <RouteBridge> so non-component code can navigate through the router. */
@@ -71,3 +74,17 @@ export const learnLevel = signal<number | null>(null);
 
 export const settingsOpen = signal(false);
 export const welcomeOpen = signal(false);
+
+/** Why the sign-in sheet opened; picks its heading. */
+export type SignInReason = 'share' | 'class' | 'request' | 'like' | 'vote' | 'report' | 'account';
+export interface SignInRequest {
+  open: boolean;
+  reason?: SignInReason;
+  /** Runs after a successful sign-in (e.g. finish publishing). */
+  onDone?: () => void;
+  /** Offered as "Save on this device only". */
+  onSkip?: () => void;
+}
+export const signIn = signal<SignInRequest>({ open: false });
+export const openSignIn = (req: Omit<SignInRequest, 'open'> = {}) => (signIn.value = { open: true, ...req });
+export const closeSignIn = () => (signIn.value = { open: false });

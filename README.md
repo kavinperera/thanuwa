@@ -64,10 +64,68 @@ and a GitHub Pages site on a free plan is public. The workflow file says how to 
 
 ## Environment variables
 
-Phase 1 needs none. Copy `.env.example` to `.env.local` when later phases add them.
-Never commit `.env` files or secrets.
+None are required: without them the app runs entirely on the device, like the prototype. Copy
+`.env.example` to `.env.local` to turn features on. Never commit `.env` files or secrets.
 
-| Variable                 | Needed from | Secret?                                                | Purpose              |
-| ------------------------ | ----------- | ------------------------------------------------------ | -------------------- |
-| `VITE_SUPABASE_URL`      | Phase 2     | No                                                     | Supabase project URL |
-| `VITE_SUPABASE_ANON_KEY` | Phase 2     | No (public by design, protected by Row Level Security) | Supabase client key  |
+| Variable                  | Secret?                                                | Purpose                                                        |
+| ------------------------- | ------------------------------------------------------ | -------------------------------------------------------------- |
+| `VITE_SUPABASE_URL`       | No                                                     | Supabase project URL. Turns on accounts and the shared library |
+| `VITE_SUPABASE_ANON_KEY`  | No (public by design, protected by Row Level Security) | Supabase client key                                            |
+| `VITE_AUTH_PROVIDERS`     | No                                                     | Sign-in methods to show: `google,email,phone` (default all)    |
+| `VITE_TURNSTILE_SITE_KEY` | No                                                     | Cloudflare Turnstile CAPTCHA on sign-in codes                  |
+
+Secrets never go in the app or this repository. They live in the Supabase dashboard (Google OAuth client
+secret, SMS gateway credentials, Turnstile secret key) or in GitHub Actions secrets
+(`SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_REF` for applying migrations). The
+Supabase service-role key is not used anywhere.
+
+## Accounts and the database (Supabase)
+
+### Run it locally
+
+Needs Docker.
+
+```bash
+npm run db:start          # local Supabase: database, auth, API and a test mailbox at http://127.0.0.1:54324
+npm run db:test           # 54 access-rule checks (pgTAP)
+npm run build:backend-test && npm run e2e:backend   # sign-in, sync, sharing and moderation in a browser
+```
+
+For `npm run dev` with accounts, put the URL and anon key printed by `npm run db:start` in `.env.local`.
+Sign-in codes sent by email show up in the local mailbox (Mailpit). The phone number `077 000 0000` always
+gets the code `123456` locally.
+
+- `supabase/migrations/`: tables, triggers, Row Level Security and functions. Plan: `docs/PLAN.md` §3.
+- `supabase/seed.sql`: cities and the 20 curated songs, generated from `src/content` by `npm run db:seed`
+  (a unit test fails if it is out of date).
+- `npm run db:types` regenerates `src/data/database.types.ts` after a schema change.
+
+### How accounts work
+
+- Browsing, every practice tool and the on-device songbook need no account.
+- Sharing a song, listing a class, requesting a song, liking, voting and reporting ask you to sign in
+  (Google, a 6-digit email code, or an SMS code). The action finishes on its own after sign-in, and
+  "Save on this device only" is always offered where it makes sense.
+- Progress (lessons, XP, streak, badges, practice log, scores, songbook, theme) is merged with the account
+  on the first sign-in on a device, then saved within a couple of seconds of each change, and loaded on
+  each visit. Signing out clears it from the device; it stays in the account.
+- Profile page `/me`: name, city, a short bio, stats, badges, shared songs with their review status,
+  songbook, sign-out and account deletion.
+
+### Set up a real Supabase project
+
+1. Create a project at supabase.com (region: Mumbai, closest to Sri Lanka).
+2. Apply the schema: `npx supabase link --project-ref <ref>` then `npx supabase db push`, then run
+   `supabase/seed.sql` in the SQL editor once.
+3. Auth → URL configuration: site URL `https://thanuwa.lk` (or your preview URL) and add it to the redirect
+   allow-list.
+4. Auth → Email templates → Magic link: paste `supabase/templates/sign_in_code.html` so emails show the
+   6-digit code. Set up custom SMTP (Auth → SMTP) before launch; the built-in sender is only for testing.
+5. Auth → Providers → Google: create an OAuth client in Google Cloud (authorised redirect URI
+   `https://<ref>.supabase.co/auth/v1/callback`) and paste its id and secret.
+6. Phone sign-in: SMS to Sri Lankan numbers through Twilio is costly. Use Auth → Hooks → Send SMS pointed
+   at a local gateway (e.g. Notify.lk), or leave phone out of `VITE_AUTH_PROVIDERS` until then.
+7. Optional: Cloudflare Turnstile. Put the secret in Auth → Bot and abuse protection, and the site key in
+   `VITE_TURNSTILE_SITE_KEY`.
+8. Make yourself an admin in the SQL editor:
+   `update profiles set role = 'admin' where id = (select id from auth.users where email = 'you@example.com');`

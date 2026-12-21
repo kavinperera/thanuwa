@@ -58,3 +58,30 @@ jobs:
           path: |
             playwright-report
             test-results
+
+  backend:
+    name: Database rules and account flows (local Supabase)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Start local Supabase
+        run: npm run db:start
+      - name: Access-rule tests (pgTAP)
+        run: npm run db:test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build && npm run build:backend-test
+      - name: Sign-in, sync, sharing and moderation flows
+        run: npm run e2e:backend
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-report
+          path: |
+            playwright-report
+            test-results

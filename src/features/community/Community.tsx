@@ -2,10 +2,10 @@ import { signal } from '@preact/signals';
 import { useState } from 'preact/hooks';
 import { CITIES, type CityId } from '../../content/cities';
 import { WANTED } from '../../content/songs';
-import { allClasses, allRequests, library, myClasses, myRequests, voted } from '../../data/library';
+import { allClasses, allRequests, library, myClasses, myRequests, voted, votedSet } from '../../data/library';
 import type { ClassLevel, ClassMode } from '../../data/types';
 import { t, tx } from '../../i18n';
-import { openAdd } from '../../state/ui';
+import { openAdd, openSignIn } from '../../state/ui';
 import { toast } from '../../ui/feedback';
 import { Icon64 } from '../../ui/Sym';
 import { Band } from '../shell/Band';
@@ -44,17 +44,26 @@ function ClassBoard() {
       created: Date.now(),
     };
     if (!listing.name || !listing.contact) return setMsg(t('community.needName'));
-    const r = await library.postClass(listing);
-    if (r.ok) {
-      setMsg('');
+    const saveHere = () => {
+      myClasses.value = [{ ...listing, id: 'c' + Date.now().toString(36), local: true }, ...myClasses.value];
       setF(EMPTY);
-      setFormOpen(false);
-      toast(t('community.posted'));
-      return;
-    }
-    setMsg(r.reason === 'refused' ? t('community.refused') : '');
-    myClasses.value = [{ ...listing, id: 'c' + Date.now().toString(36), local: true }, ...myClasses.value];
-    setF(EMPTY);
+    };
+    const post = async (): Promise<void> => {
+      const r = await library.postClass(listing);
+      if (r.ok) {
+        setMsg('');
+        setF(EMPTY);
+        setFormOpen(false);
+        toast(r.pending ? t('community.postedPending') : t('community.posted'));
+        return;
+      }
+      if (r.reason === 'signin')
+        return void openSignIn({ reason: 'class', onDone: () => void post(), onSkip: saveHere });
+      if (r.reason === 'limited') return setMsg(t('community.limited'));
+      setMsg(r.reason === 'refused' ? t('community.refused') : '');
+      saveHere();
+    };
+    await post();
   };
   const city = cityFilter.value;
   const list = allClasses.value.filter((x) => !city || x.city === city).sort((x, y) => y.created - x.created);
@@ -185,17 +194,27 @@ function Requests() {
     const tt = title.trim().slice(0, 120);
     if (!tt) return;
     setTitle('');
-    const r = await library.postRequest(tt);
-    if (r.ok) return toast(t('community.requestPosted'));
-    myRequests.value = [...myRequests.value, { id: 'r' + Date.now().toString(36), title: tt, votes: 1 }];
+    const ask = async (): Promise<void> => {
+      const r = await library.postRequest(tt);
+      if (r.ok) return void toast(t('community.requestPosted'));
+      if (r.reason === 'signin') return void openSignIn({ reason: 'request', onDone: () => void ask() });
+      if (r.reason === 'limited') return void toast(t('community.limited'));
+      myRequests.value = [...myRequests.value, { id: 'r' + Date.now().toString(36), title: tt, votes: 1 }];
+    };
+    await ask();
   };
-  const vote = async (id: string) => {
+  const vote = async (id: string): Promise<void> => {
     const r = allRequests.value.find((x) => x.id === id);
     if (!r) return;
-    if (voted.value.includes(id)) return toast(t('community.voted'));
-    voted.value = [...voted.value, id];
-    if (r.remote) await library.voteRequest(id, r.votes);
-    else myRequests.value = myRequests.value.map((x) => (x.id === id ? { ...x, votes: x.votes + 1 } : x));
+    if (votedSet.value.has(id)) return void toast(t('community.voted'));
+    if (!r.remote) {
+      voted.value = [...voted.value, id];
+      myRequests.value = myRequests.value.map((x) => (x.id === id ? { ...x, votes: x.votes + 1 } : x));
+      return;
+    }
+    const res = await library.voteRequest(id);
+    if (res === 'signin') return void openSignIn({ reason: 'vote', onDone: () => void vote(id) });
+    if (res === 'limited') toast(t('community.limited'));
   };
   return (
     <div class="card" id="reqCard">

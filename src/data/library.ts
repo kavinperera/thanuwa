@@ -1,11 +1,16 @@
 import { computed } from '@preact/signals';
 import { POPULAR_SONGS, STARTER_SONGS } from '../content/songs';
 import { persisted } from '../state/storage';
+import type { LibraryAdapter } from './adapter';
 import { createLocalAdapter } from './local-adapter';
+import { backendConfigured } from './supabase';
+import { createSupabaseAdapter, type SupabaseAdapter } from './supabase-adapter';
 import type { ClassListing, Song, SongRequest } from './types';
 
-/** The active shared-library connection (offline until Phase 2). */
-export const library = createLocalAdapter();
+/** The shared library: Supabase when the build has a project, otherwise everything stays on this device. */
+export const library: LibraryAdapter & Partial<Pick<SupabaseAdapter, 'myLikes' | 'myVotes'>> = backendConfigured
+  ? createSupabaseAdapter()
+  : createLocalAdapter();
 
 // Device-only data, same tz- keys as the prototype.
 export const mySongs = persisted<Song[]>('tz-mysongs', []);
@@ -19,12 +24,18 @@ export const voted = persisted<string[]>('tz-voted', []);
 export const CURATED_COUNT = POPULAR_SONGS.length + STARTER_SONGS.length;
 
 /** Remote community songs, then songs saved on this device, then curated songs (prototype order). */
-export const allSongs = computed<Song[]>(() => [
-  ...library.songs.value,
-  ...mySongs.value,
-  ...POPULAR_SONGS,
-  ...STARTER_SONGS,
-]);
+export const allSongs = computed<Song[]>(() => {
+  const likes = library.likeCounts.value;
+  const curated = [...POPULAR_SONGS, ...STARTER_SONGS];
+  return [
+    ...library.songs.value.filter((s) => s.status === undefined || s.status === 'approved' || s.mine),
+    ...mySongs.value,
+    ...(Object.keys(likes).length ? curated.map((s) => (likes[s.id] ? { ...s, likes: likes[s.id] } : s)) : curated),
+  ];
+});
+/** Songs and requests this person liked or voted for: on this device, plus their account's. */
+export const likedSet = computed(() => new Set([...liked.value, ...(library.myLikes?.value ?? [])]));
+export const votedSet = computed(() => new Set([...voted.value, ...(library.myVotes?.value ?? [])]));
 export const favSet = computed(() => new Set(favourites.value));
 
 export const findSong = (idOrSlug: string): Song | undefined =>

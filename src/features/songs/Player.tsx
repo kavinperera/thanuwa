@@ -3,11 +3,11 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { songChords } from '../../chordpro/parse';
 import { fileName, toChordPro, toText } from '../../chordpro/export';
 import { patternById, PATTERNS } from '../../content/practice';
-import { favSet, library, liked, markRecent, mySongs, toggleFavourite } from '../../data/library';
+import { favSet, library, liked, likedSet, markRecent, mySongs, toggleFavourite } from '../../data/library';
 import type { Song } from '../../data/types';
 import { t, tx } from '../../i18n';
 import { addXP } from '../../state/progress';
-import { closeSong } from '../../state/ui';
+import { closeSong, openSignIn } from '../../state/ui';
 import { capoFind } from '../../theory/capo';
 import { difficultyOf } from '../../theory/difficulty';
 import { isEasy } from '../../theory/shapes';
@@ -98,10 +98,12 @@ export function Player({ song: s }: { song: Song }) {
           : t('player.toast.noDownload'),
     );
   };
-  const like = async () => {
-    if (liked.value.includes(s.id)) return;
-    liked.value = [...liked.value, s.id];
-    if (!(await library.likeSong(s.id, s.likes || 0))) toast(t('player.toast.likeRefused'));
+  const like = async (): Promise<void> => {
+    if (likedSet.value.has(s.id)) return;
+    const r = await library.likeSong(s.id);
+    if (r === 'signin') return void openSignIn({ reason: 'like', onDone: () => void like() });
+    if (r === 'offline') liked.value = [...liked.value, s.id];
+    if (r !== 'ok') toast(t('player.toast.likeRefused'));
   };
 
   return (
@@ -145,7 +147,16 @@ export function Player({ song: s }: { song: Song }) {
             {s.tempo ? <span class="chip">{t('player.bpm', { n: s.tempo })}</span> : null}
             {pattern ? <span class="chip">{tx(`patterns.${pattern.id}`)}</span> : null}
             {s.by ? <span class="chip">{t('player.by', { name: s.by })}</span> : null}
+            {s.status && s.status !== 'approved' ? (
+              <span class={`chip st-${s.status}`}>{tx(`status.${s.status}`)}</span>
+            ) : null}
           </div>
+          {s.mine && s.status && s.status !== 'approved' && (
+            <div class="note" role="status">
+              {tx(`status.${s.status}Help`)}
+              {s.note ? ` ${t('status.note', { note: s.note })}` : ''}
+            </div>
+          )}
           {s.kind === 'chords' && (
             <div class="note">
               {t('player.chordsOnly')}
@@ -221,9 +232,15 @@ export function Player({ song: s }: { song: Song }) {
             >
               {favSet.value.has(s.id) ? t('player.saved') : t('player.save')}
             </button>
-            {s.remote && (
-              <button class="btn s" disabled={liked.value.includes(s.id)} onClick={like}>
-                ♥ {s.likes || 0}
+            {(s.remote || library.status.value === 'online') && s.status !== 'pending' && (
+              <button
+                class="btn s"
+                id="pLike"
+                aria-pressed={likedSet.value.has(s.id)}
+                aria-label={t('player.like', { n: s.likes || 0 })}
+                onClick={like}
+              >
+                {likedSet.value.has(s.id) ? '♥' : '♡'} {s.likes || 0}
               </button>
             )}
             <button class="btn s" id="pDl" onClick={() => download(fileName(s.title) + '.cho', toChordPro(s, tr))}>

@@ -2,11 +2,47 @@ import { useRef, useState } from 'preact/hooks';
 import { t, tx } from '../../i18n';
 import { resetProgress } from '../../state/progress';
 import { ACCENTS, accent, toursEnabled, toursSeen } from '../../state/settings';
-import { learnLevel, settingsOpen, welcomeOpen } from '../../state/ui';
+import { learnLevel, navigate, openSignIn, settingsOpen, welcomeOpen } from '../../state/ui';
 import { toast } from '../../ui/feedback';
 import { Modal } from '../../ui/Modal';
+import { backendConfigured } from '../../data/supabase';
+import { account, displayName } from '../../state/auth';
 import { currentTourName, startTour } from '../tours/tours';
 
+function AccountSection({ close }: { close: () => void }) {
+  return (
+    <div id="setAccount">
+      <h3 style="margin-top:18px">{t('settings.account')}</h3>
+      <p class="sm mu" style="margin-top:-4px">
+        {account.value ? t('settings.signedInAs', { name: displayName.value }) : t('settings.signedOut')}
+      </p>
+      <div class="row">
+        {account.value ? null : (
+          <button
+            class="btn s p"
+            id="setSignIn"
+            onClick={() => {
+              close();
+              openSignIn({ reason: 'account' });
+            }}
+          >
+            {t('settings.signIn')}
+          </button>
+        )}
+        <button
+          class="btn s"
+          id="setProfile"
+          onClick={() => {
+            close();
+            navigate('/me');
+          }}
+        >
+          {t('settings.openProfile')}
+        </button>
+      </div>
+    </div>
+  );
+}
 export function Settings() {
   const open = settingsOpen.value;
   const close = () => (settingsOpen.value = false);
@@ -22,6 +58,7 @@ export function Settings() {
           ✕
         </button>
       </div>
+      {backendConfigured && <AccountSection close={close} />}
       <h3 style="margin-top:18px">{t('settings.theme')}</h3>
       <div class="sw" id="swatches" role="radiogroup" aria-label={t('settings.theme')}>
         {ACCENTS.map((a) => {

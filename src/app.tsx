@@ -6,6 +6,8 @@ import { Community } from './features/community/Community';
 import { Home } from './features/home/Home';
 import { Learn } from './features/learn/Learn';
 import { Welcome } from './features/onboarding/Welcome';
+import { Profile } from './features/account/Profile';
+import { SignInSheet } from './features/account/SignIn';
 import { Practice } from './features/practice/Practice';
 import { Settings } from './features/settings/Settings';
 import { Footer } from './features/shell/Footer';
@@ -115,11 +117,13 @@ export function App() {
           <Route path={href('/chords')} component={Chords} />
           <Route path={href('/practice')} component={Practice} />
           <Route path={href('/community')} component={Community} />
+          <Route path={href('/me')} component={Profile} />
           <Route default component={Home} />
         </Router>
       </main>
       <ViewEffects />
       <AddSongPanel />
+      <SignInSheet />
       <Footer />
       <TourOverlay />
       <Welcome />
