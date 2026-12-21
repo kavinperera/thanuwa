@@ -1,3 +1,4 @@
+import { href } from '../../base';
 import { LEVELS, PROBLEM_COUNT } from '../../content/levels';
 import { findSong } from '../../data/library';
 import { t, tx } from '../../i18n';
@@ -103,7 +104,7 @@ export function Learn() {
                     </div>
                   )}
                   {l.link && (
-                    <a class="btn s" style="margin-top:10px" href={l.link}>
+                    <a class="btn s" style="margin-top:10px" href={href(l.link)}>
                       {t('common.arrow', { label: tx(`lessons.${l.id}.linkLabel`) })}
                     </a>
                   )}

@@ -40,6 +40,20 @@ Font rendering differs between machines, so CI re-records these screenshots from
 `prototype/thanuwa_index.html` on its own runner before comparing. On your own machine, run
 `npm run visual:baseline` once before `npm run e2e` if the visual tests fail on every page.
 
+## Hosting (GitHub Pages)
+
+`.github/workflows/deploy.yml` publishes the site to `https://kavinperera.github.io/thanuwa/` every time
+CI passes on `main` (or by hand from the Actions tab: "Deploy to GitHub Pages" → Run workflow).
+
+- One-time set-up: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+  GitHub Pages needs a public repository, or a paid plan for a private one.
+- The build uses the base path `/thanuwa/`. All app code uses root paths such as `/songs`; `src/base.ts`
+  adds and removes the prefix. With a custom domain (e.g. thanuwa.lk) the base path becomes `/`
+  automatically.
+- GitHub Pages has no URL rewrites, so the workflow copies `index.html` to `404.html`. Links such as
+  `/thanuwa/songs/kawada-ho` then load the app (with an HTTP 404 status until pre-rendered pages arrive in
+  a later phase).
+
 ## Environment variables
 
 Phase 1 needs none. Copy `.env.example` to `.env.local` when later phases add them.

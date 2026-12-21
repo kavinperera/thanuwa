@@ -1,3 +1,4 @@
+import { appPath } from '../../base';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { CHANGE_CHORDS } from '../../content/practice';
 import { t } from '../../i18n';
@@ -58,7 +59,7 @@ export function Changes() {
   };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (runningRef.current && e.code === 'Space' && location.pathname === '/practice') {
+      if (runningRef.current && e.code === 'Space' && appPath() === '/practice') {
         e.preventDefault();
         hit();
       }

@@ -16,6 +16,7 @@ import { TourOverlay } from './features/tours/TourOverlay';
 import { activeTour, startTour } from './features/tours/tours';
 import { profile } from './state/progress';
 import { accent } from './state/settings';
+import { href } from './base';
 import { closeAdd, peekNavIntent, resetNavIntent, setRouteFn, viewOf, welcomeOpen } from './state/ui';
 import { Toasts } from './ui/Toasts';
 
@@ -108,12 +109,12 @@ export function App() {
       <Header />
       <main id="main">
         <Router>
-          <Route path="/" component={Home} />
-          <Route path="/learn" component={Learn} />
-          <Route path="/songs/:slug?" component={Songs} />
-          <Route path="/chords" component={Chords} />
-          <Route path="/practice" component={Practice} />
-          <Route path="/community" component={Community} />
+          <Route path={href('/')} component={Home} />
+          <Route path={href('/learn')} component={Learn} />
+          <Route path={href('/songs/:slug?')} component={Songs} />
+          <Route path={href('/chords')} component={Chords} />
+          <Route path={href('/practice')} component={Practice} />
+          <Route path={href('/community')} component={Community} />
           <Route default component={Home} />
         </Router>
       </main>

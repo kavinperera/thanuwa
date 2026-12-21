@@ -1,3 +1,4 @@
+import { href } from '../../base';
 import { WANTED } from '../../content/songs';
 import { LESSON_COUNT } from '../../content/levels';
 import { allSongs } from '../../data/library';
@@ -40,7 +41,7 @@ function ContinueCard() {
         <div>
           <h3 style="margin:0 0 4px;font-size:26px">{tx(`levels.${lv.n}.title`)}</h3>
           <div class="mu">{t('home.next', { lesson: tx(`lessons.${next.id}.title`) })}</div>
-          <a class="btn p s" href="/learn" style="margin-top:10px" onClick={() => (learnLevel.value = lv.n)}>
+          <a class="btn p s" href={href('/learn')} style="margin-top:10px" onClick={() => (learnLevel.value = lv.n)}>
             {t('home.continueBtn')}
           </a>
         </div>
@@ -146,10 +147,10 @@ export function Home() {
             </h1>
             <p class="lead">{t('home.lead')}</p>
             <div style="display:flex;gap:12px;flex-wrap:wrap">
-              <a class="btn p" href="/learn" id="ctaStart">
+              <a class="btn p" href={href('/learn')} id="ctaStart">
                 {t('home.ctaStart')}
               </a>
-              <a class="btn" href="/songs">
+              <a class="btn" href={href('/songs')}>
                 {t('home.ctaSongs')}
               </a>
             </div>
@@ -205,7 +206,7 @@ export function Home() {
         </div>
         <div class="rowh">
           <h2>{t('home.popular')}</h2>
-          <a href="/songs">{t('home.allSongs')}</a>
+          <a href={href('/songs')}>{t('home.allSongs')}</a>
         </div>
         <PopularRail />
       </div>
@@ -229,7 +230,7 @@ export function Home() {
       <div class="wrap">
         <div class="rowh">
           <h2>{t('home.wantedTitle')}</h2>
-          <a href="/community">{t('home.communityLink')}</a>
+          <a href={href('/community')}>{t('home.communityLink')}</a>
         </div>
         <p class="mu" style="margin-top:-8px">
           {t('home.wantedLead')}

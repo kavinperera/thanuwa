@@ -1,3 +1,4 @@
+import { href } from '../../base';
 import { useLocation } from 'preact-iso';
 import { t } from '../../i18n';
 import { xp } from '../../state/progress';
@@ -27,7 +28,7 @@ export function Header() {
     <>
       <header>
         <div class="wrap">
-          <a class="logo" href="/" aria-label="thanuwa.lk home">
+          <a class="logo" href={href('/')} aria-label="thanuwa.lk home">
             <Mascot aria-hidden="true" />
             thanuwa<small>.lk</small>
           </a>
