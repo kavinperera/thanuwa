@@ -29,9 +29,11 @@ export async function open(page: Page, info: TestInfo, name: PageName) {
   await page.evaluate(() => document.fonts.ready);
   // Parts added after the prototype (site links in the footer, account and language settings) are
   // hidden here, so the rest of each page is still compared with the prototype pixel for pixel.
+  // The small decorative icons were removed from the app, so they are hidden on both sides too.
   await page.addStyleTag({
     content:
-      '#footLinks,#tunGuide,#setAccount,#setLang,#acctBtn,.acct,.acct-slot{display:none!important}#tourBtn{display:grid!important}',
+      '#footLinks,#tunGuide,#setAccount,#setLang,#acctBtn,.acct,.acct-slot{display:none!important}#tourBtn{display:grid!important}' +
+      'svg[viewBox="0 0 64 64"]:has(>use[href^="#lv"],>use[href^="#ic-"]){display:none!important}',
   });
   await page.waitForTimeout(300);
 }

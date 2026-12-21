@@ -19,7 +19,7 @@ import { today } from '../../state/dates';
 import { learnLevel, openAdd } from '../../state/ui';
 import { confetti, toast } from '../../ui/feedback';
 import { Ring } from '../../ui/Ring';
-import { Icon64, Mascot, Sym } from '../../ui/Sym';
+import { Mascot, Sym } from '../../ui/Sym';
 import { Wave } from '../../ui/Wave';
 import { SongCard } from '../songs/SongCard';
 import { Stage } from './Stage';
@@ -36,7 +36,6 @@ function ContinueCard() {
     <div class="card rv" id="contCard">
       <div class="mu sm">{t('home.continue', { n: lv.n })}</div>
       <div class="cont" style="margin-top:8px">
-        <Icon64 id={`lv${lv.n}`} class="lvi bob" aria-hidden="true" />
         <Ring p={count / lv.lessons.length} />
         <div>
           <h3 style="margin:0 0 4px;font-size:26px">{tx(`levels.${lv.n}.title`)}</h3>
@@ -215,9 +214,8 @@ export function Home() {
         <div class="wrap" style="display:block">
           <h2>{t('home.whyTitle')}</h2>
           <div class="why">
-            {['lv3', 'lv5', 'ic-clock', 'lv1'].map((icon, i) => (
+            {[0, 1, 2, 3].map((i) => (
               <div key={i} class="card rv">
-                <Icon64 id={icon} aria-hidden="true" />
                 <b>{tx(`home.why.${i}.big`)}</b>
                 {tx(`home.why.${i}.text`)}
               </div>

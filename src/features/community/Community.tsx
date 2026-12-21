@@ -9,7 +9,6 @@ import { openAdd, openSignIn } from '../../state/ui';
 import { backendConfigured } from '../../data/supabase';
 import { ReportButton } from '../moderation/Report';
 import { toast } from '../../ui/feedback';
-import { Icon64 } from '../../ui/Sym';
 import { Band } from '../shell/Band';
 
 const MODES: ClassMode[] = ['physical', 'online', 'both'];
@@ -271,12 +270,7 @@ function Requests() {
 export function Community() {
   return (
     <section class="view on" id="v-community">
-      <Band
-        colour="var(--pinkb)"
-        title={t('community.title')}
-        lead={<p>{t('community.lead')}</p>}
-        art={<Icon64 id="ic-mega" class="art bob" aria-hidden="true" />}
-      />
+      <Band colour="var(--pinkb)" title={t('community.title')} lead={<p>{t('community.lead')}</p>} />
       <div class="wrap">
         <div class="cgrid2">
           <div>

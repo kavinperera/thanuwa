@@ -1,7 +1,6 @@
 import { t, tx } from '../../i18n';
 import { addXP, logMinutes, practiceLog, streak } from '../../state/progress';
 import { dayKey } from '../../state/dates';
-import { Icon64 } from '../../ui/Sym';
 
 export function PracticeLog() {
   const log = practiceLog.value;
@@ -18,10 +17,7 @@ export function PracticeLog() {
   const max = Math.max(30, ...rows.map((r) => r[1]));
   return (
     <div class="card" id="tLog">
-      <h3>
-        <Icon64 id="ic-cal" aria-hidden="true" />
-        {t('practice.log')}
-      </h3>
+      <h3>{t('practice.log')}</h3>
       <div class="stats" style="margin-top:0">
         <div class="stat">
           <b id="streak">{streak()}</b>

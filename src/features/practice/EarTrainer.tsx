@@ -3,7 +3,6 @@ import { playChord } from '../../audio/engine';
 import { EAR_POOLS } from '../../content/practice';
 import { t, tx } from '../../i18n';
 import { addXP, checkBadges, earBest } from '../../state/progress';
-import { Icon64 } from '../../ui/Sym';
 
 const pick = <T,>(a: T[]): T => a[Math.floor(Math.random() * a.length)]!;
 
@@ -73,10 +72,7 @@ export function EarTrainer() {
   };
   return (
     <div class="card" id="tEar">
-      <h3>
-        <Icon64 id="ic-ear" aria-hidden="true" />
-        {t('practice.ear')}
-      </h3>
+      <h3>{t('practice.ear')}</h3>
       <p class="mu sm">{t('practice.earLead')}</p>
       <div class="row">
         <select

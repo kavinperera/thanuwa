@@ -11,7 +11,7 @@ export function Band({
   colour: string;
   title: string;
   lead: ComponentChildren;
-  art: ComponentChildren;
+  art?: ComponentChildren;
 }) {
   return (
     <>

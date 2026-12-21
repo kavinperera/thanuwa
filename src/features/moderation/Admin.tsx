@@ -9,7 +9,6 @@ import { openSignIn, openSong } from '../../state/ui';
 import { toast } from '../../ui/feedback';
 import { Band } from '../shell/Band';
 import { Sheet } from '../songs/Sheet';
-import { Icon64 } from '../../ui/Sym';
 
 type Tables = Database['public']['Tables'];
 type Target = Database['public']['Enums']['report_target'];
@@ -445,12 +444,7 @@ export function Admin() {
   const allowed = isModerator.value;
   return (
     <section class="view on" id="v-admin">
-      <Band
-        colour="var(--lemon)"
-        title={t('admin.title')}
-        lead={<p>{t('admin.lead')}</p>}
-        art={<Icon64 id="ic-mega" class="art bob" aria-hidden="true" />}
-      />
+      <Band colour="var(--lemon)" title={t('admin.title')} lead={<p>{t('admin.lead')}</p>} />
       <div class="wrap">
         {!authReady.value ? (
           <p class="mu">{t('admin.loading')}</p>
