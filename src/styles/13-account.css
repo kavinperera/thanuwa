@@ -50,7 +50,7 @@
   place-items: center;
   background: var(--a);
   color: var(--ai);
-  border: 1px solid var(--ol);
+  border: 2px solid var(--ol);
   font-size: 15px;
 }
 .chip.st-pending {
@@ -191,7 +191,7 @@ textarea {
   background: var(--pp);
   border: var(--bw) solid var(--ol);
   border-radius: 18px;
-  box-shadow: var(--sh2);
+  box-shadow: 5px 5px 0 var(--ol);
   padding: 8px;
   display: grid;
   gap: 4px;

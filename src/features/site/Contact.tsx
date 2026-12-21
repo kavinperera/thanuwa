@@ -22,7 +22,7 @@ export function Contact() {
   };
 
   return (
-    <InfoPage id="contact">
+    <InfoPage id="contact" colour="var(--sky)">
       <div class="cgrid2">
         <form class="card addf one" id="ctForm" onSubmit={submit} noValidate>
           <label>

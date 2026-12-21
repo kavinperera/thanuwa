@@ -9,7 +9,16 @@ export function Privacy() {
   const shown = SECTIONS.filter((s) => (s !== 'analytics' || analyticsOn) && (s !== 'errors' || errorReportsOn));
   return (
     <section class="view on" id="v-privacy">
-      <Band title={tx('privacy.title')} lead={<p>{tx('privacy.lead')}</p>} />
+      <Band
+        colour="var(--mint)"
+        title={tx('privacy.title')}
+        lead={<p>{tx('privacy.lead')}</p>}
+        art={
+          <svg class="art bob" viewBox="0 0 210 280" aria-hidden="true">
+            <use href="#mascot" />
+          </svg>
+        }
+      />
       <div class="wrap">
         {shown.map((s) => (
           <div class="card" key={s} id={`pv-${s}`} style="margin-bottom:16px">

@@ -152,19 +152,3 @@ test('the tuning guide shows subtitles in the chosen language', async ({ page })
   await expect(page.locator('#tgVideo track[default]')).toHaveAttribute('srclang', 'si');
   await expect(page.locator('#v-tuning h2')).toHaveText('ගිටාරය සුසර කරන්නේ කෙසේද');
 });
-
-test('home leads a beginner through three steps: tune, first chords, first song', async ({ page }) => {
-  await page.goto('/');
-  const steps = page.locator('#startPath .step');
-  await expect(steps).toHaveCount(3);
-  await expect(page.locator('#stage')).toHaveCount(0);
-  await page.locator('#hsTune').click();
-  await expect(page).toHaveURL(/\/tuning$/);
-  await page.goBack();
-  await page.locator('#hsLearn').click();
-  await expect(page).toHaveURL(/\/learn$/);
-  await expect(page.locator('#lvTabs button[data-lv="0"]')).toHaveAttribute('aria-pressed', 'true');
-  await page.goBack();
-  await page.locator('#hsSong').click();
-  await expect(page.locator('#pTitle')).toHaveText('Four Little Chords');
-});

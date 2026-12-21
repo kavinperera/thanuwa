@@ -5,6 +5,7 @@ import { t } from '../../i18n';
 import { addXP, changeScores } from '../../state/progress';
 import { today } from '../../state/dates';
 import { confetti } from '../../ui/feedback';
+import { Icon64 } from '../../ui/Sym';
 
 /** Best score per chord pair, highest first (top six). */
 export function bestPerPair(h: Record<string, { n: number }[]>) {
@@ -74,7 +75,10 @@ export function Changes() {
   const max = Math.max(30, ...rows.map((r) => r[1]));
   return (
     <div class="card" id="tChanges">
-      <h3>{t('practice.changes')}</h3>
+      <h3>
+        <Icon64 id="ic-clock" aria-hidden="true" />
+        {t('practice.changes')}
+      </h3>
       <p class="mu sm">{t('practice.changesLead')}</p>
       <div class="row">
         <select

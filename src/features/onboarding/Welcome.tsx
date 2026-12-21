@@ -3,17 +3,28 @@ import { LEVELS } from '../../content/levels';
 import { t, tx } from '../../i18n';
 import { doneList, profile, type Goal, type Profile } from '../../state/progress';
 import { learnLevel, viewOf, welcomeOpen } from '../../state/ui';
-import { Mascot } from '../../ui/Sym';
 import { confetti, toast } from '../../ui/feedback';
 import { Modal } from '../../ui/Modal';
+import { Icon64, Mascot, Sym } from '../../ui/Sym';
 import { songFilter } from '../songs/Songs';
 import { startTour } from '../tours/tours';
 
-type Step = { key: keyof Profile; options: (string | number)[] };
+type Step = { key: keyof Profile; options: { value: string | number; icon: preact.ComponentChildren }[] };
 const STEPS: Step[] = [
-  { key: 'lvl', options: [0, 1, 2, 3] },
-  { key: 'goal', options: ['si', 'en', 'both', 'fingerstyle'] },
-  { key: 'mins', options: [10, 20, 30] },
+  {
+    key: 'lvl',
+    options: [0, 1, 2, 3].map((v) => ({ value: v, icon: <Icon64 id={`lv${v}`} /> })),
+  },
+  {
+    key: 'goal',
+    options: [
+      { value: 'si', icon: 'සිං' },
+      { value: 'en', icon: 'EN' },
+      { value: 'both', icon: <Sym id="note" viewBox="0 0 44 64" style="color:#ff7eb6" /> },
+      { value: 'fingerstyle', icon: <Icon64 id="lv4" /> },
+    ],
+  },
+  { key: 'mins', options: [10, 20, 30].map((v) => ({ value: v, icon: String(v) })) },
 ];
 
 const defaults = (): Profile => profile.value ?? { lvl: 0, goal: 'both', mins: 20 };
@@ -69,20 +80,23 @@ export function Welcome() {
         {tx(`welcome.steps.${step}.q`)}
       </h2>
       <div class="ob" role="radiogroup" aria-labelledby="wQ">
-        {s.options.map((v) => {
-          const on = String(ans[s.key]) === String(v);
+        {s.options.map((o) => {
+          const on = String(ans[s.key]) === String(o.value);
           return (
             <button
-              key={v}
-              data-v={v}
+              key={o.value}
+              data-v={o.value}
               class={on ? 'on' : ''}
               role="radio"
               aria-checked={on}
-              onClick={() => setAns({ ...ans, [s.key]: v as never })}
+              onClick={() => setAns({ ...ans, [s.key]: o.value as never })}
             >
+              <span class="e" aria-hidden="true">
+                {o.icon}
+              </span>
               <span>
-                {tx(`welcome.steps.${step}.options.${v}.title`)}
-                <small>{tx(`welcome.steps.${step}.options.${v}.sub`)}</small>
+                {tx(`welcome.steps.${step}.options.${o.value}.title`)}
+                <small>{tx(`welcome.steps.${step}.options.${o.value}.sub`)}</small>
               </span>
             </button>
           );

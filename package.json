@@ -19,6 +19,7 @@
     "test:watch": "vitest",
     "e2e": "playwright test --trace off",
     "e2e:update": "playwright test --trace off --update-snapshots",
+    "visual:baseline": "playwright test --trace off --project 'prototype-*' --update-snapshots",
     "db:start": "supabase start -x studio,imgproxy,storage-api,edge-runtime,logflare,vector,realtime,supavisor,postgres-meta",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",

@@ -3,6 +3,7 @@ import { CHORD_COLLECTIONS } from '../../content/practice';
 import { t, tx } from '../../i18n';
 import { EASY_SHAPES, isEasy, shapeFor } from '../../theory/shapes';
 import { ChordDiagram } from '../../ui/ChordDiagram';
+import { Icon64 } from '../../ui/Sym';
 import { Playable } from '../../ui/Playable';
 import { Band } from '../shell/Band';
 import { Namer } from './Namer';
@@ -23,7 +24,12 @@ export function Chords() {
     : (CHORD_COLLECTIONS.find((c) => c.id === tab.value)?.chords ?? []);
   return (
     <section class="view on" id="v-chords">
-      <Band title={t('chords.title')} lead={<p>{t('chords.lead')}</p>} />
+      <Band
+        colour="var(--lemon)"
+        title={t('chords.title')}
+        lead={<p>{t('chords.lead')}</p>}
+        art={<Icon64 id="lv1" class="art bob" aria-hidden="true" />}
+      />
       <div class="wrap">
         <Namer />
         <div class="sbar">

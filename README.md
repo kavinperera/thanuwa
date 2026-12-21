@@ -29,16 +29,18 @@ Then open http://localhost:5173.
 | `npm run lint`            | ESLint and Prettier check                                                                  |
 | `npm run format`          | Format all files with Prettier                                                             |
 | `npm test`                | Unit and prototype-parity tests (Vitest)                                                   |
-| `npm run e2e`             | Playwright end-to-end tests (builds must exist: run `npm run build` first)                 |
+| `npm run e2e`             | Playwright end-to-end and visual tests (builds must exist: run `npm run build` first)      |
+| `npm run visual:baseline` | Re-record the reference screenshots from the prototype                                     |
 | `npm run icons`           | Redraw the app icons in `public/` from the mascot                                          |
 
-## Design
+## Visual comparison with the prototype
 
-The interface uses a small palette: ink text, one warm accent (`--a`), white and warm-grey
-surfaces, and grey for secondary text. Green and red only appear where they mean something (in
-tune, wrong answer). Tokens live in `src/styles/01-base.css`; `src/styles/15-clean.css` holds the
-clean layer on top of the original styles. The home page leads beginners through three steps:
-tune, first chords, first song.
+`tests/visual/__screenshots__/` holds screenshots of the original prototype at 360 px and 1280 px.
+The `app-*` Playwright projects render the new app and must match them within 1% of pixels.
+
+Font rendering differs between machines, so CI re-records these screenshots from
+`prototype/thanuwa_index.html` on its own runner before comparing. On your own machine, run
+`npm run visual:baseline` once before `npm run e2e` if the visual tests fail on every page.
 
 ## Private preview
 

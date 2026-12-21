@@ -3,6 +3,7 @@ import { now, pluck } from '../../audio/engine';
 import { href } from '../../base';
 import { t, tx } from '../../i18n';
 import { OPEN_STRINGS } from '../../theory/notes';
+import { Icon64 } from '../../ui/Sym';
 import { MicTuner } from './MicTuner';
 
 const NAMES = ['E', 'A', 'D', 'G', 'B', 'e'];
@@ -24,7 +25,10 @@ export function Tuner() {
   };
   return (
     <div class="card" id="tTuner">
-      <h3>{t('practice.tuner')}</h3>
+      <h3>
+        <Icon64 id="ic-tuner" aria-hidden="true" />
+        {t('practice.tuner')}
+      </h3>
       <p class="mu sm">
         {t('practice.tunerLead')}{' '}
         <a href={href('/tuning')} id="tunGuide">

@@ -24,7 +24,7 @@ header .wrap {
 .logo svg {
   width: 34px;
   height: 46px;
-  transform: none;
+  transform: rotate(-12deg);
 }
 .logo small {
   font-family: Nunito;
@@ -32,10 +32,10 @@ header .wrap {
   font-size: 12px;
   background: var(--a);
   color: var(--ai);
-  border: 1px solid var(--ol);
+  border: 2px solid var(--ol);
   border-radius: 8px;
   padding: 0 5px;
-  transform: none;
+  transform: rotate(6deg);
 }
 #nav {
   display: flex;
@@ -53,13 +53,13 @@ header .wrap {
   transition: transform 0.15s;
 }
 #nav a:hover {
-  transform: none;
+  transform: rotate(-2deg);
 }
 #nav a.on {
   background: var(--a);
   color: var(--ai);
   border-color: var(--ol);
-  box-shadow: var(--sh);
+  box-shadow: 3px 3px 0 var(--ol);
 }
 .hb {
   width: 46px;
@@ -69,12 +69,12 @@ header .wrap {
   background: var(--pp);
   display: grid;
   place-items: center;
-  box-shadow: var(--sh);
+  box-shadow: 3px 3px 0 var(--ol);
   font-weight: 900;
 }
 .hb:active {
   transform: translate(2px, 2px);
-  box-shadow: none;
+  box-shadow: 1px 1px 0 var(--ol);
 }
 .hb svg {
   width: 22px;

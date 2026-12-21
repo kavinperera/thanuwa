@@ -1,16 +1,30 @@
 import type { ComponentChildren } from 'preact';
+import { Wave } from '../../ui/Wave';
 
-/** The plain page header: title and a short lead. */
-export function Band({ title, lead, art }: { title: string; lead: ComponentChildren; art?: ComponentChildren }) {
+/** The coloured page header band with its art and the wave underneath. */
+export function Band({
+  colour,
+  title,
+  lead,
+  art,
+}: {
+  colour: string;
+  title: string;
+  lead: ComponentChildren;
+  art: ComponentChildren;
+}) {
   return (
-    <div class="band">
-      <div class="wrap">
-        <div>
-          <h2>{title}</h2>
-          {lead}
+    <>
+      <div class="band" style={`--c:${colour}`}>
+        <div class="wrap">
+          <div>
+            <h2>{title}</h2>
+            {lead}
+          </div>
+          {art}
         </div>
-        {art}
       </div>
-    </div>
+      <Wave colour={colour} />
+    </>
   );
 }

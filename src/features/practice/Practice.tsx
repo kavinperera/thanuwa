@@ -1,4 +1,5 @@
 import { t } from '../../i18n';
+import { Icon64 } from '../../ui/Sym';
 import { Band } from '../shell/Band';
 import { CapoFinder } from './CapoFinder';
 import { Changes } from './Changes';
@@ -12,7 +13,12 @@ import { Tuner } from './Tuner';
 export function Practice() {
   return (
     <section class="view on" id="v-practice">
-      <Band title={t('practice.title')} lead={<p>{t('practice.lead')}</p>} />
+      <Band
+        colour="var(--sky)"
+        title={t('practice.title')}
+        lead={<p>{t('practice.lead')}</p>}
+        art={<Icon64 id="ic-metro" class="art bob" aria-hidden="true" />}
+      />
       <div class="wrap">
         <div class="tgrid">
           <Tuner />

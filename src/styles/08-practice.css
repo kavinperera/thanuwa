@@ -24,9 +24,9 @@
   border-radius: 14px;
   border: var(--bw) solid var(--ol);
   background: var(--pp);
-  font-family: var(--fd);
+  font-family: 'Lilita One';
   font-size: 24px;
-  box-shadow: none;
+  box-shadow: 2px 2px 0 var(--ol);
   transition: transform 0.15s;
 }
 .tun button small {
@@ -37,14 +37,14 @@
 .tun button.on {
   background: var(--a);
   color: var(--ai);
-  transform: translateY(-3px);
+  transform: translateY(-3px) rotate(-3deg);
 }
 .big {
-  font-family: var(--fd);
+  font-family: 'Lilita One';
   font-size: 64px;
   text-align: center;
   line-height: 1;
-  text-shadow: none;
+  text-shadow: 4px 4px 0 var(--a);
 }
 .beats {
   display: flex;
@@ -57,7 +57,7 @@
   height: 20px;
   border-radius: 50%;
   background: var(--pp);
-  border: 1px solid var(--ol);
+  border: 2px solid var(--ol);
   transition: transform 0.1s;
 }
 .beats i.on {
@@ -74,7 +74,7 @@
   padding: 10px 0;
   border-radius: 10px;
   background: var(--p2);
-  border: 1px solid var(--ol);
+  border: 2px solid var(--ol);
   font-weight: 900;
   transition: transform 0.1s;
 }
@@ -90,16 +90,16 @@
   border: var(--bw) solid var(--ol);
   background: var(--a);
   color: var(--ai);
-  font-family: var(--fd);
+  font-family: 'Lilita One';
   font-size: 32px;
-  box-shadow: var(--sh2);
+  box-shadow: 5px 5px 0 var(--ol);
   transition:
     transform 0.06s,
     box-shadow 0.06s;
 }
 .tap:active {
   transform: translate(4px, 4px);
-  box-shadow: none;
+  box-shadow: 1px 1px 0 var(--ol);
 }
 .tap:disabled {
   opacity: 0.6;
@@ -117,7 +117,7 @@
   height: 14px;
   border-radius: 8px;
   background: var(--p2);
-  border: 1px solid var(--ol);
+  border: 2px solid var(--ol);
   overflow: hidden;
 }
 .hbar div i {
@@ -144,14 +144,14 @@
   border-radius: 16px;
   border: var(--bw) solid var(--ol);
   background: var(--pp);
-  font-family: var(--fd);
+  font-family: 'Lilita One';
   font-size: 22px;
-  box-shadow: var(--sh);
+  box-shadow: 3px 3px 0 var(--ol);
   transition: transform 0.15s;
 }
 .opts button.ok {
   background: #45d483;
-  transform: scale(1.03);
+  transform: rotate(-2deg) scale(1.03);
 }
 .opts button.no {
   background: #ff6b57;
@@ -159,10 +159,10 @@
 }
 @keyframes shake {
   25% {
-    transform: translateX(-6px);
+    transform: translateX(-6px) rotate(-2deg);
   }
   75% {
-    transform: translateX(6px);
+    transform: translateX(6px) rotate(2deg);
   }
 }
 .score {

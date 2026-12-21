@@ -1,5 +1,6 @@
 import { href } from '../../base';
 import { LOCALES, locale, t, tx } from '../../i18n';
+import { Mascot } from '../../ui/Sym';
 import { Band } from '../shell/Band';
 
 export const TUNING_STEPS = 8;
@@ -112,7 +113,12 @@ export function Tuning() {
   const video = (p: string) => href(`/videos/${p}`);
   return (
     <section class="view on info-page" id="v-tuning">
-      <Band title={t('pages.tuning.title')} lead={<p>{t('pages.tuning.lead')}</p>} />
+      <Band
+        colour="var(--sky)"
+        title={t('pages.tuning.title')}
+        lead={<p>{t('pages.tuning.lead')}</p>}
+        art={<Mascot class="art bob" aria-hidden="true" />}
+      />
       <div class="wrap">
         <div class="card tg-video">
           <video

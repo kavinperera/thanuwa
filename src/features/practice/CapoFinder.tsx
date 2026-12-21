@@ -4,6 +4,7 @@ import { capoFind, capoTable } from '../../theory/capo';
 import { isChord } from '../../theory/chord-name';
 import { ChordDiagram } from '../../ui/ChordDiagram';
 import { Playable } from '../../ui/Playable';
+import { Icon64 } from '../../ui/Sym';
 
 const input = signal('Ebm C# B C#');
 
@@ -12,7 +13,10 @@ export function CapoFinder() {
   const best = chords.length ? capoFind(chords) : null;
   return (
     <div class="card" id="tCapo">
-      <h3>{t('practice.capo')}</h3>
+      <h3>
+        <Icon64 id="ic-capo" aria-hidden="true" />
+        {t('practice.capo')}
+      </h3>
       <p class="mu sm">{t('practice.capoLead')}</p>
       <input
         id="cfIn"

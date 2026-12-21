@@ -82,8 +82,8 @@
 }
 .stat b {
   display: block;
-  font-family: var(--fd);
-  font-weight: 800;
+  font-family: 'Lilita One';
+  font-weight: 400;
   font-size: 26px;
 }
 .stat span {
@@ -106,10 +106,10 @@
   color: var(--mu);
 }
 .bdg.on {
-  border: 1px solid var(--ol);
+  border: 2px solid var(--ol);
   background: var(--a);
   color: var(--ai);
-  transform: none;
+  transform: rotate(-2deg);
 }
 .rowh {
   display: flex;
@@ -157,14 +157,14 @@
 }
 .why .card b {
   display: block;
-  font-family: var(--fd);
-  font-weight: 800;
+  font-family: 'Lilita One';
+  font-weight: 400;
   font-size: 36px;
   margin: 6px 0;
 }
 .why .card:nth-child(odd) {
-  transform: none;
+  transform: rotate(-1.2deg);
 }
 .why .card:nth-child(even) {
-  transform: none;
+  transform: rotate(1deg);
 }
