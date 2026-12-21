@@ -50,9 +50,8 @@ The current private preview is a Claude artifact visible only to its owner.
 
 ## Hosting (GitHub Pages)
 
-`.github/workflows/deploy.yml` publishes the site to `https://kavinperera.github.io/thanuwa/`. It runs by
-hand only for now (Actions tab: "Deploy to GitHub Pages" → Run workflow), because the repository is private
-and a GitHub Pages site on a free plan is public. The workflow file says how to deploy after every green CI run.
+`.github/workflows/deploy.yml` publishes the site to `https://kavinperera.github.io/thanuwa/` after every
+green CI run on `main` (or by hand: Actions → "Deploy to GitHub Pages" → Run workflow).
 
 - One-time set-up: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
   GitHub Pages needs a public repository, or a paid plan for a private one.
