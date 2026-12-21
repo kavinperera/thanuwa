@@ -1,0 +1,45 @@
+{
+  "name": "thanuwa",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Thanuwa: free guitar lessons, songs and practice tools for Sri Lanka",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test --trace off",
+    "e2e:update": "playwright test --trace off --update-snapshots",
+    "visual:baseline": "playwright test --trace off --project 'prototype-*' --update-snapshots"
+  },
+  "dependencies": {
+    "@preact/signals": "^2.12.0",
+    "preact": "^11.3.0",
+    "preact-iso": "^2.12.2",
+    "preact-render-to-string": "^6.8.4"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.21",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.63.0",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,31 @@
+import type { Page, TestInfo } from '@playwright/test';
+
+export type PageName = 'home' | 'learn' | 'songs' | 'chords' | 'practice' | 'community';
+
+export const isPrototype = (info: TestInfo) => info.project.metadata.target === 'prototype';
+export const size = (info: TestInfo) => String(info.project.use.viewport?.width ?? 0);
+
+/** Fixed clock + returning visitor (no welcome, no tours) so screenshots are deterministic. */
+export async function prepare(page: Page, opts: { welcome?: boolean; tours?: boolean } = {}) {
+  await page.clock.setFixedTime(new Date('2026-12-21T10:00:00+05:30'));
+  await page.addInitScript(
+    ({ welcome, tours }) => {
+      if (sessionStorage.getItem('tz-test-init')) return;
+      sessionStorage.setItem('tz-test-init', '1');
+      localStorage.clear();
+      if (!welcome) localStorage.setItem('tz-prof', JSON.stringify({ lvl: 0, goal: 'Both', mins: 20 }));
+      if (!tours) localStorage.setItem('tz-tours', 'false');
+      let seed = 42;
+      Math.random = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    },
+    { welcome: !!opts.welcome, tours: !!opts.tours },
+  );
+}
+
+export async function open(page: Page, info: TestInfo, name: PageName) {
+  if (isPrototype(info)) await page.goto(`${info.project.use.baseURL}#${name}`);
+  else await page.goto(name === 'home' ? '/' : `/${name}`);
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(300);
+}
