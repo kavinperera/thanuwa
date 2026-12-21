@@ -1052,8 +1052,9 @@
       "smsOff": "Sign-in by SMS isn’t available yet. Please use your email."
     },
     "unavailable": "Accounts aren’t switched on for this copy of Thanuwa yet. Everything is saved on this device.",
-    "demoCode": "Demo: your code is {code}. (On the live site it arrives by email or SMS.)",
-    "demoNote": "Demo mode: accounts are kept in this browser only, until Thanuwa’s server is switched on."
+    "demoCode": "Demo: your code is {code}. On the live site it arrives by email or SMS.",
+    "demoNote": "Demo mode: accounts are kept in this browser only, until Thanuwa’s server is switched on.",
+    "codeDemo": "Signing in as {to}."
   },
   "profile": {
     "title": "Your profile",

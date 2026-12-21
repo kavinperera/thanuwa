@@ -179,7 +179,11 @@ export function SignInSheet() {
             ) : (
               <form class="addf one" onSubmit={verify} noValidate>
                 <p class="sm" role="status">
-                  {mode === 'email' ? t('auth.codeSentEmail', { to: sentTo }) : t('auth.codeSentPhone', { to: sentTo })}{' '}
+                  {demoCode
+                    ? t('auth.codeDemo', { to: sentTo })
+                    : mode === 'email'
+                      ? t('auth.codeSentEmail', { to: sentTo })
+                      : t('auth.codeSentPhone', { to: sentTo })}{' '}
                   <button type="button" class="linkbtn" onClick={() => setSentTo(null)}>
                     {t('auth.back')}
                   </button>
