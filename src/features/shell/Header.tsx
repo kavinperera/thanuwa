@@ -2,7 +2,7 @@ import { href } from '../../base';
 import { useLocation } from 'preact-iso';
 import { locale, t } from '../../i18n';
 import { xp } from '../../state/progress';
-import { settingsOpen, VIEWS, pathFor, viewOf, type View } from '../../state/ui';
+import { settingsOpen, NAV, pathFor, viewOf, type View } from '../../state/ui';
 import { Mascot } from '../../ui/Sym';
 import { replayCurrentTour } from '../tours/tours';
 import { AccountMenu } from './AccountMenu';
@@ -20,9 +20,11 @@ const ICON: Record<View, string> = {
 export function Header() {
   const { path } = useLocation();
   const view = viewOf(path);
+  // The chord library lives under Learn in the menu.
+  const active = (v: View) => v === view || (v === 'learn' && view === 'chords');
   const link = (v: View) => ({
     href: pathFor(v),
-    class: v === view ? 'on' : undefined,
+    class: active(v) ? 'on' : undefined,
     'aria-current': v === view ? ('page' as const) : undefined,
   });
   return (
@@ -40,7 +42,7 @@ export function Header() {
             )}
           </a>
           <nav id="nav" aria-label={t('header.mainNav')}>
-            {VIEWS.map((v) => (
+            {NAV.map((v) => (
               <a key={v} {...link(v)}>
                 {t(`nav.${v}`)}
               </a>
@@ -69,7 +71,7 @@ export function Header() {
         </div>
       </header>
       <nav id="tabbar" aria-label={t('header.mainNav')}>
-        {VIEWS.map((v) => (
+        {NAV.map((v) => (
           <a key={v} {...link(v)}>
             <svg
               viewBox="0 0 24 24"

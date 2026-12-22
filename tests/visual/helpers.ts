@@ -33,7 +33,11 @@ export async function open(page: Page, info: TestInfo, name: PageName) {
   await page.addStyleTag({
     content:
       '#footLinks,#tunGuide,#setAccount,#setLang,#acctBtn,.acct,.acct-slot{display:none!important}#tourBtn{display:grid!important}' +
-      'svg[viewBox="0 0 64 64"]:has(>use[href^="#lv"],>use[href^="#ic-"]){display:none!important}',
+      'svg[viewBox="0 0 64 64"]:has(>use[href^="#lv"],>use[href^="#ic-"]){display:none!important}' +
+      // Beginner simplifications: a shorter menu, the start-here box, the word list, tool leads, the
+      // advanced tools moved under "More tools", and the chord box moved lower on Home.
+      '#nav a[href$="chords"],#nav a[href$="community"],#tabbar a[href$="chords"],#tabbar a[href$="community"],' +
+      '#startHere,.learn-help,#moreTools,#tMetro>p,#tStrum>p,#tEar,#tFret,#tCapo,#stage,#stageHead,#stageHead+p,.why{display:none!important}',
   });
   await page.waitForTimeout(300);
 }

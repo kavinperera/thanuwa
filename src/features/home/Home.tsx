@@ -132,6 +132,44 @@ function PopularRail() {
   );
 }
 
+const STEPS = [
+  { id: 'hsTune', path: '/tuning', level: undefined },
+  { id: 'hsLearn', path: '/learn', level: 0 },
+  { id: 'hsSong', path: '/songs/four-little-chords', level: undefined },
+] as const;
+
+/** Three numbered first steps for someone who has never played. */
+function StartHere() {
+  return (
+    <div class="card start-here" id="startHere">
+      <h2>{t('home.startTitle')}</h2>
+      <p class="mu">{t('home.startLead')}</p>
+      <ol class="steps">
+        {STEPS.map((st, i) => (
+          <li key={st.id}>
+            <a
+              id={st.id}
+              href={href(st.path)}
+              onClick={() => {
+                if (st.level !== undefined) learnLevel.value = st.level;
+              }}
+            >
+              <span class="num" aria-hidden="true">
+                {i + 1}
+              </span>
+              <span>
+                <b>{tx(`home.steps.${i}.title`)}</b>
+                <span class="mu sm">{tx(`home.steps.${i}.text`)}</span>
+                <span class="go">{tx(`home.steps.${i}.cta`)} →</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export function Home() {
   return (
     <section class="view on" id="v-home">
@@ -195,7 +233,7 @@ export function Home() {
         </svg>
       </div>
       <div class="wrap">
-        <Stage />
+        <StartHere />
       </div>
 
       <div class="wrap">
@@ -208,6 +246,13 @@ export function Home() {
           <a href={href('/songs')}>{t('home.allSongs')}</a>
         </div>
         <PopularRail />
+        <div class="rowh" id="stageHead">
+          <h2>{t('home.stageTitle')}</h2>
+        </div>
+        <p class="mu" style="margin-top:-8px">
+          {t('home.stageLead')}
+        </p>
+        <Stage />
       </div>
 
       <div class="band yband" style="--c:var(--lemon);padding-top:40px">

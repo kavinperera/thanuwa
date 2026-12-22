@@ -4,6 +4,8 @@ import { appPath, href } from '../base';
 
 export const VIEWS = ['home', 'learn', 'songs', 'chords', 'practice', 'community'] as const;
 export type View = (typeof VIEWS)[number];
+/** The short main menu for beginners. Chords is reached from Learn; Community from the footer. */
+export const NAV = ['home', 'learn', 'songs', 'practice'] as const satisfies readonly View[];
 
 /** Real URL of a page (includes the base path). */
 export const pathFor = (v: View) => href(v === 'home' ? '/' : `/${v}`);

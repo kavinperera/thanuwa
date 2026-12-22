@@ -9,7 +9,7 @@
       },
       "learn": {
         "title": "Learn guitar step by step · Thanuwa",
-        "description": "A free six-level path from holding the guitar to barre chords and Baila, with daily tasks, XP and badges."
+        "description": "A free six-level path from holding the guitar to barre chords and Baila, with daily tasks, points and badges."
       },
       "songs": {
         "title": "Sinhala and English songs with chords · Thanuwa",
@@ -81,7 +81,7 @@
     "community": "Community"
   },
   "header": {
-    "xp": "Your XP",
+    "xp": "Your points",
     "tour": "Show the walkthrough for this page",
     "settings": "Settings and colour themes",
     "signIn": "Sign in",
@@ -123,7 +123,7 @@
     "community": "Community"
   },
   "xp": {
-    "toast": "+{n} XP · {why}",
+    "toast": "+{n} points · {why}",
     "why": {
       "lesson": "lesson done",
       "song": "played a song",
@@ -160,7 +160,7 @@
     "next": "Next: {lesson}",
     "continueBtn": "Continue →",
     "statStreak": "day streak",
-    "statXp": "XP",
+    "statXp": "points",
     "statLessons": "lessons",
     "planTitle": "Today's {n}-minute plan",
     "planMin": "{n} min",
@@ -192,7 +192,7 @@
         "text": "per lesson, so you always know when you've nailed it."
       },
       "1": {
-        "big": "XP & badges",
+        "big": "Points & badges",
         "text": "make slow progress visible. A third of quitters say they feel stuck."
       },
       "2": {
@@ -207,18 +207,43 @@
     "wantedTitle": "Trending in Sri Lanka · chords wanted",
     "communityLink": "Community →",
     "wantedLead": "Know how to play one of these? Add the chords and help thousands of learners.",
-    "addChords": "+ Add chords"
+    "addChords": "+ Add chords",
+    "startTitle": "New to guitar? Start here",
+    "startLead": "Never played before? That’s fine. Do these three steps in order. Each one takes about ten minutes.",
+    "steps": {
+      "0": {
+        "title": "Tune your guitar",
+        "text": "Watch a short video, then use the free tuner. A guitar that is in tune sounds right from day one.",
+        "cta": "Watch and tune"
+      },
+      "1": {
+        "title": "Learn your first chords",
+        "text": "Level 0 shows you how to hold the guitar, then your first easy chords, one small goal at a time.",
+        "cta": "Start lesson 1"
+      },
+      "2": {
+        "title": "Play your first song",
+        "text": "Put your new chords together in a simple song. The site plays along to keep you in time.",
+        "cta": "Play the song"
+      }
+    },
+    "stageTitle": "Hear any chord",
+    "stageLead": "A chord is a few notes played together. Tap a chord name below to see where your fingers go on the guitar neck, and hear how it should sound."
   },
   "learn": {
     "title": "Your learning path",
-    "lead": "Tick a lesson only when you've reached its goal. Each tick earns 20 XP.",
+    "lead": "Tick a lesson only when you've reached its goal. Each tick earns 20 points.",
     "tab": "Level {n} · {title}",
-    "tabDone": "{done}/{total} done · ",
+    "tabDone": "{done}/{total} done",
     "levelLabel": "LEVEL {n}",
     "markDone": "Mark “{title}” as done",
     "goal": "Goal",
     "openSong": "Open the song →",
-    "stuck": "Stuck? Quick fixes"
+    "stuck": "Stuck? Quick fixes",
+    "chordsLink": "Chord library →",
+    "chordsLinkLead": "Look up any chord: where to put your fingers, and how it sounds.",
+    "glossary": "Guitar words explained",
+    "glossaryLead": "New words you’ll see in the lessons, in plain language."
   },
   "songs": {
     "title": "Songs",
@@ -419,7 +444,11 @@
     "log": "Practice log",
     "streak": "day streak",
     "week": "min this week",
-    "logToday": "Log today:"
+    "logToday": "Log today:",
+    "metroLead": "A steady click that helps you play in time. Start slow, then speed up.",
+    "strumLead": "Learn how to move your strumming hand to a beat, with sound.",
+    "moreTools": "More tools",
+    "moreToolsLead": "Ear trainer, fretboard notes and capo finder, for when you know the basics."
   },
   "community": {
     "title": "Community",
@@ -497,7 +526,8 @@
       "faq": "FAQ",
       "contact": "Contact",
       "privacy": "Privacy",
-      "terms": "Terms"
+      "terms": "Terms",
+      "community": "Community"
     },
     "navLabel": "About Thanuwa"
   },
@@ -682,13 +712,13 @@
     "2a": {
       "title": "Count and strum all downs",
       "desc": "Rhythm matters more than fancy chords. Listeners forgive wrong notes, not a wobbly beat.",
-      "task": "Strum G with 4 even downstrokes per bar at 60 BPM for 2 minutes.",
+      "task": "Strum G with 4 even downstrokes per bar at 60 beats per minute for 2 minutes.",
       "linkLabel": "Metronome"
     },
     "2b": {
       "title": "The pop pattern: D-DU-UDU",
       "desc": "Keep your hand moving down and up like a pendulum. Only touch the strings when the pattern says so.",
-      "task": "Play it over G-Em-C-D at 70 BPM in the Strum trainer.",
+      "task": "Play it over G-Em-C-D at 70 beats per minute in the Strum trainer.",
       "linkLabel": "Strum trainer"
     },
     "2c": {
@@ -699,7 +729,7 @@
     "2d": {
       "title": "The Baila groove",
       "desc": "Baila is Sri Lanka’s party rhythm: a fast 6/8 swing with a muted “chuk” on the off-beats. Lay your strumming palm on the strings for the chuk.",
-      "task": "Play the Baila pattern over C-G7 at 100 BPM."
+      "task": "Play the Baila pattern over C-G7 at 100 beats per minute."
     },
     "2e": {
       "title": "Capo and singing key",
@@ -715,7 +745,7 @@
     "3b": {
       "title": "Bm and the A-shape barre",
       "desc": "Bm is the A-minor shape with your index finger barring fret 2.",
-      "task": "Play G-D-Em-Bm-C cleanly at 70 BPM."
+      "task": "Play G-D-Em-Bm-C cleanly at 70 beats per minute."
     },
     "3c": {
       "title": "Movable shapes",
@@ -731,7 +761,7 @@
     "3e": {
       "title": "Power chords and palm muting",
       "desc": "Two- and three-note shapes used in rock, great on electric guitar.",
-      "task": "Play an E5-G5-A5 riff with palm muting at 90 BPM."
+      "task": "Play an E5-G5-A5 riff with palm muting at 90 beats per minute."
     },
     "4a": {
       "title": "Read tabs",
@@ -741,7 +771,7 @@
     "4b": {
       "title": "Ballad arpeggio",
       "desc": "Thumb plays the bass note, then fingers pluck strings 3-2-1. The sound of countless Sinhala song intros.",
-      "task": "Play Am-F-C-G with p-i-m-a-m-i at 70 BPM."
+      "task": "Play Am-F-C-G with p-i-m-a-m-i at 70 beats per minute."
     },
     "4c": {
       "title": "Travis picking",
@@ -751,7 +781,7 @@
     "4d": {
       "title": "Minor pentatonic box 1",
       "desc": "Five notes that work over almost any rock, blues or pop solo. Start in A at fret 5.",
-      "task": "Play the box up and down at 80 BPM, two notes per beat."
+      "task": "Play the box up and down at 80 beats per minute, two notes per beat."
     },
     "4e": {
       "title": "Hammer-ons, pull-offs, slides, bends",
@@ -808,7 +838,7 @@
     },
     "5": {
       "q": "I don’t feel I’m improving",
-      "a": "Look at your XP, streak and chord-change scores. Progress you can’t feel day to day shows up there."
+      "a": "Look at your points, streak and chord-change scores. Progress you can’t feel day to day shows up there."
     },
     "6": {
       "q": "I don’t have time",
@@ -845,7 +875,7 @@
     "ear": "Golden ear",
     "share": "Song sharer",
     "lvl1": "Level 1 complete",
-    "xp500": "500 XP"
+    "xp500": "500 points"
   },
   "cities": {
     "colombo": "Colombo",
@@ -865,24 +895,24 @@
   "tours": {
     "home": {
       "0": {
-        "title": "Hear any chord",
-        "text": "Tap a chord name to see exactly where your fingers go, and hear how it should sound. Switch between strum and arpeggio."
+        "title": "Start here",
+        "text": "New to guitar? Follow these three steps in order: tune, learn your first chords, play your first song."
       },
       "1": {
         "title": "Pick up where you left off",
-        "text": "Your current level, next lesson, streak, XP and badges live here."
+        "text": "Your current level, next lesson, streak, points and badges live here."
       },
       "2": {
         "title": "Today’s plan",
-        "text": "A short plan sized to the minutes you chose. Tick each step to earn XP; finishing all four logs your practice."
+        "text": "A short plan sized to the minutes you chose. Tick each step to earn points; finishing all four logs your practice."
       },
       "3": {
         "title": "Popular songs",
         "text": "Sinhala and English favourites. Tap one to open it with play-along, transpose and capo tools."
       },
       "4": {
-        "title": "Help the community",
-        "text": "Trending songs that still need chords. If you know one, add it."
+        "title": "Hear any chord",
+        "text": "Tap a chord name to see exactly where your fingers go, and hear how it should sound."
       },
       "5": {
         "title": "Make it yours",
@@ -900,7 +930,7 @@
       },
       "2": {
         "title": "Tick when done",
-        "text": "Each tick gives you 20 XP and moves your progress ring."
+        "text": "Each tick gives you 20 points and moves your progress ring."
       },
       "3": {
         "title": "Stuck?",
@@ -958,8 +988,8 @@
       },
       "3": {
         "title": "Publish",
-        "text": "Your song appears for everyone, and you earn 30 XP.",
-        "textModerated": "Moderators check it, then it appears for everyone. You earn 30 XP for sharing."
+        "text": "Your song appears for everyone, and you earn 30 points.",
+        "textModerated": "Moderators check it, then it appears for everyone. You earn 30 points for sharing."
       }
     },
     "chords": {
@@ -994,8 +1024,8 @@
         "text": "The fastest fix for slow chord changes. Your best scores are saved."
       },
       "4": {
-        "title": "Ear trainer",
-        "text": "Games that train you to hear chords, the key to playing by ear."
+        "title": "More tools",
+        "text": "Ear trainer, fretboard notes and capo finder are here when you’re ready for them."
       },
       "5": {
         "title": "Practice log",
@@ -1034,7 +1064,7 @@
       "report": "Sign in to report a problem",
       "account": "Sign in to keep your progress on every device"
     },
-    "lead": "Your lessons, XP, streak and songbook follow you to any phone or computer. No password needed.",
+    "lead": "Your lessons, points, streak and songbook follow you to any phone or computer. No password needed.",
     "google": "Continue with Google",
     "or": "or",
     "email": "Email address",
@@ -1090,7 +1120,7 @@
       "admin": "Admin"
     },
     "stats": {
-      "xp": "XP",
+      "xp": "points",
       "level": "Level",
       "streak": "Day streak",
       "lessons": "Lessons done",
@@ -1240,7 +1270,7 @@
     "lead": "Thanuwa is free and has no adverts. We keep as little about you as we can.",
     "device": {
       "title": "On your device",
-      "text": "Your progress, XP, songbook, practice log and settings are kept in your browser’s storage. Nothing is sent anywhere unless you sign in. Clearing your browser data, or Settings → Reset my progress, removes it."
+      "text": "Your progress, points, songbook, practice log and settings are kept in your browser’s storage. Nothing is sent anywhere unless you sign in. Clearing your browser data, or Settings → Reset my progress, removes it."
     },
     "account": {
       "title": "If you sign in",
@@ -1300,7 +1330,7 @@
         },
         "1": {
           "title": "Do I need an account?",
-          "text": "No. Your progress is saved on your device. Create a free account to keep your progress, XP and songbook on every phone and computer, and to share songs and classes."
+          "text": "No. Your progress is saved on your device. Create a free account to keep your progress, points and songbook on every phone and computer, and to share songs and classes."
         },
         "2": {
           "title": "How do I sign up or log in?",
@@ -1505,5 +1535,39 @@
   },
   "brand": {
     "name": "thanuwa"
+  },
+  "glossary": {
+    "chord": {
+      "term": "Chord",
+      "text": "Two or more notes played together. Songs are built from a few chords, such as G, C and D."
+    },
+    "strum": {
+      "term": "Strum",
+      "text": "Brushing your hand or pick across all the strings at once, down (↓) or up (↑)."
+    },
+    "fret": {
+      "term": "Fret",
+      "text": "The thin metal bars across the guitar neck. “Fret 2” means press just behind the second bar."
+    },
+    "tuning": {
+      "term": "Tuning",
+      "text": "Turning the pegs at the top of the guitar so each string plays the right note. Do it every time you play."
+    },
+    "tempo": {
+      "term": "Tempo (BPM)",
+      "text": "How fast the music goes, counted in beats per minute (BPM). 60 BPM is one beat every second."
+    },
+    "capo": {
+      "term": "Capo",
+      "text": "A small clamp you put across the neck. It lets you play a song in a higher key with the same easy chord shapes."
+    },
+    "arpeggio": {
+      "term": "Arpeggio",
+      "text": "Playing the notes of a chord one string at a time instead of all together."
+    },
+    "barre": {
+      "term": "Barre chord",
+      "text": "A chord where one finger presses all the strings at the same fret. Harder, so it comes later (Level 3)."
+    }
   }
 }

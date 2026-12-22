@@ -7,7 +7,7 @@ test.describe('learning path and progress', () => {
     await page.goto('/learn');
     await page.getByRole('button', { name: 'Mark “Choose or fix your guitar” as done' }).click();
     await expect(page.locator('#xpN')).toHaveText('20');
-    await expect(page.locator('#toast')).toContainText('+20 XP · lesson done');
+    await expect(page.locator('#toast')).toContainText('+20 points · lesson done');
     await expect(page.locator('#lvHead')).toContainText('25%');
     expect(await stored(page, 'tz-done')).toEqual(['0a']);
   });
@@ -129,6 +129,7 @@ test.describe('chords and practice', () => {
   test('capo finder, metronome tap tempo and practice log', async ({ page }) => {
     await setup(page);
     await page.goto('/practice');
+    await page.locator('#moreTools summary').click();
     await expect(page.locator('#cfOut')).toContainText('Capo 1 → play Dm C Bb C');
     await page.locator('#cfIn').fill('G C D');
     await expect(page.locator('#cfOut')).toContainText('No capo needed');
@@ -147,6 +148,7 @@ test.describe('chords and practice', () => {
   test('ear trainer scores an answer', async ({ page }) => {
     await setup(page);
     await page.goto('/practice');
+    await page.locator('#moreTools summary').click();
     await page.locator('#earPlay').click();
     await expect(page.locator('#earOpts button')).toHaveCount(2);
     await page.locator('#earOpts button').first().click();

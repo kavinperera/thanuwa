@@ -36,7 +36,7 @@ export function Footer() {
             ))}
           </p>
           <nav id="footLinks" aria-label={t('footer.navLabel')}>
-            {(['about', 'faq', 'contact', 'privacy', 'terms'] as const).map((k) => (
+            {(['community', 'about', 'faq', 'contact', 'privacy', 'terms'] as const).map((k) => (
               <a key={k} href={href(`/${k}`)}>
                 {tx(`footer.nav.${k}`)}
               </a>

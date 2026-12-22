@@ -58,6 +58,7 @@ export function StrumTrainer() {
   return (
     <div class="card" id="tStrum">
       <h3>{t('practice.strum')}</h3>
+      <p class="mu sm">{t('practice.strumLead')}</p>
       <div class="row">
         <select
           id="stPat"

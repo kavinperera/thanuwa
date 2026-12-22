@@ -152,3 +152,27 @@ test('the tuning guide shows subtitles in the chosen language', async ({ page })
   await expect(page.locator('#tgVideo track[default]')).toHaveAttribute('srclang', 'si');
   await expect(page.locator('#v-tuning h2')).toHaveText('ගිටාරය සුසර කරන්නේ කෙසේද');
 });
+
+test('beginner path: start-here steps, short menu, word list and more tools', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#startHere li')).toHaveCount(3);
+  await expect(page.locator('#nav a')).toHaveText(['Home', 'Learn', 'Songs', 'Practice']);
+  await expect(page.locator('#footLinks a', { hasText: 'Community' })).toBeVisible();
+  await page.locator('#hsTune').click();
+  await expect(page).toHaveURL(/\/tuning$/);
+  await page.goBack();
+  await page.locator('#hsSong').click();
+  await expect(page.locator('#pTitle')).toHaveText('Four Little Chords');
+
+  await page.goto('/learn');
+  await page.locator('#glossary summary').click();
+  await expect(page.locator('#glossary dt')).toHaveCount(8);
+  await page.locator('#learnChords').click();
+  await expect(page).toHaveURL(/\/chords$/);
+  await expect(page.locator('#nav a.on')).toHaveText('Learn');
+
+  await page.goto('/practice');
+  await expect(page.locator('#tEar')).toBeHidden();
+  await page.locator('#moreTools summary').click();
+  await expect(page.locator('#tEar')).toBeVisible();
+});

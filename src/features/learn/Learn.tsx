@@ -24,6 +24,9 @@ const CHECK = (
   </svg>
 );
 
+/** Guitar words a complete beginner meets in the lessons, explained in plain language. */
+const GLOSSARY = ['chord', 'strum', 'fret', 'tuning', 'tempo', 'capo', 'arpeggio', 'barre'] as const;
+
 export function Learn() {
   const d = done.value;
   const sel = learnLevel.value ?? currentLevel().n;
@@ -33,6 +36,26 @@ export function Learn() {
     <section class="view on" id="v-learn">
       <Band colour="var(--mint)" title={t('learn.title')} lead={<p>{t('learn.lead')}</p>} />
       <div class="wrap">
+        <div class="learn-help">
+          <a class="card learn-chords" id="learnChords" href={href('/chords')}>
+            <b>{t('learn.chordsLink')}</b>
+            <span class="mu sm">{t('learn.chordsLinkLead')}</span>
+          </a>
+          <details class="card glossary" id="glossary">
+            <summary>
+              <b>{t('learn.glossary')}</b>
+              <span class="mu sm">{t('learn.glossaryLead')}</span>
+            </summary>
+            <dl>
+              {GLOSSARY.map((k) => (
+                <div key={k}>
+                  <dt>{tx(`glossary.${k}.term`)}</dt>
+                  <dd>{tx(`glossary.${k}.text`)}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        </div>
         <div class="lvtabs" id="lvTabs">
           {LEVELS.map((l) => {
             const c = l.lessons.filter((x) => d.has(x.id)).length;

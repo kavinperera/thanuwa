@@ -55,6 +55,7 @@ export function Metronome() {
   return (
     <div class="card" id="tMetro">
       <h3>{t('practice.metronome')}</h3>
+      <p class="mu sm">{t('practice.metroLead')}</p>
       <div class="big">
         <span id="mBpm">{bpm}</span>
         <span style="font:800 16px Nunito;color:var(--mu);text-shadow:none"> {t('common.bpm')}</span>

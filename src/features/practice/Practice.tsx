@@ -19,11 +19,19 @@ export function Practice() {
           <Metronome />
           <StrumTrainer />
           <Changes />
-          <EarTrainer />
-          <FretQuiz />
-          <CapoFinder />
           <PracticeLog />
         </div>
+        <details class="more-tools" id="moreTools">
+          <summary>
+            <b>{t('practice.moreTools')}</b>
+            <span class="mu sm">{t('practice.moreToolsLead')}</span>
+          </summary>
+          <div class="tgrid">
+            <EarTrainer />
+            <FretQuiz />
+            <CapoFinder />
+          </div>
+        </details>
       </div>
     </section>
   );

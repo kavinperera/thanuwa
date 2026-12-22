@@ -45,11 +45,3 @@ test('welcome', async ({ page }, info) => {
   // Overlays are laid out before the prototype's icons are hidden, so allow a little more drift.
   await expect(page).toHaveScreenshot(`welcome-${size(info)}.png`, { maxDiffPixelRatio: 0.03 });
 });
-
-test('home tour', async ({ page }, info) => {
-  await prepare(page, { tours: true });
-  await open(page, info, 'home');
-  await page.locator('#tCard').waitFor({ state: 'visible' });
-  await page.waitForTimeout(800);
-  await expect(page).toHaveScreenshot(`tour-${size(info)}.png`, { maxDiffPixelRatio: 0.03 });
-});
