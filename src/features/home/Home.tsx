@@ -22,6 +22,7 @@ import { Ring } from '../../ui/Ring';
 import { Mascot, Sym } from '../../ui/Sym';
 import { Wave } from '../../ui/Wave';
 import { SongCard } from '../songs/SongCard';
+import { Hero3D } from './Hero3D';
 import { Stage } from './Stage';
 
 const PLAN_MINUTES: Record<number, number[]> = { 10: [2, 3, 2, 3], 20: [3, 5, 5, 7], 30: [5, 7, 8, 10] };
@@ -215,6 +216,7 @@ export function Home() {
             <Sym id="note" viewBox="0 0 44 64" class="n n2" />
             <Sym id="note" viewBox="0 0 44 64" class="n n3" />
             <Mascot class="m bob" />
+            <Hero3D />
           </div>
         </div>
         <svg class="sea" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">

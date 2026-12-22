@@ -37,7 +37,7 @@ export async function open(page: Page, info: TestInfo, name: PageName) {
       // Beginner simplifications: a shorter menu, the start-here box, the word list, tool leads, the
       // advanced tools moved under "More tools", and the chord box moved lower on Home.
       '#nav a[href$="chords"],#nav a[href$="community"],#tabbar a[href$="chords"],#tabbar a[href$="community"],' +
-      '#startHere,.learn-help,#moreTools,#tMetro>p,#tStrum>p,#tEar,#tFret,#tCapo,#stage,#stageHead,#stageHead+p,.why{display:none!important}',
+      '#startHere,.learn-help,#moreTools,#tMetro>p,#tStrum>p,#tEar,#tFret,#tCapo,#stage,#stageHead,#stageHead+p,.why,.scene3d-host{display:none!important}.scene.is3d>svg{visibility:visible!important}',
   });
   await page.waitForTimeout(300);
 }

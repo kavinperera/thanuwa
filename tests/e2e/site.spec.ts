@@ -154,6 +154,7 @@ test('the tuning guide shows subtitles in the chosen language', async ({ page })
 });
 
 test('beginner path: start-here steps, short menu, word list and more tools', async ({ page }) => {
+  await setup(page);
   await page.goto('/');
   await expect(page.locator('#startHere li')).toHaveCount(3);
   await expect(page.locator('#nav a')).toHaveText(['Home', 'Learn', 'Songs', 'Practice']);
@@ -175,4 +176,18 @@ test('beginner path: start-here steps, short menu, word list and more tools', as
   await expect(page.locator('#tEar')).toBeHidden();
   await page.locator('#moreTools summary').click();
   await expect(page.locator('#tEar')).toBeVisible();
+});
+
+test('the home hero shows the 3D characters where WebGL is available', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/');
+  const webgl = await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'));
+  if (webgl) {
+    await expect(page.locator('.scene.is3d canvas')).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('.scene > svg.m')).toHaveCSS('visibility', 'hidden');
+  } else {
+    await expect(page.locator('.scene > svg.m')).toBeVisible();
+  }
+  expect(errors).toEqual([]);
 });
